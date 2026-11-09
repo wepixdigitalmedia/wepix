@@ -45,7 +45,7 @@ const paths = [
   { stage: "Learning", name: "Masterclass", to: "/fashion/masterclass", text: "How to build a fashion brand from scratch. 3 hours, in Tamil, with Abdul.", price: "₹299", trending: true },
   { stage: "Doing it yourself", name: "Kickstart Course", to: "/fashion/kickstart-course", text: "64 self-paced lessons, worksheets and the Skool community. Start your brand on your own.", price: "₹79,999 · self-paced" },
   { stage: "Launching", name: "Kickstarter", to: "/fashion/kickstarter", text: "Store, content plan, ad videos and Meta ads. Live in 3 weeks, ads in month 2.", price: "From ₹3.5L + GST · 3 months" },
-  { stage: "Selling ₹20L+ a month", name: "Scale Program", to: "/fashion/scale", text: "Andromeda creative testing, scaled Meta ads and funnels, with weekly numbers.", price: "₹5L + GST · 6 months" },
+  { stage: "Selling ₹20L+ a month", name: "Scale Program", to: "/fashion/scale", text: "Andromeda creative testing, scaled Meta ads and funnels, with weekly numbers.", price: "From ₹5L + GST · 6 months" },
   { stage: "Want Abdul directly", name: "Mastermind", to: "/fashion/scale#plans", text: "Everything in Scale, plus 3 days in person with Abdul every month. 2 brands a month.", price: "₹15L · 6 months" },
   { stage: "Need visuals", name: "AI Studio", to: "/ai-studio", text: "Model photos and ad videos without a shoot.", price: "Photos from ₹10,000 · videos from ₹50,000" },
   { stage: "Need a store", name: "Shopify store", to: "/fashion/shopify", text: "A Shopify store built for the phone, with COD, UPI and Meta tracking.", price: "Live in 3 weeks" },

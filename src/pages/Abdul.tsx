@@ -1,49 +1,61 @@
-import { Layout } from "@/components/layout/Layout";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+/**
+ * Founder story: /abdul. Rebuilt 9 Nov 2026 on the shared FounderPage template (old page had a placeholder
+ * YouTube video, slang like "refuse to be mid" and an unexplained "MCS framework"; all removed).
+ * Story facts are the same as the About page timeline.
+ */
+import { GraduationCap, Megaphone, Target } from "lucide-react";
+import { FounderPage } from "@/components/founders/FounderPage";
+import { VideoFacade, STRATEGY_PREVIEW, STRATEGY_VIDEO } from "@/components/shared/VideoFacade";
+import { COMPANY_STATS } from "@/content/offers";
 
-const Abdul = () => {
-  return (
-    <Layout>
-      <section className="py-10 sm:py-12 md:py-20 lg:py-24">
-        <div className="container max-w-5xl">
-          <SectionHeading
-            tag="Founder Story"
-            title="N Abdul Navas"
-            description="From Tiruppur kid breathing cotton and hustle to building WePix - the fashion-first growth partner for brands that refuse to be mid."
-          />
-
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
-            <div className="rounded-3xl overflow-hidden border border-border shadow-lg aspect-video bg-black">
-              <iframe
-                loading="lazy"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                title="Abdul founder story"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-none"
-              />
-            </div>
-            <div className="space-y-4 text-sm md:text-[0.9375rem] text-muted-foreground leading-relaxed">
-              <p>
-                Abdul grew up in Tiruppur, surrounded by factories, fabric rolls, and people trying to turn good products into real brands.
-                Watching great garments die because of mid marketing genuinely annoyed him - so he decided to build the crew he wished those brands had.
-              </p>
-              <p>
-                Before WePix, he spent years testing offers, funnels, and media buying strategies with his own money, figuring out what actually
-                moves numbers for D2C fashion brands. That experimentation became the backbone of the MCS framework WePix uses today.
-              </p>
-              <p>
-                Now his day job is simple: spot what{" "}
-                <span className="font-semibold text-foreground">should</span> be working for a brand, then rebuild their marketing so the numbers
-                finally match the potential.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </Layout>
-  );
-};
+const Abdul = () => (
+  <FounderPage
+    eyebrow="Founder story"
+    name="Abdul Navas"
+    role="Founder, WePix Digital Media"
+    portrait="/home/founder-abdul-640.webp"
+    lead={
+      <p>
+        Abdul started his own kidswear brand in Tirupur in 2016, with no marketing experience. The mistakes he paid for with his own money became the
+        system WePix now runs for {COMPANY_STATS.brandsServed} brands.
+      </p>
+    }
+    facts={[
+      { label: "Role", value: "Founder" },
+      { label: "Based in", value: "Tirupur" },
+      { label: "Started", value: "2016, with his own brand" },
+      { label: "Brands served", value: `${COMPANY_STATS.brandsServed} (${COMPANY_STATS.asOf})` },
+    ]}
+    storyHeading="From one kidswear brand to WePix"
+    storyIntro="Abdul learned marketing the hard way: on his own brand, with his own budget. That is why every new idea at WePix still runs on our money before it touches a client's."
+    story={[
+      { when: "2016", what: "Launches Drooling Baby, a kidswear brand, with no marketing experience. It doesn't work, and every mistake becomes a lesson." },
+      { when: "2017 to 2018", what: "Sales stay flat and ads burn money. He learns digital marketing from scratch, pivots the brand and tries again." },
+      { when: "2019", what: "The system finally works. Other brand owners start asking for help, and the demand is real." },
+      { when: "2022", what: "Registers WePix Digital Media LLP with his childhood friend Santhosh Ravichandran as co-founder." },
+      { when: "Today", what: `Leads growth strategy, content and Meta ads for WePix brands. ${COMPANY_STATS.brandsServed} brands served and ${COMPANY_STATS.adSpendManaged} in ad spend managed.` },
+    ]}
+    focusHeading="What Abdul does at WePix"
+    focus={[
+      { icon: Target, title: "Growth strategy", text: "Plans how each brand grows: what to sell, who to sell to and what to say." },
+      { icon: Megaphone, title: "Content and Meta ads", text: "Runs the creative testing and ad structure WePix uses, built for Meta's Andromeda update." },
+      { icon: GraduationCap, title: "Teaching", text: "Shares what works in the Fashion Brand Masterclass, 3 hours in Tamil." },
+    ]}
+    video={{
+      heading: "How WePix grows brands, with Abdul.",
+      text: "How we plan, launch and grow a brand, starting from Abdul's own kidswear shop. Tap to play.",
+      player: <VideoFacade {...STRATEGY_VIDEO} preview={STRATEGY_PREVIEW} title="How WePix grows brands, with Abdul" />,
+    }}
+    quote="I grew up in Tirupur watching good garments fail because nobody marketed them well. WePix is the team I wish those brands had. Every new idea runs on our own money before it touches yours."
+    signatureFont="font-signature"
+    other={{
+      name: "Santhosh Ravichandran",
+      role: "Co-founder, CFO and Principal Consultant",
+      to: "/santhosh",
+      img: "/home/founder-santhosh-640.webp",
+      line: "Abdul's childhood friend, who makes sure every plan adds up.",
+    }}
+  />
+);
 
 export default Abdul;
-

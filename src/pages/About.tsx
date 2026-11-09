@@ -42,8 +42,62 @@ const values = [
 
 const founders = [
   { name: "Abdul Navas", role: "Founder", img: "/team/abdul.webp", to: "/abdul" },
-  { name: "Santhosh Ravichandran", role: "Co-founder", img: "/team/santhosh.webp", to: "/santhosh" },
+  { name: "Santhosh Ravichandran", role: "Co-founder and CFO", img: "/team/santhosh.webp", to: "/santhosh" },
 ];
+
+/**
+ * 2016 to 2035 line beside the mission (Abdul, 9 Nov 2026: fill the empty right side with a timeline).
+ * Years are placed to scale. Solid line = done, dashed red = still to go. "We're here" and the stats are
+ * as of COMPANY_STATS.asOf (Nov 2026): update the year, the stats and "years to go" together.
+ */
+const LINE_START = 2016;
+const LINE_END = 2035;
+const LINE_NOW = 2026;
+const lineAt = (year: number) => ((year - LINE_START) / (LINE_END - LINE_START)) * 100;
+const missionStops: { year: number; tag?: string; text: string; kind: "goal" | "now" | "past" }[] = [
+  { year: 2035, tag: "Goal", text: "A ₹1,000 crore company", kind: "goal" },
+  { year: LINE_NOW, tag: "We're here", text: `${COMPANY_STATS.brandsServed} brands served, ${COMPANY_STATS.adSpendManaged} in ad spend managed`, kind: "now" },
+  { year: 2022, text: "WePix Digital Media LLP registered", kind: "past" },
+  { year: 2016, text: "Started in Tirupur, with one kidswear brand", kind: "past" },
+];
+
+function MissionLine() {
+  const now = lineAt(LINE_NOW);
+  return (
+    <div className="relative min-h-[30rem] lg:min-h-0">
+      <div className="absolute inset-x-0 bottom-16 top-3">
+        {/* Done: solid. To go: dashed red. */}
+        <span className="absolute left-[7px] w-px bg-[#FBFAF9]/35" style={{ top: `${100 - now}%`, bottom: 0 }} aria-hidden="true" />
+        <span className="absolute left-[7px] top-0 border-l-[1.5px] border-dashed border-[#F04444]" style={{ bottom: `${now}%` }} aria-hidden="true" />
+        <p className="absolute left-8 -translate-y-1/2 text-sm italic text-[#FBFAF9]/60" style={{ top: `${(100 - now) / 2}%` }}>
+          {LINE_END - LINE_NOW} years to go
+        </p>
+        <ol>
+          {missionStops.map((s) => (
+            <li key={s.year} className="absolute inset-x-0 flex -translate-y-3 gap-4" style={{ top: `${100 - lineAt(s.year)}%` }}>
+              <span className="mt-[4.5px] flex h-[15px] w-[15px] shrink-0 items-center justify-center" aria-hidden="true">
+                {s.kind === "goal" && <span className="h-[15px] w-[15px] rounded-full border-2 border-[#F04444] bg-[#110F0E]" />}
+                {s.kind === "now" && <span className="h-[13px] w-[13px] rounded-full bg-[#F04444] ring-4 ring-[#F04444]/20" />}
+                {s.kind === "past" && <span className="h-[9px] w-[9px] rounded-full bg-[#FBFAF9]/70" />}
+              </span>
+              <div>
+                <p className="flex items-center gap-2 font-display text-base font-semibold leading-6">
+                  <span className={s.kind === "goal" ? "text-[#F04444]" : undefined}>{s.year}</span>
+                  {s.tag && (
+                    <span className="rounded-full border border-[#FBFAF9]/20 px-2 text-xs font-medium uppercase leading-5 tracking-[0.12em] text-[#FBFAF9]/70">
+                      {s.tag}
+                    </span>
+                  )}
+                </p>
+                <p className={cn("mt-0.5 leading-5", s.kind === "goal" ? "text-base font-semibold text-[#FBFAF9]" : "text-sm text-[#FBFAF9]/65")}>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
 
 export default function About() {
   return (
@@ -99,11 +153,14 @@ export default function About() {
           Written as a goal, not a claim (DESIGN.md 10.3.4). */}
       <section className={cn(SECTION, "border-y border-white/10 bg-[#110F0E] text-[#FBFAF9]")}>
         <div className="container">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-20">
+          <div>
           <Eyebrow className="text-[#958C83]">Our mission</Eyebrow>
           <h2 className={H2}>
-            We're building a ₹1,000 crore company <span className="text-[#F04444]">by 2035.</span>
+            We're building a ₹1,000 crore company <span className="whitespace-nowrap text-[#F04444]">by 2035.</span>
           </h2>
-          <p className="mt-8 whitespace-nowrap font-display text-[9vw] font-semibold leading-none tracking-tight sm:text-6xl lg:text-8xl" aria-label="Rupees ten thousand million, that is one thousand crore">
+          <p className="mt-8 whitespace-nowrap font-display text-[9vw] font-semibold leading-none tracking-tight sm:text-6xl lg:text-[4rem] xl:text-[5.25rem] 2xl:text-8xl">
+            <span className="sr-only">Rupees ten thousand million, that is one thousand crore</span>
             <span aria-hidden="true">
               {"₹10,00,00,00,000".split("").map((ch, i) => (
                 <span key={i} className={ch === "0" ? "text-[#F04444]" : undefined}>
@@ -122,7 +179,7 @@ export default function About() {
           <div className="mt-10 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
             {[
               { name: "Abdul Navas", role: "Founder", font: "font-signature" },
-              { name: "Santhosh Ravichandran", role: "Co-founder", font: "font-signature2" },
+              { name: "Santhosh Ravichandran", role: "Co-founder and CFO", font: "font-signature2" },
             ].map((f) => (
               <div key={f.name}>
                 {/* Signature-style name: a different font per founder (Abdul, 9 Nov 2026). Not a real signature. */}
@@ -137,6 +194,9 @@ export default function About() {
             ))}
           </div>
           <p className="mt-6 text-sm text-[#FBFAF9]/50">Written on 9 Nov 2026.</p>
+          </div>
+          <MissionLine />
+          </div>
         </div>
       </section>
 
@@ -230,7 +290,7 @@ export default function About() {
           <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
             {[
               { city: "Tirupur", note: "Head office (HQ), Sheriff Colony" },
-              { city: "Chennai", note: "Partnered co-working space" },
+              { city: "Chennai", note: "Partnered co-working space, Casagrand Amberly, Navalur" },
               { city: "Bangalore", note: "Partnered co-working space, HSR Layout" },
             ].map((o) => (
               <li key={o.city} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-6">

@@ -52,6 +52,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const subNavRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   // /ai-studio lives at the top level but belongs to Fashion, so it shows the Fashion sub-menu.
   const sectionPath = SECTION_ALIASES[location.pathname] ?? location.pathname;
@@ -62,6 +63,10 @@ export function Navbar() {
   useEffect(() => { setMobileOpen(false); }, [location.pathname]);
   useEffect(() => {
     if (!mobileOpen) return;
+    // The announcement bar sits above the header. Bring the header to the top first, so the full-height
+    // menu (and its Book a Call button) fits on screen.
+    const navTop = navRef.current ? navRef.current.getBoundingClientRect().top + window.scrollY : 0;
+    if (window.scrollY < navTop) window.scrollTo({ top: navTop, behavior: "instant" as ScrollBehavior });
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
@@ -82,12 +87,12 @@ export function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+      <nav ref={navRef} className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
         <div className="container flex items-center justify-between h-16 md:h-[4.5rem]">
           <AnimatedLogo />
 
-          {/* Desktop */}
-          <div className="hidden md:flex items-center gap-1">
+          {/* Laptop and up. Tablets (768 to 1023px) use the menu: eight links and Book a Call do not fit there (9 Nov 2026). */}
+          <div className="hidden lg:flex items-center gap-1">
             {mainLinks.map((link) => (
               <Link
                 key={link.href}
@@ -107,7 +112,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile toggle */}
-          <div className="flex md:hidden items-center gap-1">
+          <div className="flex lg:hidden items-center gap-1">
             <ThemeToggle />
             <button
               className="text-foreground w-11 h-11 -mr-2 flex items-center justify-center rounded-lg active:bg-muted"
@@ -125,7 +130,7 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-menu"
-            className="md:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] z-50 bg-background border-t border-border flex flex-col animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none"
+            className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] md:h-[calc(100dvh-4.5rem)] z-50 bg-background border-t border-border flex flex-col animate-in fade-in slide-in-from-top-2 duration-200 motion-reduce:animate-none"
           >
             <div className="flex-1 overflow-y-auto overscroll-contain px-2 py-2">
               {mainLinks.map((link) => {
@@ -169,7 +174,7 @@ export function Navbar() {
               >
                 {link.label}
                 {link.badge && (
-                  <span className="ml-1 rounded-full bg-brand px-1.5 text-[0.6875rem] font-semibold leading-4 text-brand-foreground">
+                  <span className="ml-1 rounded-full bg-brand px-1.5 text-xs font-semibold leading-4 text-brand-foreground">
                     {link.badge}
                   </span>
                 )}

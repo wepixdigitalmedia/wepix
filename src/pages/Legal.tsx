@@ -1,7 +1,7 @@
 /**
  * Legal: /legal. Rewritten 9 Nov 2026 (old page in .audit/Legal.before.tsx).
  * Company details and how to reach us on legal matters. Places match Contact and the footer: Tirupur HQ, partnered
- * co-working spaces in Chennai and Bangalore (the old Dubai and Navalur addresses were removed).
+ * co-working spaces in Chennai and Bangalore (the old Dubai address was removed; Chennai is the Casagrand Amberly co-working space in Navalur, Abdul 9 Nov 2026).
  */
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
@@ -28,7 +28,7 @@ const policies = [
 
 const places = [
   { city: "Tirupur", note: "Head office (HQ), Sheriff Colony" },
-  { city: "Chennai", note: "Partnered co-working space" },
+  { city: "Chennai", note: "Partnered co-working space, Casagrand Amberly, Navalur" },
   { city: "Bangalore", note: "Partnered co-working space, HSR Layout" },
 ];
 

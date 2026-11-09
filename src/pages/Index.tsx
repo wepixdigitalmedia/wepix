@@ -21,7 +21,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "rea
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { HeroTypewriter } from "@/components/shared/HeroTypewriter";
-import { VideoFacade, STRATEGY_VIDEO } from "@/components/shared/VideoFacade";
+import { VideoFacade, STRATEGY_PREVIEW, STRATEGY_VIDEO } from "@/components/shared/VideoFacade";
 import { BAND, BookCall, ClosingBand, Eyebrow, FaqSection, H2, REVEAL, Reveal, SECTION } from "@/components/offer/OfferBlocks";
 import { CLIENT_RESULTS, COMPANY_STATS } from "@/content/offers";
 import { B2B } from "@/content/b2b";
@@ -152,7 +152,7 @@ const founders = [
   },
   {
     name: "Santhosh Ravichandran",
-    role: "Co-founder",
+    role: "Co-founder and CFO",
     img: "/home/founder-santhosh-640.webp",
     to: "/santhosh",
     quote:
@@ -538,8 +538,9 @@ export default function Index() {
           </div>
           <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
             {founders.map((f) => (
-              <figure key={f.name} className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card">
-                <div className="aspect-[5/4] overflow-hidden bg-white">
+              <figure key={f.name} className="flex h-full gap-4 rounded-3xl border border-border bg-card p-4 sm:gap-6 sm:p-6">
+                {/* Compact card: photo beside the quote (Abdul, 9 Nov 2026: the section was too big). */}
+                <div className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-white sm:h-auto sm:w-32 lg:w-40">
                   <img
                     src={f.img}
                     alt={`${f.name}, ${f.role} of WePix`}
@@ -547,17 +548,17 @@ export default function Index() {
                     height={640}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full scale-[1.35] object-cover object-[50%_18%] [transform-origin:50%_22%]"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <blockquote className="flex-1 font-display text-lg font-medium leading-snug tracking-tight md:text-xl">
-                    <span className="mr-1 text-3xl leading-none text-brand-text" aria-hidden="true">
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <blockquote className="flex-1 font-display text-base font-medium leading-snug tracking-tight md:text-lg">
+                    <span className="mr-1 text-2xl leading-none text-brand-text" aria-hidden="true">
                       &ldquo;
                     </span>
                     {f.quote}
                   </blockquote>
-                  <figcaption className="mt-6 border-t border-border pt-4">
+                  <figcaption className="mt-4 border-t border-border pt-2">
                     <Link to={f.to} className="inline-flex min-h-11 items-center gap-1 font-display text-base font-semibold underline-offset-4 hover:underline">
                       {f.name} <ArrowRight size={14} className="text-brand-text" aria-hidden="true" />
                     </Link>
@@ -569,12 +570,12 @@ export default function Index() {
           </Reveal>
 
           <div className="mt-6 grid grid-cols-1 items-center gap-6 md:mt-10 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-5">
               <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-border bg-black">
-                <VideoFacade {...STRATEGY_VIDEO} title="How WePix grows brands, with Abdul" />
+                <VideoFacade {...STRATEGY_VIDEO} preview={STRATEGY_PREVIEW} title="How WePix grows brands, with Abdul" />
               </div>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-7">
               <h3 className="font-display text-xl font-semibold leading-snug md:text-2xl">How WePix grows brands, with Abdul.</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">How we plan, launch and grow a brand. Tap to play.</p>
               <div className="mt-4 flex flex-wrap gap-x-6">

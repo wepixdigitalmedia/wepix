@@ -54,7 +54,7 @@ const doors = [
 
 const places = [
   { city: "Tirupur", note: "Head office (HQ), Sheriff Colony", maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Sheriff Colony, Tirupur") },
-  { city: "Chennai", note: "Partnered co-working space", maps: null },
+  { city: "Chennai", note: "Partnered co-working space, Casagrand Amberly, Navalur", maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Casagrand Amberly, Navalur, Chennai") },
   { city: "Bangalore", note: "Partnered co-working space, HSR Layout", maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("HSR Layout, Bangalore") },
 ];
 

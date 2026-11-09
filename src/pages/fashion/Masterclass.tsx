@@ -9,6 +9,9 @@
  * "₹2,999 for others" strike price (a reference price nobody pays). Add any of them back only if
  * they become true.
  *
+ * Next-session timers (Abdul, 9 Nov 2026): hero, price card, How it works and the closing band, from
+ * src/lib/masterclassSessions.ts (webinar.gg Just-in-Time sessions every hour). Real times, not false urgency.
+ *
  * Funnel: "Book your slot · ₹299" goes to the Razorpay Payment Page. Razorpay's webhook calls
  * /api/masterclass-paid, which emails the webinar.gg join link through Resend.
  */
@@ -31,6 +34,7 @@ import {
 } from "@/components/offer/OfferBlocks";
 import { useLiteMotion } from "@/hooks/useMediaQuery";
 import { SecuredByRazorpay } from "@/components/offer/SecuredByRazorpay";
+import { NextSession } from "@/components/shared/NextSession";
 import { cn } from "@/lib/utils";
 import {
   BarChart3,
@@ -136,12 +140,13 @@ const notFor = [
 const steps = [
   { title: `Pay ${PRICE} on Razorpay`, text: "Your name, email and WhatsApp number. Takes a minute." },
   { title: "Get your join link by email", text: "It arrives within a few minutes. Check Promotions or Spam if you don't see it." },
-  { title: "Join at the next session time", text: "Open the link and you're in. 3 hours, in Tamil." },
+  { title: "Join at the next session time", text: "Sessions start every hour, on the hour. Open the link, pick a time, and you're in. 3 hours, in Tamil." },
 ];
 
 const faqs = [
   { q: "What language is it in?", a: "Tamil (தமிழ்)." },
   { q: "How long is it?", a: "3 hours." },
+  { q: "When is the session?", a: "Every hour, on the hour (India time). When you open your join link, pick one of the upcoming times. You can join up to 10 minutes after it starts." },
   { q: "How do I get the join link?", a: "By email, a few minutes after you pay. Check Promotions or Spam if you don't see it." },
   { q: "I paid but didn't get the email.", a: "WhatsApp us on +91 93423 66970 with your payment details and we'll send it right away." },
   { q: "Can I share my link?", a: "No. Your ticket is for your registered email and phone number only." },
@@ -168,6 +173,7 @@ export default function Masterclass() {
       <div className="mt-6 border-t border-border pt-5">
         <p className="font-display text-4xl font-semibold tracking-tight">{PRICE}</p>
         <p className="mt-1 text-sm text-muted-foreground">One ticket, 3 hours, all bonuses included.</p>
+        <NextSession className="mt-3" />
       </div>
       <SecuredByRazorpay className="mt-5 border-t border-border pt-5" />
     </div>
@@ -185,6 +191,7 @@ export default function Masterclass() {
         secondary={{ href: "#learn", label: "See what you'll learn" }}
         underButtons={
           <>
+            <NextSession className="mb-1" />
             <p>Pay {PRICE} on Razorpay. Your join link arrives by email within a few minutes.</p>
             <SecuredByRazorpay className="mt-3" />
           </>
@@ -314,7 +321,7 @@ export default function Masterclass() {
           </ol>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <SlotButton className="w-full sm:w-auto" />
-            <SecuredByRazorpay />
+            <NextSession />
           </div>
         </div>
       </section>
@@ -327,7 +334,10 @@ export default function Masterclass() {
         text={`3 hours, in Tamil, ${PRICE}. Your join link arrives by email within a few minutes of paying.`}
         cta={<SlotButton className="w-full sm:w-auto" />}
       >
-        <SecuredByRazorpay dark className="mt-5 justify-center" />
+        <div className="mt-4 flex justify-center">
+          <NextSession tone="dark" />
+        </div>
+        <SecuredByRazorpay dark className="mt-3 justify-center" />
         <p className="mx-auto mt-8 max-w-2xl text-xs leading-relaxed text-[#FBFAF9]/50">
           This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta. WePix Digital Media LLP does
           not promise any specific result. Results depend on your product, your work and many other factors.

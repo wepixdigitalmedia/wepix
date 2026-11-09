@@ -23,7 +23,7 @@ const covers = [
 
 const plans = [
   { name: "Kickstarter", to: "/fashion/kickstarter", length: "3 months", price: "From ₹3.5L + GST", for: "Launching your brand online" },
-  { name: "Scale Program", to: "/fashion/scale", length: "6 months", price: "₹5L + GST", for: "Selling ₹20L to ₹1Cr a month" },
+  { name: "Scale Program", to: "/fashion/scale", length: "6 months", price: "From ₹5L + GST", for: "Selling ₹20L to ₹1Cr a month" },
   { name: "Mastermind", to: "/fashion/scale#plans", length: "6 months", price: "₹15L", for: "Scale, plus Abdul working with you directly" },
   { name: "AI Studio", to: "/ai-studio", length: "Per pack", price: "Photos from ₹10,000, videos from ₹50,000", for: "Model photos and ad videos without a shoot" },
   { name: "Shopify store", to: "/fashion/shopify", length: "Live in 3 weeks", price: "Quoted on the call", for: "Just the store, built for phones" },

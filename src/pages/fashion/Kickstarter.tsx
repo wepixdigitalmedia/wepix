@@ -588,7 +588,7 @@ export default function Kickstarter() {
                   <Link to="/fashion/scale" className="font-medium text-foreground underline underline-offset-4">
                     Scale Program
                   </Link>{" "}
-                  (6 months, ₹5L + GST) when the store is selling and you're ready to grow.
+                  (6 months, from ₹5L + GST) when the store is selling and you're ready to grow.
                 </p>
               </div>
               <div className="rounded-2xl border border-border bg-card p-6">

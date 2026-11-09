@@ -47,7 +47,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
 
 const places = [
   { city: "Tirupur", note: "Head office, Sheriff Colony" },
-  { city: "Chennai", note: "Partnered co-working space" },
+  { city: "Chennai", note: "Partnered co-working space, Casagrand Amberly, Navalur" },
   { city: "Bangalore", note: "Partnered co-working space, HSR Layout" },
 ];
 
@@ -114,7 +114,7 @@ export function Footer() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
             {columns.map((c) => (
               <div key={c.title}>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FBFAF9]/45">{c.title}</h2>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FBFAF9]/60">{c.title}</h2>
                 <ul className="mt-4">
                   {c.links.map((l) => (
                     <li key={l.href}>

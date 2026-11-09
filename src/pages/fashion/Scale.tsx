@@ -4,7 +4,7 @@
  * Copy source: vault Knowledge/Website/Page Copy - Scale.md (v1, 9 Nov 2026). Built "with defaults"
  * (Abdul): every line still marked CONFIRM in the copy file is left off this page.
  *
- * Facts from Abdul: Scale is 6 months, ₹5L + GST, for fashion brands selling ₹20L to ₹1Cr a month.
+ * Facts from Abdul: Scale is 6 months, from ₹5L + GST (starts from, Abdul 9 Nov 2026), for fashion brands selling ₹20L to ₹1Cr a month.
  * Mastermind is the top tier above Scale: everything in Scale plus Abdul working with the founder
  * directly (3 days in person every month, a weekly 1:1 online call on demand, Abdul plans content
  * and ads and handles tech setup himself), ₹15L, 6 months, 2 new brands a month.
@@ -176,7 +176,7 @@ const compare: { row: string; kickstarter: string; scale: string }[] = [
   { row: "Ads", kickstarter: "Launch and find first winners", scale: "Scale winners step by step, watched daily" },
   { row: "Funnels", kickstarter: "Store and ads", scale: "Store, ads and funnels" },
   { row: "Reporting", kickstarter: "Morning numbers, weekly call", scale: "Morning numbers, weekly call" },
-  { row: "Price", kickstarter: "From ₹3.5L + GST", scale: "₹5L + GST, or Mastermind ₹15L" },
+  { row: "Price", kickstarter: "From ₹3.5L + GST", scale: "From ₹5L + GST, or Mastermind ₹15L" },
 ];
 
 const scaleIncludes = [
@@ -212,7 +212,7 @@ const faqs = [
   { q: "How long is it?", a: "6 months, for both Scale and Mastermind." },
   {
     q: "How much does it cost?",
-    a: "Scale is ₹5L + GST for 6 months. Mastermind is ₹15L for 6 months. Your exact quote comes in writing after the call. Your Meta ad budget is separate and goes straight to Meta.",
+    a: "Scale starts from ₹5L + GST for 6 months. Mastermind is ₹15L for 6 months. Your exact quote depends on your scope and comes in writing after the call. Your Meta ad budget is separate and goes straight to Meta.",
   },
   {
     q: "Do you shoot the content?",
@@ -324,10 +324,11 @@ export default function Scale() {
                 ))}
               </ul>
               <div className="mt-8 border-t border-border pt-6">
-                <p className="font-display text-5xl font-semibold tracking-tight">
+                <p className="text-sm text-muted-foreground">Starts from</p>
+                <p className="mt-1 font-display text-5xl font-semibold tracking-tight">
                   ₹5L<span className="ml-2 text-xl font-medium text-muted-foreground">+ GST</span>
                 </p>
-                <p className="mt-2 text-sm text-muted-foreground">For the full 6 months.</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">For the full 6 months. Your exact quote depends on your scope and comes in writing after the call.</p>
                 <BookCall className="mt-6 w-full" />
               </div>
             </div>

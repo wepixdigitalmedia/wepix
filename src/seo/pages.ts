@@ -37,11 +37,11 @@ export const PAGES: Record<string, PageMeta> = {
   },
   "/abdul": {
     title: "Abdul Navas, Founder | WePix",
-    description: "Abdul Navas is the founder of WePix Digital Media. He builds and grows D2C fashion brands with Meta ads, content and AI.",
+    description: "Abdul Navas founded WePix Digital Media after learning marketing on his own kidswear brand in 2016. He leads growth, content and Meta ads.",
   },
   "/santhosh": {
-    title: "Santhosh Ravichandran, Co-founder | WePix",
-    description: "Santhosh Ravichandran is the co-founder of WePix Digital Media, the Tirupur growth team for fashion, jewellery and B2B brands.",
+    title: "Santhosh Ravichandran, Co-founder and CFO | WePix",
+    description: "Santhosh Ravichandran is co-founder, CFO and principal consultant at WePix Digital Media. He runs finance control and advises brands on profit.",
   },
   "/handbook": {
     title: "Employee Handbook | How we work at WePix",
@@ -86,7 +86,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/fashion/scale": {
     title: "Scale Program | Grow your fashion brand past ₹20L a month",
     description:
-      "6 months, ₹5L + GST. For fashion brands selling ₹20L to ₹1Cr a month: Andromeda creative testing, Meta ads, funnels and weekly numbers. Mastermind ₹15L.",
+      "6 months, from ₹5L + GST. For fashion brands selling ₹20L to ₹1Cr a month: Andromeda creative testing, Meta ads, funnels and weekly numbers. Mastermind ₹15L.",
   },
   "/fashion/masterclass": {
     title: "Fashion Brand Masterclass by Abdul Navas | Tamil, ₹299",

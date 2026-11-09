@@ -19,7 +19,7 @@ const teams: { name: string; members: Member[] }[] = [
     name: "Founders",
     members: [
       { name: "Abdul Navas", role: "Founder", bio: "Built WePix from the ground up. Strategy, ads and every big decision trace back to him.", img: { light: "/team/abdul.webp", dark: "/team/abdul-dark.webp" } },
-      { name: "Santhosh Ravichandran", role: "Co-founder", bio: "Keeps operations and delivery running. If it needs to happen, he makes sure it does.", img: { light: "/team/santhosh.webp", dark: "/team/santhosh-dark.webp" } },
+      { name: "Santhosh Ravichandran", role: "Co-founder and CFO", bio: "Runs WePix's finance control and is principal consultant for brands. Makes sure every plan adds up.", img: { light: "/team/santhosh.webp", dark: "/team/santhosh-dark.webp" } },
     ],
   },
   {
