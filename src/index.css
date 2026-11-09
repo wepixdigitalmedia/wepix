@@ -1,10 +1,32 @@
+/* Signature font for the founders' pledge on /about only (Mrs Saint Delafield, Google Fonts, SIL OFL 1.1).
+   Self-hosted, latin subset; the browser downloads it only on pages that use .font-signature. */
+@font-face {
+  font-family: "Mrs Saint Delafield";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/mrs-saint-delafield-latin.woff2") format("woff2");
+}
+/* Second signature font, for Santhosh (Herr Von Muellerhoff, Google Fonts, SIL OFL 1.1). */
+@font-face {
+  font-family: "Herr Von Muellerhoff";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/herr-von-muellerhoff-latin.woff2") format("woff2");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    overflow-x: hidden;
+    overflow-x: hidden; /* fallback for old browsers */
+    overflow-x: clip;   /* iOS Safari ignores hidden here; clip stops sideways drift without breaking sticky headers */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* in-page links land below the sticky header */
   }
 
   :root {
@@ -24,7 +46,7 @@
     --secondary-foreground: 20 15% 12%;
 
     --muted: 30 15% 94%;
-    --muted-foreground: 20 8% 46%;
+    --muted-foreground: 20 8% 42%;
 
     --accent: 30 15% 94%;
     --accent-foreground: 20 15% 12%;
@@ -41,8 +63,10 @@
     --hero: 30 25% 98%;
     --hero-foreground: 20 15% 12%;
 
-    --brand: 24 100% 50%;
+    --brand: 0 74% 49%;
     --brand-foreground: 0 0% 100%;
+    --brand-deep: 0 75% 37%;
+    --brand-text: 0 74% 49%;
 
     --sidebar-background: 30 15% 96%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -86,8 +110,10 @@
     --hero: 20 10% 6%;
     --hero-foreground: 30 15% 93%;
 
-    --brand: 24 100% 50%;
+    --brand: 0 74% 49%;
     --brand-foreground: 0 0% 100%;
+    --brand-deep: 0 75% 37%;
+    --brand-text: 0 85% 60%;
 
     --sidebar-background: 20 8% 9%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -107,12 +133,14 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: hsl(var(--foreground) / 0.06);
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Century Gothic', system-ui, sans-serif;
+    font-family: 'Outfit Variable', Outfit, system-ui, sans-serif;
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
@@ -164,6 +192,33 @@
   }
 }
 
-h3.flex button {
-  font-size: 1.5rem;
+/* Accordion (FAQ) questions. :where() keeps this weak, so a page's own text size wins.
+   18 px on phones so long questions don't wrap into big blocks; 24 px from tablet up. */
+:where(h3.flex) button {
+  font-size: 1.125rem;
+}
+@media (min-width: 768px) {
+  :where(h3.flex) button {
+    font-size: 1.5rem;
+  }
+}
+/* Phones and anyone who asks for less motion: stop decorative animation, keep the content. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero text never waits on JavaScript on phones (DESIGN.md section 9). */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .gsap-hero-tag,
+  .gsap-hero-title,
+  .gsap-hero-desc,
+  .gsap-hero-cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

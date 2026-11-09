@@ -105,7 +105,7 @@ export function MasterclassPopup({ open: controlledOpen, onOpenChange: controlle
           <div className="pt-3 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="font-semibold text-sm text-foreground">Priority Waitlist</p>
-              <p className="text-[11px] text-muted-foreground">Get notified first when registrations open.</p>
+              <p className="text-xs text-muted-foreground">Get notified first when registrations open.</p>
             </div>
 
             <div onClick={() => setOpen(false)}>
@@ -122,7 +122,7 @@ export function MasterclassPopup({ open: controlledOpen, onOpenChange: controlle
         {/* Footer Navigation */}
         <div className="p-4 bg-muted/20 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
           <Link
-            to="/academy/webinar"
+            to="/fashion/masterclass"
             onClick={() => setOpen(false)}
             className="hover:text-foreground font-medium inline-flex items-center gap-1 transition-colors"
           >

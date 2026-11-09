@@ -1,47 +1,76 @@
+/**
+ * Contact: /contact. Rebuilt 9 Nov 2026 (old page in .audit/Contact.before.tsx).
+ * Kept: the working FormSubmit message form to hello@wepix.in (move to a GHL form when its ID is ready,
+ * DESIGN.md 7 Forms). Removed: jokes ("the fancy one", "first date"), two Google Maps iframes (heavy on phones;
+ * replaced by "Open in Maps" links). Locations: Tirupur HQ, partnered co-working spaces in Chennai and Bangalore.
+ * Hero word rotates brand / factory / business / career (Abdul).
+ */
+import { FormEvent, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { BookCall, Eyebrow, H2, SECTION } from "@/components/offer/OfferBlocks";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { BookingFormDialog } from "@/components/shared/BookingFormDialog";
-import { useGSAP, heroReveal } from "@/hooks/useGSAP";
-import { Phone, Mail, MapPin } from "lucide-react";
-import { TirupurTooltip } from "@/components/shared/TirupurTooltip";
-import { FormEvent, useState } from "react";
+import { cn } from "@/lib/utils";
+import { ArrowRight, Factory, GraduationCap, Mail, MapPin, MessageCircle, Phone, Shirt, Users } from "lucide-react";
+
+/**
+ * Hero word that rotates (Abdul, 9 Nov 2026): brand, factory, business, career.
+ * All words share one grid cell, so the line never changes width (no layout shift).
+ * Reduced motion: stays on the first word. Screen readers get one plain sentence.
+ */
+const ROTATING = ["brand.", "factory.", "business.", "career."];
+
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setI((n) => (n + 1) % ROTATING.length), 2200);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <span className="inline-grid align-baseline text-brand-text" aria-hidden="true">
+      {ROTATING.map((w, n) => (
+        <span
+          key={w}
+          className={cn("col-start-1 row-start-1 transition-all duration-500 ease-out", n === i ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}
+        >
+          {w}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const WHATSAPP = "https://wa.me/919342366970?text=" + encodeURIComponent("Hi WePix, I'd like to talk about my brand.");
+
+const doors = [
+  { icon: Shirt, title: "I run a fashion or jewellery brand", text: "Masterclass, Kickstart Course, Kickstarter, Scale, AI Studio or a Shopify store.", to: "/fashion/book", cta: "Book a fashion call" },
+  { icon: Factory, title: "I run a factory or export business", text: "The B2B Growth Program and AI agents for manufacturers and exporters.", to: "/business/contact", cta: "Book a B2B call" },
+  { icon: GraduationCap, title: "I want to learn and work with WePix", text: "Six months of real agency work at the WePix AI Academy.", to: "/academy/apply", cta: "Apply to the Academy" },
+  { icon: Users, title: "I want a job at WePix", text: "Open roles for marketers, editors, developers and social media.", to: "/careers", cta: "See open roles" },
+];
+
+const places = [
+  { city: "Tirupur", note: "Head office (HQ), Sheriff Colony", maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Sheriff Colony, Tirupur") },
+  { city: "Chennai", note: "Partnered co-working space", maps: null },
+  { city: "Bangalore", note: "Partnered co-working space, HSR Layout", maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("HSR Layout, Bangalore") },
+];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    brand: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", brand: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitState, setSubmitState] = useState<{
-    type: "idle" | "success" | "error";
-    message: string;
-  }>({
-    type: "idle",
-    message: "",
-  });
-
-  const containerRef = useGSAP((container) => {
-    heroReveal(container);
-  });
+  const [submitState, setSubmitState] = useState<{ type: "idle" | "success" | "error"; message: string }>({ type: "idle", message: "" });
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitState({ type: "idle", message: "" });
-
     try {
       const res = await fetch("https://formsubmit.co/ajax/hello@wepix.in", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `New contact message from ${formData.name}`,
           name: formData.name,
@@ -50,135 +79,136 @@ export default function Contact() {
           message: formData.message,
         }),
       });
-
-      if (!res.ok) {
-        throw new Error("Failed to submit");
-      }
-
-      setSubmitState({
-        type: "success",
-        message: "Message sent successfully. We will get back to you soon.",
-      });
+      if (!res.ok) throw new Error("Failed to submit");
+      setSubmitState({ type: "success", message: "Message sent. We'll get back to you soon." });
       setFormData({ name: "", email: "", brand: "", message: "" });
     } catch {
-      setSubmitState({
-        type: "error",
-        message: "Could not send right now. Please email us directly at hello@wepix.in.",
-      });
+      setSubmitState({ type: "error", message: "Couldn't send right now. Please email us at hello@wepix.in." });
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const set = (k: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setFormData((f) => ({ ...f, [k]: e.target.value }));
+
   return (
     <Layout>
-      <div ref={containerRef}>
-        <section className="gsap-hero-section py-10 sm:py-14 md:py-24 lg:py-32">
-          <div className="container max-w-3xl">
-            <span className="gsap-hero-tag inline-block text-sm font-medium text-muted-foreground mb-4 opacity-0 px-3 py-1 rounded-full border border-border bg-muted">Contact</span>
-            <h1 className="gsap-hero-title font-display text-4xl md:text-5xl lg:text-6xl font-semibold opacity-0">Let's talk. We promise we're friendly.</h1>
-            <p className="gsap-hero-desc mt-4 text-lg text-muted-foreground opacity-0">Book a free strategy call (30 mins, no pitch decks, no awkward silences) or just drop us a message. We reply faster than most people reply to their family WhatsApp groups.</p>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_85%_0%,hsl(var(--brand)/0.10),transparent_60%)]" aria-hidden="true" />
+        <div className="container py-12 md:py-20">
+          <div className="max-w-3xl">
+            <Eyebrow>Contact us</Eyebrow>
+            <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl">
+              <span className="sr-only">Let's talk about your brand, factory, business or career.</span>
+              <span aria-hidden="true">Let's talk about your </span>
+              <RotatingWord />
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              Book a 30-minute call, message us on WhatsApp, or send a note below. A real person from the team replies.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <BookCall className="w-full sm:w-auto" />
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted">
+                <MessageCircle size={16} aria-hidden="true" /> WhatsApp us
+              </a>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="py-10 md:py-16 lg:py-24 border-t border-border">
-          <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-12 max-w-5xl mx-auto">
-              <div>
-                <h2 className="font-display text-2xl font-semibold mb-4">Book a Strategy Call</h2>
-                <p className="text-muted-foreground mb-6">30 minutes. No obligations. No sales pitch. Just a genuine conversation about your brand, your goals, and whether we're the right fit. Think of it as a first date, but for marketing.</p>
-                <BookingFormDialog triggerLabel="Schedule Your Call" triggerClassName="w-full" showArrow />
-                <div className="mt-10 space-y-4">
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground"><Phone size={16} /> +91 93423 66970</div>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground"><Mail size={16} /> hello@wepix.in</div>
-                  <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <MapPin size={16} className="shrink-0 mt-0.5" />
-                    <div><p><TirupurTooltip />, Tamil Nadu (HQ - the OG)</p><p>Bangalore, Karnataka (the fancy one)</p></div>
-                  </div>
+      {/* Doors */}
+      <section className={cn(SECTION, "border-t border-border py-12 md:py-16 lg:py-20")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>What do you need?</Eyebrow>
+            <h2 className={H2}>Pick the door that fits you</h2>
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {doors.map((d) => (
+              <Link key={d.to} to={d.to} className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/30">
+                <d.icon className="text-brand-text" size={22} aria-hidden="true" />
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{d.title}</h3>
+                <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{d.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+                  {d.cta} <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Message form + direct contact */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40 py-12 md:py-16 lg:py-20")}>
+        <div className="container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <Eyebrow>Send a message</Eyebrow>
+            <h2 className={H2}>Tell us about your brand</h2>
+            <form onSubmit={onSubmit} className="mt-8 space-y-5 rounded-2xl border border-border bg-card p-5 md:p-8">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="c-name">Name</Label>
+                  <Input id="c-name" required autoComplete="name" value={formData.name} onChange={set("name")} placeholder="Your name" className="h-12 text-base" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="c-email">Email</Label>
+                  <Input id="c-email" type="email" required autoComplete="email" value={formData.email} onChange={set("email")} placeholder="you@yourbrand.com" className="h-12 text-base" />
                 </div>
               </div>
-              <Card className="rounded-xl border-border">
-                <CardContent className="p-6">
-                  <h2 className="font-display text-2xl font-semibold mb-4">Drop a Message</h2>
-                  <form className="space-y-4" onSubmit={onSubmit}>
-                    <div>
-                      <Label htmlFor="name">Name</Label>
-                      <Input
-                        id="name"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                        placeholder="What should we call you?"
-                        className="mt-1 rounded-lg"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="email">Email</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-                        placeholder="you@yourbrand.com"
-                        className="mt-1 rounded-lg"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="brand">Brand / Company</Label>
-                      <Input
-                        id="brand"
-                        required
-                        value={formData.brand}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, brand: e.target.value }))}
-                        placeholder="Your brand's name"
-                        className="mt-1 rounded-lg"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="message">Message</Label>
-                      <Textarea
-                        id="message"
-                        required
-                        value={formData.message}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-                        placeholder="Tell us about your brand and what you're looking for. The more detail, the better our first conversation will be!"
-                        rows={4}
-                        className="mt-1 rounded-lg"
-                      />
-                    </div>
-                    <Button type="submit" disabled={isSubmitting} className="w-full rounded-lg font-medium">
-                      {isSubmitting ? "Sending..." : "Send Message"}
-                    </Button>
-                    {submitState.type !== "idle" && (
-                      <p
-                        className={`text-xs text-center ${
-                          submitState.type === "success" ? "text-emerald-600" : "text-destructive"
-                        }`}
-                      >
-                        {submitState.message}
-                      </p>
-                    )}
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
+              <div className="space-y-2">
+                <Label htmlFor="c-brand">Brand or company</Label>
+                <Input id="c-brand" autoComplete="organization" value={formData.brand} onChange={set("brand")} placeholder="Your brand's name" className="h-12 text-base" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="c-msg">Message</Label>
+                <Textarea id="c-msg" required rows={5} value={formData.message} onChange={set("message")} placeholder="What do you sell, where do you sell it, and what do you need help with?" className="text-base" />
+              </div>
+              <button type="submit" disabled={isSubmitting} className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-foreground px-6 text-[0.9375rem] font-medium text-background transition-colors hover:bg-foreground/90 disabled:opacity-60 sm:w-auto">
+                {isSubmitting ? "Sending…" : "Send message"}
+              </button>
+              {submitState.type !== "idle" && (
+                <p role="status" className={cn("text-sm", submitState.type === "success" ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400")}>
+                  {submitState.message}
+                </p>
+              )}
+            </form>
           </div>
-        </section>
 
-        <section className="py-16 bg-muted/30">
-          <div className="container">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              <div className="aspect-video rounded-xl overflow-hidden border border-border">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125323.40721379252!2d77.2813462!3d11.1085242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba907b0754cb741%3A0x60a0b7a69e3e25e8!2sTiruppur%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1" width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" title="Tirupur" />
-              </div>
-              <div className="aspect-video rounded-xl overflow-hidden border border-border">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.886539092!2d77.4908809!3d12.9539974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1" width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" title="Bangalore" />
-              </div>
-            </div>
+          <div className="lg:col-span-5">
+            <Eyebrow>Reach us directly</Eyebrow>
+            <h2 className={H2}>Phone, email, places</h2>
+            <ul className="mt-8 space-y-3">
+              <li>
+                <a href="tel:+919342366970" className="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card px-5 py-3 text-[0.9375rem] font-medium hover:border-foreground/30">
+                  <Phone size={18} className="shrink-0 text-brand-text" aria-hidden="true" /> +91 93423 66970
+                </a>
+              </li>
+              <li>
+                <a href="mailto:hello@wepix.in" className="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card px-5 py-3 text-[0.9375rem] font-medium hover:border-foreground/30">
+                  <Mail size={18} className="shrink-0 text-brand-text" aria-hidden="true" /> hello@wepix.in
+                </a>
+              </li>
+            </ul>
+            <ul className="mt-6 space-y-3">
+              {places.map((p) => (
+                <li key={p.city} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-brand-text" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-lg font-semibold">{p.city}</p>
+                    <p className="text-[0.9375rem] text-muted-foreground">{p.note}</p>
+                    {p.maps && (
+                      <a href={p.maps} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4">
+                        Open in Maps <ArrowRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </Layout>
   );
 }

@@ -1,3 +1,81 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/fashion/wepixstudio",
+      "destination": "/ai-studio",
+      "permanent": true
+    },
+    {
+      "source": "/academy/webinar",
+      "destination": "/fashion/masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/masterclass",
+      "destination": "/fashion/masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/masterclasses",
+      "destination": "/fashion/masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/academy/digital-store",
+      "destination": "/academy",
+      "permanent": true
+    },
+    {
+      "source": "/digital-store",
+      "destination": "/academy",
+      "permanent": true
+    },
+    {
+      "source": "/academy/meta-ads-course",
+      "destination": "/academy",
+      "permanent": true
+    },
+    {
+      "source": "/academy/community",
+      "destination": "/academy",
+      "permanent": true
+    },
+    {
+      "source": "/academy/success",
+      "destination": "/academy/application-success",
+      "permanent": true
+    },
+    {
+      "source": "/academy/masterclass",
+      "destination": "/fashion/masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/academy/masterclasses",
+      "destination": "/fashion/masterclass",
+      "permanent": true
+    },
+    {
+      "source": "/academy/ai-video-editing",
+      "destination": "/academy/ai-design",
+      "permanent": true
+    },
+    {
+      "source": "/academy/kickstart-course",
+      "destination": "/fashion/kickstart-course",
+      "permanent": true
+    },
+    {
+      "source": "/business/mentorship",
+      "destination": "/business",
+      "permanent": true
+    }
+  ]
 }

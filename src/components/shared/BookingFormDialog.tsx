@@ -24,6 +24,8 @@ function getPageVariable(pathname: string): string {
     "/fashion": "Fashion",
     "/fashion/kickstarter": "Kickstarter",
     "/fashion/wepixstudio": "WePixStudio",
+    "/ai-studio": "AIStudio",
+    "/fashion/scale": "Scale",
     "/fashion/shopify": "Shopify",
     "/fashion/case-studies": "CaseStudies",
     "/fashion/book": "BookACall",
@@ -32,11 +34,13 @@ function getPageVariable(pathname: string): string {
     "/academy/ai-marketing": "AIMarketingCourse",
     "/academy/ai-design": "AIDesignCourse",
     "/academy/ai-video-editing": "AIVideoEditingCourse",
+    "/academy/ai-development": "AIDevelopmentCourse",
+    "/academy/apply": "AcademyApply",
     "/academy/webinar": "Webinar",
+    "/fashion/masterclass": "Masterclass",
     "/academy/community": "Community",
     "/business": "Business",
     "/business/ai-agents": "AIAgents",
-    "/business/mentorship": "Mentorship",
     "/business/contact": "BusinessContact",
     "/contact": "Contact",
     "/about": "About",
@@ -46,7 +50,9 @@ function getPageVariable(pathname: string): string {
     "/digital-store": "DigitalStore",
     "/academy/digital-store": "DigitalStore",
     "/blogs": "Blogs",
+    "/blog": "Blog",
   };
+  if (pathname.startsWith("/blog/")) return "Blog";
   return map[pathname] || "General";
 }
 
@@ -84,7 +90,7 @@ export function BookingFormDialog({
           {triggerLabel} {showArrow && <ArrowRight size={16} />}
         </Button>
       )}
-      <DialogContent className="sm:max-w-lg max-h-[90vh] p-0 overflow-hidden">
+      <DialogContent className="sm:max-w-lg max-sm:h-[100dvh] max-sm:rounded-none max-sm:border-0 sm:max-h-[90vh] p-0 pb-[env(safe-area-inset-bottom)] overflow-y-auto overscroll-contain">
         <DialogTitle className="sr-only">Book a Call</DialogTitle>
         <iframe
           src={formUrl}

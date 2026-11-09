@@ -1,328 +1,255 @@
-import { Layout } from "@/components/layout/Layout";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+/**
+ * Careers: /careers. Rebuilt 9 Nov 2026 (old page in .audit/Careers.before.tsx).
+ * Abdul (9 Nov 2026): all four roles open; perks true: ESOPs for long-term people, paid leave policy,
+ * work with the founders, paid AI tools; apply by email to hr@wepix.in; keep the existing photos for now
+ * (replace when new ones are shot: some people in them have left). Freshers go to the WePix AI Academy.
+ */
 import { Link } from "react-router-dom";
-import { Shield, BookOpen, Rocket, DollarSign, Heart, Award, Clock, Briefcase } from "lucide-react";
+import { Layout } from "@/components/layout/Layout";
+import { ClosingBand, Eyebrow, H2, SECTION } from "@/components/offer/OfferBlocks";
+import { cn } from "@/lib/utils";
+import { ArrowDown, ArrowRight, Bot, CalendarCheck, Clapperboard, Code2, Megaphone, PieChart, Share2, Sparkles, Users } from "lucide-react";
 
-const subTabs = [
-  { label: "Why Join WePix", href: "#why-join" },
-  { label: "Culture", href: "#culture" },
-  { label: "Open Positions", href: "#positions" },
-  { label: "Pay and Perks", href: "#perks" },
-  { label: "Handbook", href: "/handbook", external: true },
-  { label: "People", href: "/people", external: true },
-  { label: "Manifesto", href: "/manifesto", external: true },
-];
+const HR = "hr@wepix.in";
+const mailto = (role: string) =>
+  `mailto:${HR}?subject=${encodeURIComponent(`Application: ${role}`)}&body=${encodeURIComponent("Hi WePix team,\n\nRole: " + role + "\nLinks to my work:\nCurrent city:\nNotice period:\n\nThanks,")}`;
 
-const culturePrinciples = [
-  { icon: Shield, title: "Own It.", desc: "If something goes wrong, we don’t point fingers – we fix it. If something can be better, we make it better. We take responsibility and lead the way." },
-  { icon: BookOpen, title: "Stay Curious.", desc: "We’re always learning. Whether it’s new ad strategies, cutting-edge AI, or marketing systems, we stay on top of it. If you’re not learning, you’re not growing." },
-  { icon: Rocket, title: "Make It Happen.", desc: "Ideas are cool, but action is cooler. We focus on getting things done, testing, and iterating quickly. Perfection can wait, progress can’t." },
-];
-
-const mediaWallItems = [
-  "Team party", "Office brainstorming", "Campaign review",
-  "Late night builds", "Team celebration", "Workshop day",
-  "Product shoot day", "Creative chaos", "Launch day",
-];
-
-const jobs = [
+const roles = [
   {
+    icon: Megaphone,
     title: "Performance Marketer",
-    desc: "Your mission: Become the hero who launches and optimizes epic Meta and Google campaigns. You’ll test creatives, analyze performance data, and scale profitable campaigns to help brands shine. Get ready to make numbers go up!",
-    hero: { light: "/performance-marketer-hero-light.png", dark: "/performance-marketer-hero-dark.png" },
-    heroAlt: "Performance marketing dashboards for Meta and Google ads",
+    summary: "Plan, launch and scale Meta ads for fashion and jewellery brands, and read the numbers every morning.",
+    do: ["Build campaigns the Andromeda way: many different creatives, content targeting", "Write ad angles and creative briefs for the design team", "Decide what to kill and what to scale, and explain why"],
+    fit: ["You've run Meta ads with real budgets", "You like numbers more than opinions"],
   },
   {
-    title: "Social Media Manager",
-    desc: "Your mission: Own the social game! Manage our brand's presence across IG, FB, and more. Craft killer content strategies, keep up with trends, and work hand-in-hand with creative squads. Help us stay ahead of the trends, one post at a time!",
-    hero: { light: "/social-media-manager-hero-light.png", dark: "/social-media-manager-hero-dark.png" },
-    heroAlt: "Social media manager dashboard with multiple platforms",
-  },
-  {
-    title: "Shopify Developer",
-    desc: "Your mission: You’ll be the brain behind building sleek, high-converting Shopify stores. From theme customization to optimizing performance, you’ll make the user experience smooth. Plus, you’ll connect the dots with marketing integrations to get sales flowing!",
-    hero: { light: "/shopify-developer-hero-3-light.png", dark: "/shopify-developer-hero-3-dark.png" },
-    heroAlt: "Shopify storefronts across devices with winter collection",
-  },
-  {
+    icon: Clapperboard,
     title: "Video Editor",
-    desc: "Your mission: Get those creative juices flowing! You’ll craft performance-driven ads, killer Reels, and branded content that speak to the soul. Strong storytelling, pacing, and creativity are your tools to make each video a banger.",
-    hero: { light: "/video-editor-hero-light.png", dark: "/video-editor-hero-dark.png" },
-    heroAlt: "Video editor creative workspace interface",
+    summary: "Cut reels and ad videos from raw footage for real brands, with AI tools in your kit.",
+    do: ["Edit ads and reels with strong hooks and pacing", "Make several versions of one idea for testing", "Use AI video and voice tools where they save time"],
+    fit: ["You have a reel of edits you're proud of", "You can take feedback and turn it around fast"],
   },
+  {
+    icon: Code2,
+    title: "Shopify Developer",
+    summary: "Build and improve Shopify stores that sell on phones, for fashion and jewellery brands.",
+    do: ["Customise themes, sections and checkout", "Keep stores fast on phones", "Connect payments, tracking and marketing tools"],
+    fit: ["You've shipped Shopify stores people actually buy from", "You care about speed and small details"],
+  },
+  {
+    icon: Share2,
+    title: "Social Media Manager",
+    summary: "Run content calendars and posting for brands, working with our designers and editors.",
+    do: ["Plan monthly content for each brand", "Write captions and hooks that get replies", "Track what works and do more of it"],
+    fit: ["You write clear English and understand Instagram", "You're organised and hit dates"],
+  },
+];
+
+const values = [
+  { title: "Own it", text: "If something breaks, we fix it before we discuss whose fault it was. If something can be better, we make it better." },
+  { title: "Stay curious", text: "New AI tools, new ad formats, new ways to work. If you stop learning here, you'll feel it fast." },
+  { title: "Ship it", text: "Ideas are cheap. We test, learn and improve quickly. Done and checked beats perfect and late." },
 ];
 
 const perks = [
-  { icon: DollarSign, title: "Compensation", desc: "We reward the doers, the ones who make things happen. Your growth inside WePix is all about the impact you make and how much you level up your skills." },
-  { icon: Award, title: "Share Options (ESOPs)", desc: "Get a piece of the pie! Long-term contributors might receive equity as WePix grows. More involvement means more rewards." },
-  { icon: Heart, title: "Benefits", desc: "Here’s your backstage pass. Work directly with founders and entrepreneurs. Plus, get that hands-on experience that will shape your growth." },
-  { icon: Clock, title: "Time Off", desc: "Because life happens. We’ve got flexible time-off policies so you can take care of personal stuff without worrying about work." },
+  { icon: PieChart, title: "ESOPs for long-term people", text: "People who stay and grow with WePix can earn equity as the company grows." },
+  { icon: CalendarCheck, title: "Paid leave", text: "A clear paid leave policy, so you can take care of life without worrying about work." },
+  { icon: Users, title: "Work with the founders", text: "You work directly with Abdul and Santhosh, on real brands, from your first week." },
+  { icon: Bot, title: "Paid AI tools", text: "Paid AI and software seats for your work, not free trials." },
+];
+
+const photos = [
+  { src: "/careers-campaign-review-600.webp", alt: "Campaign review meeting at WePix" },
+  { src: "/careers-late-night-builds-600.webp", alt: "The team working late on a launch" },
+  { src: "/careers-team-celebration-600.webp", alt: "Team celebration at WePix" },
+  { src: "/careers-team-party-600.webp", alt: "Team party at WePix" },
 ];
 
 export default function Careers() {
   return (
     <Layout>
-      {/* Sub-tab navigation */}
-      <div className="sticky top-16 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="container flex items-center gap-1 overflow-x-auto py-2">
-          {subTabs.map((tab) =>
-            tab.external ? (
-              <Link
-                key={tab.label}
-                to={tab.href}
-                className="px-3 py-1.5 text-sm font-medium rounded-lg whitespace-nowrap transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
-              >
-                {tab.label}
-              </Link>
-            ) : (
-              <a
-                key={tab.label}
-                href={tab.href}
-                className="px-3 py-1.5 text-sm font-medium rounded-lg whitespace-nowrap transition-colors text-muted-foreground hover:text-foreground hover:bg-muted"
-              >
-                {tab.label}
-              </a>
-            )
-          )}
-        </div>
-      </div>
-
-      {/* Why Join WePix */}
-      <section id="why-join" className="py-10 sm:py-12 md:py-20 lg:py-28 scroll-mt-24 md:scroll-mt-32">
-        <div className="container">
-          <SectionHeading tag="Careers" title="WePix: Where Creators Build, Grow, and Thrive" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-12 max-w-6xl mx-auto items-center">
-            <div
-              className="rounded-xl bg-muted/40 flex items-center justify-center overflow-hidden"
-              style={{ aspectRatio: "1 / 1" }}
-            >
-              <img
-                src="/careers-team-collaboration.jpg"
-                alt="WePix team collaboration"
-                style={{ objectFit: "contain" }}
-                className="w-full h-full"
-                loading="lazy"
-              />
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_85%_0%,hsl(var(--brand)/0.10),transparent_60%)]" aria-hidden="true" />
+        <div className="container py-12 md:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <Eyebrow>Careers at WePix</Eyebrow>
+              <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl">
+                Do the best work of your career, <span className="text-brand-text">on real brands.</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                We grow fashion, jewellery and B2B brands from Tirupur, with AI tools most agencies haven't tried yet. If you like owning your work and seeing the numbers move, you'll fit in.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a href="#roles" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[0.9375rem] font-medium text-brand-foreground transition-colors hover:bg-brand-deep">
+                  See open roles <ArrowDown size={16} aria-hidden="true" />
+                </a>
+                <Link to="/academy" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted">
+                  I'm a fresher <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-            <div className="space-y-4 text-muted-foreground">
-              <p>At WePix, we don’t just check tasks off a list. We build real digital systems that help businesses grow. It's about crafting smart growth systems, not the typical generic marketing fluff.
-              Founded by Abdul Navas and Santhosh, WePix was built on the belief that businesses deserve better than the standard marketing services. We work hand-in-hand with founders and brands to create digital infrastructure that actually delivers results.</p>
-              <p>Joining WePix means stepping into a fast-paced world where ownership is key and ideas are welcome. We don’t just expect you to finish tasks, we expect you to make a difference. If you see a problem, solve it. If you spot an opportunity, explore it.</p>
-              <p className="font-medium text-foreground">This is a space built for builders. Are you in?</p>
+            <div className="lg:col-span-5">
+              <img src="/careers-team-collaboration-720.webp" alt="Moments from life at WePix" width={720} height={720} fetchPriority="high" decoding="async" className="w-full rounded-3xl border border-border object-cover" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Culture */}
-      <section id="culture" className="py-10 md:py-16 lg:py-20 bg-muted/50 scroll-mt-24 md:scroll-mt-32">
+      {/* Open roles */}
+      <section id="roles" className={cn(SECTION, "scroll-mt-28 border-t border-border")}>
         <div className="container">
-          <SectionHeading tag="Culture" title="WePix Vibes: Own It, Learn It, Ship It." description="At WePix, we don’t just work – we build, grow, and move fast. Our culture is all about three key things:" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {culturePrinciples.map((p, i) => (
-              <motion.div
-                key={p.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-              >
-                <Card className="h-full border-border/50">
-                  <CardContent className="p-6">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                      <p.icon size={20} className="text-primary" />
-                    </div>
-                    <h3 className="font-display text-lg font-semibold mb-2">{p.title}</h3>
-                    <p className="text-sm text-muted-foreground">{p.desc}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="max-w-2xl">
+            <Eyebrow>Open roles</Eyebrow>
+            <h2 className={H2}>{roles.length} roles open now</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">Full-time roles for people with some experience. New to the field? Start with the WePix AI Academy.</p>
           </div>
-
-          {/* Media Wall */}
-          <div className="mt-16">
-            <h3 className="font-display text-xl font-semibold text-center mb-8">Vibe Check: Life at WePix</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-5xl mx-auto">
-              {mediaWallItems.map((item, i) => (
-                <motion.div
-                  key={item}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.04, duration: 0.4 }}
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {roles.map((r) => (
+              <div key={r.title} className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 md:p-8">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-foreground text-background">
+                    <r.icon size={18} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold leading-snug">{r.title}</h3>
+                    <p className="text-sm text-muted-foreground">Full-time</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-[0.9375rem] leading-relaxed">{r.summary}</p>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">You'll</p>
+                <ul className="mt-2 space-y-2">
+                  {r.do.map((d) => (
+                    <li key={d} className="flex items-start gap-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">You'll fit if</p>
+                <ul className="mt-2 flex-1 space-y-2">
+                  {r.fit.map((d) => (
+                    <li key={d} className="flex items-start gap-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                      <Sparkles className="mt-1 shrink-0 text-brand-text" size={14} aria-hidden="true" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={mailto(r.title)}
+                  className="mt-6 inline-flex h-12 items-center justify-center gap-2 self-start rounded-xl bg-foreground px-6 text-[0.9375rem] font-medium text-background transition-colors hover:bg-foreground/90"
                 >
-                  {item === "Team party" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-team-party.png"
-                        alt="Team party at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Office brainstorming" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-office-brainstorming.png"
-                        alt="Office brainstorming session at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Campaign review" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-campaign-review.png"
-                        alt="Campaign review meeting at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Late night builds" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-late-night-builds.png"
-                        alt="Late night builds team selfie"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Team celebration" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-team-celebration.png"
-                        alt="Team celebration at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Workshop day" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-workshop-day.png"
-                        alt="Workshop day at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Product shoot day" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-product-shoot-day.png"
-                        alt="Product shoot day at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Creative chaos" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-creative-chaos.png"
-                        alt="Creative chaos at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : item === "Launch day" ? (
-                    <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-video overflow-hidden">
-                      <img
-                        src="/careers-launch-day.png"
-                        alt="Launch day at WePix"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <ImagePlaceholder label={item} aspectRatio="video" className="rounded-xl" />
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Open Positions */}
-      <section id="positions" className="py-10 sm:py-12 md:py-20 lg:py-28 scroll-mt-24 md:scroll-mt-32">
-        <div className="container">
-          <SectionHeading tag="Open Positions" title="Join the team" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {jobs.map((job, i) => (
-              <motion.div
-                key={job.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-              >
-                <Card className="h-full border-border/50">
-                  {job.hero ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 overflow-hidden aspect-video bg-muted/40 flex items-center justify-center">
-                      <img
-                        src={job.hero.light}
-                        alt={job.heroAlt}
-                        className="w-full h-full object-cover dark:hidden"
-                        loading="lazy"
-                      />
-                      <img
-                        src={job.hero.dark}
-                        alt={job.heroAlt}
-                        className="hidden w-full h-full object-cover dark:block"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <ImagePlaceholder label={job.title} aspectRatio="video" className="rounded-t-xl rounded-b-none border-0 border-b-2" />
-                  )}
-                  <CardContent className="p-6">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                      <Briefcase size={20} className="text-primary" />
-                    </div>
-                    <h3 className="font-display text-lg font-semibold mb-2">{job.title}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">{job.desc}</p>
-                    <a href="mailto:hr@wepix.in">
-                      <Button size="sm" className="font-display font-medium">Apply Now</Button>
-                    </a>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                  Apply for this role <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pay and Perks */}
-      <section id="perks" className="py-10 md:py-16 lg:py-20 bg-muted/50 scroll-mt-24 md:scroll-mt-32">
+      {/* How to apply */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Eyebrow>How to apply</Eyebrow>
+            <h2 className={H2}>One email. Show us your work.</h2>
+          </div>
+          <ol className="space-y-6 lg:col-span-7">
+            {[
+              { t: `Email ${HR}`, d: 'Subject line: "Application: " and the role. The buttons above fill it in for you.' },
+              { t: "Send your work, not just a CV", d: "Links to ads you ran, edits you made, stores you built or pages you manage. Work beats words." },
+              { t: "A short task and a chat", d: "If it's a fit, we send a small task close to the real job, then meet you." },
+            ].map((s, i) => (
+              <li key={s.t} className="flex gap-4">
+                <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold", i === 0 ? "bg-brand text-brand-foreground" : "border border-border bg-background")} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-display text-lg font-semibold leading-snug">{s.t}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Perks */}
+      <section className={cn(SECTION, "border-t border-border")}>
         <div className="container">
-          <SectionHeading tag="Pay and Perks" title="What you get" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {perks.map((perk, i) => (
-              <motion.div
-                key={perk.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-              >
-                <Card className="h-full border-border/50">
-                  <CardContent className="p-6">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                      <perk.icon size={20} className="text-primary" />
-                    </div>
-                    <h3 className="font-display text-lg font-semibold mb-2">{perk.title}</h3>
-                    <p className="text-sm text-muted-foreground">{perk.desc}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+          <div className="max-w-2xl">
+            <Eyebrow>What you get</Eyebrow>
+            <h2 className={H2}>Pay that grows with your skills, and more</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">Pay depends on your skills and the impact you make, and it's reviewed as you grow.</p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {perks.map((p) => (
+              <div key={p.title} className="h-full rounded-2xl border border-border bg-card p-6">
+                <p.icon className="text-brand-text" size={22} aria-hidden="true" />
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{p.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{p.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* How we work */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className={H2}>Own it. Stay curious. Ship it.</h2>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+            {values.map((v, i) => (
+              <div key={v.title} className="h-full rounded-2xl border border-border bg-card p-6">
+                <span className="font-display text-sm font-semibold text-brand-text">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold">{v.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{v.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] font-semibold">
+            {[
+              { to: "/handbook", label: "Read the Handbook" },
+              { to: "/people", label: "Meet the people" },
+              { to: "/manifesto", label: "Read our Manifesto" },
+            ].map((l) => (
+              <Link key={l.to} to={l.to} className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
+                {l.label} <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Life at WePix */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>Life at WePix</Eyebrow>
+            <h2 className={H2}>Work hard, celebrate the wins together</h2>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+            {photos.map((p) => (
+              <img key={p.src} src={p.src} alt={p.alt} width={600} height={600} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl border border-border object-cover" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingBand
+        title="See yourself here?"
+        accent="Send us your work."
+        text={`Email ${HR} with the role in the subject line and links to your best work.`}
+        cta={
+          <a href={`mailto:${HR}?subject=${encodeURIComponent("Application: ")}`} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[0.9375rem] font-medium text-brand-foreground transition-colors hover:bg-brand-deep sm:w-auto">
+            Email {HR}
+          </a>
+        }
+      />
     </Layout>
   );
 }

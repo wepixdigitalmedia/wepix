@@ -15,6 +15,7 @@ const Santhosh = () => {
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
             <div className="rounded-3xl overflow-hidden border border-border shadow-lg aspect-video bg-black">
               <iframe
+                loading="lazy"
                 src="https://www.youtube.com/embed/dQw4w9WgXcQ"
                 title="Santhosh founder story"
                 allow="autoplay; fullscreen; picture-in-picture"

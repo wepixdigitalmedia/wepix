@@ -1,14 +1,18 @@
 import { useState, useEffect, useCallback } from "react";
 
-const phrases = [
-  "We build brands that people actually remember.",
-  "We create campaigns that print money.",
-  "We turn followers into paying customers.",
-  "We make your competitors lose sleep.",
-  "We craft stories that stop the scroll.",
+/**
+ * Home hero lines, after "The growth team for" (Page Copy - Home v2 draft.md, 9 Nov 2026).
+ * Short endings, each fits on one line at every screen size (measured with .audit/measure-hero.mjs), so the
+ * headline is always exactly two lines and never leaves a gap. The heading always reads as a real sentence. Honest, no outcome claims (DESIGN.md 10.3).
+ */
+export const phrases = [
+  "fashion brands.",
+  "jewellery brands.",
+  "factories.",
+  "exporters.",
 ];
 
-export function useTypewriter(typingSpeed = 60, deletingSpeed = 35, pauseDuration = 2000) {
+export function useTypewriter(typingSpeed = 60, deletingSpeed = 35, pauseDuration = 2000, enabled = true) {
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -16,6 +20,7 @@ export function useTypewriter(typingSpeed = 60, deletingSpeed = 35, pauseDuratio
 
   // Blinking cursor
   useEffect(() => {
+    if (!enabled) return;
     const cursorInterval = setInterval(() => {
       setShowCursor((prev) => !prev);
     }, 530);
@@ -25,6 +30,7 @@ export function useTypewriter(typingSpeed = 60, deletingSpeed = 35, pauseDuratio
   const currentPhrase = phrases[currentPhraseIndex];
 
   useEffect(() => {
+    if (!enabled) return;
     let timeout: ReturnType<typeof setTimeout>;
 
     if (!isDeleting && displayText === currentPhrase) {
@@ -45,7 +51,9 @@ export function useTypewriter(typingSpeed = 60, deletingSpeed = 35, pauseDuratio
     }
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, currentPhrase, typingSpeed, deletingSpeed, pauseDuration]);
+  }, [displayText, isDeleting, currentPhrase, typingSpeed, deletingSpeed, pauseDuration, enabled]);
 
+  // Reduced motion: show the first line, still and complete.
+  if (!enabled) return { displayText: phrases[0], showCursor: false };
   return { displayText, showCursor };
 }

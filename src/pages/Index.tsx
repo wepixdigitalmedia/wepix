@@ -1,752 +1,611 @@
-import { useState } from "react";
-import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AnimatedCounter } from "@/components/shared/AnimatedCounter";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTABanner } from "@/components/shared/CTABanner";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { BookingFormDialog } from "@/components/shared/BookingFormDialog";
-import { TirupurTooltip } from "@/components/shared/TirupurTooltip";
-import { ArrowRight, Sparkles, GraduationCap, Briefcase, ShoppingBag, Play, Linkedin, Instagram } from "lucide-react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+/**
+ * Home: /. v2, rebuilt 9 Nov 2026 to vault Knowledge/Website/Page Copy - Home v2 draft.md
+ * (Abdul didn't like v1's look, words or order; v0 is in .audit/Index.before.tsx).
+ *
+ * Job of the page: a front door. Who we are in 5 seconds, pick your door, see proof, book a call.
+ * Order: hero with a wall of real work, proof strip, results, three doors, AI Studio band,
+ * what we do differently, the people, FAQ, closing.
+ *
+ * Kept from the old page (Abdul): the typewriter in the hero, same speeds, off for reduced motion,
+ * only the headline ending re-renders (HeroTypewriter), and its height is reserved (CLS 0).
+ * The first half of the headline never changes, so crawlers always read a real heading.
+ *
+ * Defaults used while Abdul's answers are pending (plan, Q1 to Q7): headline A; no team photos
+ * until confirmed current; no testimonials on home; no dashboard screenshots; Santhosh as
+ * "Co-founder" only; "Watch the masterclass" in the closing.
+ *
+ * Numbers come from src/content/offers.ts (COMPANY_STATS, CLIENT_RESULTS) and the programme content
+ * files, so they match every other page (DESIGN.md 10.3.3). No outcome guarantees (10.3.1).
+ */
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { StackedReels } from "@/components/shared/StackedReels";
-import { WistiaLeadForm } from "@/components/shared/WistiaLeadForm";
-import { useTypewriter } from "@/hooks/useTypewriter";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import velauraLogo from "@/assets/brands/velaura.png";
-import pinkstoriesLogo from "@/assets/brands/pinkstories.webp";
-import yazhliLogo from "@/assets/brands/yazhli.webp";
-import ishikaLogo from "@/assets/brands/ishika.png";
-import reviashLogo from "@/assets/brands/reviash.png";
-import lemoonLogo from "@/assets/brands/lemoon.png";
-import fregorLogo from "@/assets/brands/fregor.png";
+import { Layout } from "@/components/layout/Layout";
+import { HeroTypewriter } from "@/components/shared/HeroTypewriter";
+import { VideoFacade, STRATEGY_VIDEO } from "@/components/shared/VideoFacade";
+import { BAND, BookCall, ClosingBand, Eyebrow, FaqSection, H2, REVEAL, Reveal, SECTION } from "@/components/offer/OfferBlocks";
+import { CLIENT_RESULTS, COMPANY_STATS } from "@/content/offers";
+import { B2B } from "@/content/b2b";
+import { works } from "@/pages/MyWorks";
+import { useLiteMotion } from "@/hooks/useMediaQuery";
+import { cn } from "@/lib/utils";
+import { ArrowRight, Factory, GraduationCap, Play, Shirt, type LucideIcon } from "lucide-react";
 
-const trustedBrands = [
-  { name: "Velaura", src: velauraLogo, href: "https://velaura.in/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-auto w-24 md:w-32" },
-  { name: "Pink Stories", src: pinkstoriesLogo, href: "https://pinkstories.ae/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-auto w-28 md:w-36" },
-  { name: "Yazhli", src: yazhliLogo, href: "https://yazhlicollection.com/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-8 md:h-12 w-auto" },
-  { name: "Ishika Trends", src: ishikaLogo, href: "https://ishikatrends.com/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-10 md:h-14 w-auto" },
-  { name: "Reviash", src: reviashLogo, href: "https://reviash.com/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-auto w-16 md:w-24" },
-  { name: "Lemoon Baby", src: lemoonLogo, href: "https://www.lemoonbaby.in/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-auto w-24 md:w-32" },
-  { name: "Fregor", src: fregorLogo, href: "https://fregor.in/?utm_source=wepix.in&utm_medium=partner_logo", className: "h-auto w-16 md:w-24" },
+const CountUp = lazy(() => import("@/components/reactbits/CountUp/CountUp"));
+
+const AI_LABEL = "Made with WePix AI Studio";
+
+// ---------------------------------------------------------------------------------------------
+// Content
+
+/** The three doors under the hero. */
+const doors: { icon: LucideIcon; label: string; note: string; to: string }[] = [
+  { icon: Shirt, label: "I run a fashion or jewellery brand", note: "Store, content, Meta ads", to: "/fashion" },
+  { icon: Factory, label: "I run a factory or export business", note: "New B2B buyers", to: "/business" },
+  { icon: GraduationCap, label: "I want to learn marketing", note: "Six months on real brands", to: "/academy" },
 ];
 
-function XLogo({ size = 18, className = "" }: { size?: number; className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18.244 2h3.308l-7.227 8.26L22.825 22h-6.652l-5.21-6.817L4.999 22H1.69l7.73-8.835L1.286 2h6.82l4.71 6.231L18.244 2Zm-1.16 18h1.833L7.112 3.896H5.146L17.084 20Z" />
-    </svg>
-  );
-}
+/** Proof strip. `count` is the number CountUp animates to on laptops; phones show `value` as is. */
+const proof: { label: string; value: string; count?: { to: number; prefix?: string; suffix: string } }[] = [
+  { label: "Brands served", value: COMPANY_STATS.brandsServed, count: { to: 100, suffix: "+" } },
+  { label: "Stores built", value: COMPANY_STATS.storesBuilt, count: { to: 100, suffix: "+" } },
+  { label: "Ad spend managed", value: COMPANY_STATS.adSpendManaged, count: { to: 10, prefix: "₹", suffix: "Cr+" } },
+  { label: "In business since", value: "2016" },
+];
 
-import heroFashionLight from "@/assets/hero-fashion-light.png";
-import heroFashionDark from "@/assets/hero-fashion-dark.png";
-import academyHeroLight from "@/assets/academy-hero-light.png";
-import academyHeroDark from "@/assets/academy-hero-dark.png";
-import businessHeroLight from "@/assets/business-hero-light.png";
-import businessHeroDark from "@/assets/business-hero-dark.png";
-import sourcingHeroLight from "@/assets/sourcing-hero-light.png";
-import sourcingHeroDark from "@/assets/sourcing-hero-dark.png";
-import founderAbdulImage from "@/assets/founder-abdul.png";
-import founderSanthoshImage from "@/assets/founder-santhosh.png";
+/** Public live stores from Our Works (all 28 names approved for /my-works, 9 Nov 2026). */
+const storeNames = works.slice(0, 10).map((w) => w.name);
 
-const brandCards = [
+const result = (brand: string) => CLIENT_RESULTS.find((c) => c.brand === brand)!;
+
+/** Each door opens on the visitor's own problem, in their words (Kickstarter v5 voice). */
+const paths: {
+  icon: LucideIcon;
+  who: string;
+  problem: string;
+  what: string;
+  to: string;
+  cta: string;
+}[] = [
   {
-    icon: ShoppingBag,
-    title: "Fashion",
-    description: "Your clothes deserve better than a boring Instagram grid. We do content, ads, and growth - the whole shebang.",
-    href: "/fashion",
-    color: "from-primary/20 to-primary/5"
+    icon: Shirt,
+    who: "Fashion and jewellery brands",
+    problem: "Lakhs in stock. Orders coming one at a time on DMs. The last agency boosted a few posts and sent a PDF.",
+    what: "We build your Shopify store, plan your content, edit your ad videos, run your Meta ads and send your numbers every morning.",
+    to: "/fashion",
+    cta: "Explore Fashion",
+  },
+  {
+    icon: Factory,
+    who: "Factories and exporters",
+    problem: "New buyers still come only through old contacts and trade fairs.",
+    what: "A B2B website, LinkedIn, AI content, safe cold email and lead ads that get buyers talking to your factory.",
+    to: "/business",
+    cta: "Explore B2B",
   },
   {
     icon: GraduationCap,
-    title: "Academy",
-    description: "Learn Meta Ads from people who've actually burned their own money figuring it out. No cap, just real playbooks.",
-    href: "/academy",
-    color: "from-blue-500/20 to-blue-500/5"
+    who: "People who want to learn the work",
+    problem: "Degree done. Every job asks for experience nobody will give you.",
+    what: "Six months of AI + Marketing, AI + Design or AI + Development on real brand work at WePix, Tirupur.",
+    to: "/academy",
+    cta: "Explore the Academy",
+  },
+];
+
+const aiVideos = [
+  { id: "tharunis-01", title: "Bridal jewellery set on a model" },
+  { id: "polo-tees", title: "Polo t-shirts on models" },
+  { id: "acid-wash", title: "Acid wash denim on a model" },
+];
+
+const different: { title: string; text: string; link?: { to: string; label: string } }[] = [
+  {
+    title: "Content is the targeting now.",
+    text: "Meta's Andromeda system reads what your ad says and picks who sees it. So we plan different reasons to buy, not 20 copies of one ad.",
+    link: { to: "/fashion", label: "How the Andromeda era works" },
   },
   {
-    icon: Briefcase,
-    title: "Business",
-    description: "B2B doesn't have to be boring. AI agents, lead gen, and marketing that makes your competitors nervous.",
-    href: "/business",
-    color: "from-purple-500/20 to-purple-500/5"
+    title: "Your numbers, every morning.",
+    text: "Spend, sales and cost per order on one screen before your day starts. No waiting for a monthly PDF.",
   },
   {
-    icon: Sparkles,
-    title: "Sourcing",
-    description: (<>Straight from <TirupurTooltip />. No middlemen. No nonsense. Just solid quality and fair pricing.</>),
-    href: "https://wepixsourcing.com",
-    color: "from-orange-500/20 to-orange-500/5"
+    title: "We test with our own money first.",
+    text: "New ad ideas and AI tools run on our own brands before they touch yours.",
+  },
+  {
+    title: "One team, one roof.",
+    text: "Store, shoot, ads and AI content from the same team in Tirupur. Replies within 24 hours on working days.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Who do you work with?",
+    a: "Clothing and jewellery brands selling online, factories and exporters looking for new buyers, and freshers who want to learn the work in our Academy.",
+  },
+  {
+    q: "What does it cost?",
+    a: `It depends on the path. The masterclass is ₹299, the Kickstarter starts at ₹3.5L + GST and the B2B Growth Program at ${B2B.price}. On the call we tell you which one fits, or if none does.`,
+  },
+  {
+    q: "Do you guarantee results?",
+    a: "No. Nobody honest can promise sales. What we do promise is our own work on time: on the Kickstarter, that's the On-Time Launch Promise.",
+  },
+  {
+    q: "How do I start?",
+    a: "Book a 30-minute call. We look at your brand or business and tell you the next step.",
+  },
+];
+
+/**
+ * Founders. Studio portraits from src/assets (640 px copies in public/home/). Abdul's line is from his
+ * founder page (Tirupur, own money first); Santhosh's from his (profit first). Wording to be confirmed.
+ */
+const founders = [
+  {
+    name: "Abdul Navas",
+    role: "Founder",
+    img: "/home/founder-abdul-640.webp",
+    to: "/abdul",
+    quote:
+      "I grew up in Tirupur watching good garments fail because nobody marketed them well. WePix is the team I wish those brands had. Every new idea runs on our own money before it touches yours.",
+  },
+  {
+    name: "Santhosh Ravichandran",
+    role: "Co-founder",
+    img: "/home/founder-santhosh-640.webp",
+    to: "/santhosh",
+    quote:
+      "Growth that quietly hurts the business isn't growth. We build every plan around profit first, so your numbers add up, not just your ad reports.",
+  },
+];
+
+// ---------------------------------------------------------------------------------------------
+// Small pieces
+
+/** Label chip on a work-wall tile. */
+function Chip({ children }: { children: ReactNode }) {
+  return (
+    <span className="absolute bottom-2 left-2 right-2 rounded-lg bg-black/65 px-2.5 py-1 text-xs font-medium leading-tight text-white backdrop-blur-sm sm:bottom-3 sm:left-3 sm:right-auto">
+      {children}
+    </span>
+  );
+}
+
+/**
+ * A muted looping AI video. Laptops: loads and plays only while on screen, pauses when scrolled away.
+ * Phones and reduced motion: the poster, and a tap plays the video in place.
+ */
+function LoopVideo({ id, title, src, className }: { id: string; title: string; src?: string; className?: string }) {
+  const lite = useLiteMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+  const [tapped, setTapped] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const poster360 = `/ai-studio/posters/${id}-360.webp`;
+  const video = src ?? `/ai-studio/videos/${id}.mp4`;
+
+  useEffect(() => {
+    if (lite) return;
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [lite]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || lite) return;
+    if (visible) el.play().catch(() => {});
+    else el.pause();
+  }, [visible, lite]);
+
+  if (lite && !tapped) {
+    return (
+      <button type="button" onClick={() => setTapped(true)} className={cn("group relative block", className)} aria-label={`Play video: ${title}`}>
+        <img src={poster360} alt="" width={360} height={640} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm">
+            <Play size={18} className="ml-0.5" fill="currentColor" aria-hidden="true" />
+          </span>
+        </span>
+      </button>
+    );
   }
-];
 
-const caseStudies = [
-  { brand: "Premium Westernwear", stat: "₹6.9L in 28 days", description: "Sales were all over the place. We built structure. Ads, creatives, and tracking that actually made sense. Now it’s consistent revenue, not random spikes." },
-  { brand: "Baby Clothing", stat: "3–4x ROAS. ₹11.7L/month", description: "Good products, no proper system. We built the engine. Content, ads, and tracking. Now doing ₹11L+ consistently." },
-  { brand: "Athleisure", stat: "From unstable to ₹14.2L/month", description: "Sales were fluctuating hard. We stabilized the backend and doubled down on winners. Now growth is predictable." }
-];
+  return (
+    <video
+      ref={ref}
+      src={lite || visible ? video : undefined}
+      poster={poster360}
+      autoPlay={lite}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={`AI video: ${title}`}
+      className={cn("h-full w-full object-cover", className)}
+    />
+  );
+}
 
-const testimonials = [
-  {
-    name: "Arjun R",
-    role: "Founder, Chennai",
-    quote:
-      "Within 2 months, Wepix helped us scale from inconsistent sales to ₹4L/month. Their approach to fashion marketing is very practical and result-driven.",
-  },
-  {
-    name: "Nithya S",
-    role: "Co-Founder, Coimbatore",
-    quote:
-      "We were stuck at low ROAS, but after working with Wepix, it improved to 3.8x. They clearly understand how to scale D2C brands.",
-  },
-  {
-    name: "Praveen K",
-    role: "Founder, Bangalore",
-    quote:
-      "Wepix helped us cross ₹8L/month with structured ads and better creatives. The difference was visible within weeks.",
-  },
-  {
-    name: "Karthik V",
-    role: "Founder, Madurai",
-    quote:
-      "Their strategy is very clear and focused. No random experiments, everything is backed by data and results.",
-  },
-  {
-    name: "Divya M",
-    role: "Brand Owner, Kochi",
-    quote:
-      "What I liked most is their deep understanding of fashion audiences. Targeting and creatives were perfectly aligned.",
-  },
-  {
-    name: "Aishwarya R",
-    role: "Founder, Hyderabad",
-    quote:
-      "The content quality from Wepix Studio completely changed our brand image. It now looks premium and professional.",
-  },
-  {
-    name: "Sanjay P",
-    role: "Co-Founder, Tiruppur",
-    quote:
-      "Their creatives alone improved our conversion rate. Clean, aesthetic, and exactly what our brand needed.",
-  },
-  {
-    name: "Manoj Kumar",
-    role: "Founder, Salem",
-    quote:
-      "Very easy team to work with. Quick response, clear communication, and strong execution.",
-  },
-  {
-    name: "Rahul S",
-    role: "Founder, Erode",
-    quote:
-      "We've worked with other agencies before, but Wepix is the only one that delivered consistent results.",
-  },
-  {
-    name: "Keerthana R",
-    role: "Co-Founder, Trichy",
-    quote:
-      "Wepix feels like an extended team. They took complete ownership and helped us scale without confusion.",
-  },
-];
+/** A result as a dark card on the work wall. */
+function ResultTile({ brand, className }: { brand: string; className?: string }) {
+  const r = result(brand);
+  return (
+    <div className={cn("flex flex-col justify-between rounded-2xl border border-transparent bg-[#110F0E] p-4 text-[#FBFAF9] dark:border-white/15 sm:p-5", className)}>
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FBFAF9]/60">Result</p>
+      <div>
+        <p className="font-display text-sm font-semibold leading-snug sm:text-base">{r.brand}</p>
+        <p className="mt-1 text-xs leading-snug text-[#FBFAF9]/60 sm:text-sm">From {r.before.charAt(0).toLowerCase() + r.before.slice(1)}</p>
+        <p className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F04444] sm:text-4xl">{r.after}</p>
+        <p className="text-xs leading-snug text-[#FBFAF9]/80 sm:text-sm">{r.note}</p>
+      </div>
+    </div>
+  );
+}
 
-const Index = () => {
-  const { displayText, showCursor } = useTypewriter();
-  const [vslOpen, setVslOpen] = useState(false);
-  const [activePillar, setActivePillar] = useState<number | null>(null);
+/** A store we built, screenshot on black. */
+function StoreTile({ src, name, className }: { src: string; name: string; className?: string }) {
+  return (
+    <div className={cn("relative overflow-hidden rounded-2xl border border-transparent bg-[#110F0E] dark:border-white/15", className)}>
+      <img src={src} alt={`${name} store, built by WePix`} width={520} height={366} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+      <Chip>Store we built · {name}</Chip>
+    </div>
+  );
+}
+
+/**
+ * The wall of real work beside the headline (the picture v1 was missing). Phones: a 2 x 2 grid
+ * after the doors. Laptops: three staggered columns. Each column is `display: contents` on phones,
+ * so its tiles join the 2-column grid directly.
+ */
+function WorkWall() {
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4" aria-label="Recent work">
+      <div className="contents lg:flex lg:flex-col lg:gap-4">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black lg:aspect-[9/14]">
+          <LoopVideo id="tharunis-earring" src="/ai-studio/videos/hero-loop.mp4" title="Gold and pearl earrings on a model" />
+          <Chip>{AI_LABEL}</Chip>
+        </div>
+        <ResultTile brand="Le'moon Baby" className="aspect-[4/5] lg:aspect-auto lg:min-h-[11rem]" />
+      </div>
+      <div className="contents lg:flex lg:flex-col lg:gap-4 lg:pt-12">
+        <StoreTile src="/home/store-03-520.webp" name="Velaura" className="aspect-[4/5] lg:aspect-[4/3]" />
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted lg:aspect-[3/4]">
+          <img
+            src="/ai-studio/images/after-saree-480.webp"
+            alt="AI model photo: a woman in a green silk saree on a street"
+            width={480}
+            height={861}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top"
+          />
+          <Chip>{AI_LABEL}</Chip>
+        </div>
+      </div>
+      <div className="hidden lg:flex lg:flex-col lg:gap-4">
+        <StoreTile src="/home/store-04-520.webp" name="Pearloze" className="aspect-[4/3]" />
+        <ResultTile brand="Yazhili Collections" className="min-h-[11rem]" />
+        <StoreTile src="/home/store-01-520.webp" name="Alankar Chennai" className="aspect-[4/3]" />
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Page
+
+export default function Index() {
+  // Phones and reduced motion: everything is on screen at once, no reveal or count-up.
+  const lite = useLiteMotion();
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="bg-hero text-hero-foreground relative overflow-hidden">
-        <div className="container relative py-8 sm:py-12 md:py-20 lg:py-28 xl:py-36">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}>
-
-              <span className="inline-block text-[0.6875rem] font-display font-semibold uppercase tracking-[0.15em] text-primary mb-4 md:mb-6">
-                Digital Media Group
-              </span>
-              <div className="min-h-[5.5rem] sm:min-h-[6.5rem] md:min-h-[8rem] lg:min-h-[7.5rem] w-full">
-                <h1 className="font-display text-2xl md:text-3xl lg:text-[2.75rem] xl:text-5xl font-bold leading-[1.15] break-words hyphens-none">
-                  We don't just run ads.{" "}
-                  <span className="text-gradient">{displayText}</span>
-                  <span className={`inline-block w-[3px] h-[0.85em] bg-foreground ml-0.5 align-middle rounded-sm transition-opacity duration-100 ${showCursor ? "opacity-100" : "opacity-0"}`} />
-                </h1>
-              </div>
-              <p className="mt-4 md:mt-5 text-[0.9375rem] md:text-base text-hero-foreground/60 leading-relaxed">
-              Most brands are invisible online and they don't even know it. We fix that. From Meta ads to content to full brand strategy, we make sure your brand shows up, stands out, and brings back real results. One team. Every platform. No cap.
+      {/* 1. Hero. The typewriter is the one hero effect (DESIGN.md 9). */}
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_100%_0%,hsl(var(--brand)/0.08),transparent_70%)]"
+          aria-hidden="true"
+        />
+        <div className="container pb-12 pt-8 md:pb-20 md:pt-14 lg:pt-20">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="lg:col-span-6">
+              <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                WePix · Tirupur · since 2016
               </p>
-              <div className="flex flex-wrap gap-3 sm:gap-4 mt-6 md:mt-10">
-                <Link to="/fashion">
-                  <Button size="lg" className="font-display font-medium text-base gap-2">
-                    Explore WePix <ArrowRight size={18} />
-                  </Button>
-                </Link>
-                <BookingFormDialog
-                  triggerLabel="Let's Fix My Marketing"
-                  triggerClassName="font-display font-medium text-base bg-primary text-primary-foreground hover:bg-primary/90"
+              <h1 className="font-display text-[2.25rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.25rem] xl:text-[4rem] 2xl:text-[4.25rem]">
+                <span className="block">The growth team for</span>
+                <HeroTypewriter
+                  className="text-brand-text"
+                  srText="fashion brands, jewellery brands, factories and exporters."
                 />
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                We build your store, plan your content, run your Meta ads and send you the numbers every morning. One team, in Tirupur since 2016.
+              </p>
+              <div className="mt-7">
+                <BookCall className="w-full sm:w-auto" />
               </div>
-            </motion.div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">30 minutes. We tell you honestly which plan fits, or if none does.</p>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="rounded-2xl md:rounded-3xl overflow-hidden border border-border shadow-lg relative aspect-video bg-black/5 max-w-full"
-            >
-              <iframe
-                src="https://fast.wistia.net/embed/iframe/86i9yszwdd?autoPlay=false&videoFoam=true&playbar=false&fullscreenButton=false&volumeControl=false&smallPlayButton=true&wistiaLogo=false&seo=false"
-                title="WePix Strategy Video"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-none bg-transparent"
-              ></iframe>
-            </motion.div>
+              {/* Three doors */}
+              <nav aria-label="Where to start" className="mt-8">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">Start here</p>
+                <ul className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                  {doors.map((d) => (
+                    <li key={d.to}>
+                      <Link
+                        to={d.to}
+                        className="group flex h-full min-h-[4rem] items-center gap-3 rounded-2xl border border-border bg-card p-3.5 transition-colors hover:border-foreground/30 xl:flex-col xl:items-start"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+                          <d.icon size={18} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[0.9375rem] font-semibold leading-snug">{d.label}</span>
+                          <span className="block text-sm leading-snug text-muted-foreground">{d.note}</span>
+                        </span>
+                        <ArrowRight size={16} className="shrink-0 transition-transform group-hover:translate-x-0.5 xl:hidden" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <div className="lg:col-span-6">
+              <WorkWall />
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className="py-8 md:py-14 lg:py-20 border-b border-border">
-        <div className="container grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-8">
-          <AnimatedCounter end={50} suffix="+" label="Brands Who Trust Us" />
-          <AnimatedCounter end={2} suffix="Cr+" prefix="INR " label="Ad Spend We've Managed" />
-          <AnimatedCounter end={10} suffix="K+" label="Creatives Crafted" />
-          <AnimatedCounter end={3} suffix="x" label="Avg. ROAS (yeah, really)" />
-        </div>
-      </section>
-
-      {/* Client Logos */}
-      <section className="py-8 md:py-14 lg:py-20 border-b border-border overflow-hidden">
-        <div className="container">
-          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-muted-foreground text-center mb-5 md:mb-8">Trusted by brands like</p>
-        </div>
-        <div className="relative">
-          <div className="flex animate-marquee gap-6 sm:gap-8 md:gap-16 w-max items-center">
-            {[...trustedBrands, ...trustedBrands, ...trustedBrands, ...trustedBrands].map((brand, i) => (
-              <a
-                key={i}
-                href={brand.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 flex items-center justify-center transition-all duration-300 hover:-translate-y-1"
-              >
-                <img
-                  src={brand.src}
-                  alt={brand.name}
-                  className={`object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 dark:invert dark:hover:invert-0 transition-all duration-300 ${brand.className || "h-8 md:h-12 w-auto max-w-[140px] md:max-w-[180px]"}`}
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Brand Navigator */}
-      <section className="py-8 md:py-16 lg:py-28 xl:py-32">
-        <div className="container">
-          <SectionHeading
-            tag="What We Do"
-            title="Four verticals. One obsession."
-            description="We're not your average agency that slaps a logo on everything and calls it a day. WePix runs four distinct verticals, each with its own team, strategy, and unhealthy amount of passion. Think of us as the Avengers of marketing, minus the capes (okay, sometimes capes)." />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
-            {brandCards.map((card, i) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-              >
-                <Link to={card.href}>
-                  <Card className="group h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50">
-                    {card.title === "Fashion" && (
-                      <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                        <img
-                          src={heroFashionLight}
-                          alt="Fashion marketing visuals"
-                          className="w-full h-full object-cover transition-all duration-500 dark:hidden"
-                          loading="lazy"
-                        />
-                        <img
-                          src={heroFashionDark}
-                          alt="Fashion marketing visuals"
-                          className="hidden w-full h-full object-cover transition-all duration-500 dark:block"
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    {card.title === "Academy" && (
-                      <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                        <img
-                          src={academyHeroLight}
-                          alt="Academy learning visuals"
-                          className="w-full h-full object-cover transition-all duration-500 dark:hidden"
-                          loading="lazy"
-                        />
-                        <img
-                          src={academyHeroDark}
-                          alt="Academy learning visuals"
-                          className="hidden w-full h-full object-cover transition-all duration-500 dark:block"
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    {card.title === "Business" && (
-                      <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                        <img
-                          src={businessHeroLight}
-                          alt="Business and growth visuals"
-                          className="w-full h-full object-cover transition-all duration-500 dark:hidden"
-                          loading="lazy"
-                        />
-                        <img
-                          src={businessHeroDark}
-                          alt="Business and growth visuals"
-                          className="hidden w-full h-full object-cover transition-all duration-500 dark:block"
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    {card.title === "Sourcing" && (
-                      <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                        <img
-                          src={sourcingHeroLight}
-                          alt="Sourcing visuals"
-                          className="w-full h-full object-cover transition-all duration-500 dark:hidden"
-                          loading="lazy"
-                        />
-                        <img
-                          src={sourcingHeroDark}
-                          alt="Sourcing visuals"
-                          className="hidden w-full h-full object-cover transition-all duration-500 dark:block"
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                    <CardContent className="p-5 sm:p-6">
-                      <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${card.color} flex items-center justify-center mb-4`}>
-                        <card.icon className="text-foreground" size={24} />
-                      </div>
-                      <h3 className="font-display text-lg font-semibold mb-2">{card.title}</h3>
-                      <p className="text-[0.8125rem] text-muted-foreground leading-relaxed">{card.description}</p>
-                      <div className="mt-4 flex items-center text-[0.8125rem] font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                        Explore <ArrowRight size={14} className="ml-1" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Case Studies Teaser */}
-      <section className="py-8 md:py-16 lg:py-24 xl:py-28 bg-muted/50">
-        <div className="container">
-          <SectionHeading
-            tag="Results"
-            title="Real brands. Real money. Real stories."
-            description="We don't do vanity metrics. Nobody cares about your 'reach' when you can't pay rent. Here's what happened when brands stopped settling for mid agencies and trusted us with their growth." />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-            {caseStudies.map((study, i) =>
-              <motion.div
-                key={study.brand}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}>
-                <Card className="h-full border-border/50">
-                  {study.brand === "Premium Westernwear" ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                      <img
-                        src="/ethnic-wear-results.png"
-                        alt="Case study performance dashboard"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : study.brand === "Baby Clothing" ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                      <img
-                        src="/baby-clothing-results.png"
-                        alt="Baby Clothing performance dashboard"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : study.brand === "Athleisure" ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                      <img
-                        src="/athleisure-results.png"
-                        alt="Athleisure performance dashboard"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : study.brand === "BoonBabies" ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                      <img
-                        src="/boonbabies-results.png"
-                        alt="BoonBabies performance dashboard"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : study.brand === "Nutmeg" ? (
-                    <div className="rounded-t-xl rounded-b-none border-0 border-b-2 overflow-hidden aspect-video bg-muted/40">
-                      <img
-                        src="/nutmeg-results.png"
-                        alt="Nutmeg performance dashboard"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  ) : (
-                    <ImagePlaceholder label={`${study.brand} results`} aspectRatio="video" className="rounded-t-xl rounded-b-none border-0 border-b-2" />
+          {/* 2. Proof strip */}
+          <div className="mt-14 border-t border-border pt-2 md:mt-20">
+            <dl className="grid grid-cols-2 lg:grid-cols-4">
+              {proof.map((f, i) => (
+                <div
+                  key={f.label}
+                  className={cn(
+                    "py-5 pr-4",
+                    i % 2 === 1 && "border-l border-border pl-4 lg:pl-6",
+                    i >= 2 && "border-t border-border lg:border-t-0",
+                    i === 2 && "lg:border-l lg:pl-6",
                   )}
-                  <CardContent className="p-5 sm:p-6">
-                    <span className="text-[0.6875rem] font-display font-semibold uppercase tracking-[0.15em] text-primary">{study.brand}</span>
-                    <p className="font-display text-xl font-semibold mt-2">{study.stat}</p>
-                    <p className="text-[0.8125rem] text-muted-foreground mt-3 leading-relaxed">{study.description}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            )}
-          </div>
-          <div className="text-center mt-7 md:mt-10">
-            <Link to="/fashion/case-studies">
-              <Button variant="outline" className="font-display font-medium gap-2">
-                View All Case Studies <ArrowRight size={16} />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Pillars */}
-      <section className="py-8 md:py-16 lg:py-20 xl:py-24 bg-background">
-        <div className="container">
-          <SectionHeading
-            tag="How We Scale"
-            title="Our 4 Secret Pillars"
-            description="We're not your average agency that slaps a logo on everything and calls it a day. WePix runs four distinct verticals, each with its own team, strategy, and unhealthy amount of passion. Think of us as the Avengers of marketing, minus the capes (okay, sometimes capes)."
-          />
-
-          <div className="mt-6 md:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
-            {[
-              {
-                label: "Pillar 1",
-                title: "Build a Brand That Actually Hits",
-                body: "Stop guessing. We lock in your positioning, pricing, and vibe so your brand stands out and people get it instantly.",
-              },
-              {
-                label: "Pillar 2",
-                title: "Know Where Every Rupee Goes",
-                body: "No more blind spending. Clean tracking, clear dashboards, and systems that show what’s working and what’s wasting money.",
-              },
-              {
-                label: "Pillar 3",
-                title: "Turn Content Into Sales Machines",
-                body: "Content that grabs attention. Funnels that convert. Ads that actually bring in buyers, not just views.",
-              },
-              {
-                label: "Pillar 4",
-                title: "Make More From What You Already Have",
-                body: "Emails, remarketing, smart offers. More repeat buyers, better cash flow, and growth that doesn’t break your brand.",
-              },
-            ].map((pillar, i) => {
-              const isActive = activePillar === i;
-              return (
-                <motion.button
-                  key={pillar.label}
-                  type="button"
-                  onClick={() => setActivePillar(activePillar === i ? null : i)}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: i * 0.08 }}
-                  className="text-left"
                 >
-                  <div
-                    className={`relative h-full rounded-[2rem] border overflow-hidden transition-colors duration-400 ${
-                      isActive ? "bg-foreground text-background border-foreground/70" : "bg-muted/70 border-border/60"
-                    }`}
-                  >
-                    <div
-                      className={`absolute inset-x-0 top-0 h-6 transition-opacity duration-400 ${
-                        isActive ? "opacity-0" : "opacity-100 bg-gradient-to-r from-primary/18 via-primary/6 to-transparent"
-                      }`}
-                    />
-                    <div className="relative flex flex-col justify-between h-full p-5 md:p-6 gap-4">
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between text-[0.75rem] font-semibold tracking-[0.12em] uppercase">
-                          <span className={isActive ? "text-primary-foreground/80" : "text-muted-foreground"}>
-                            {pillar.label}
-                          </span>
-                          <span
-                            className={`flex h-6 w-6 items-center justify-center rounded-full border text-[0.7rem] leading-none transition-colors duration-300 ${
-                              isActive
-                                ? "border-background/80 bg-background/15 text-background"
-                                : "border-border/80 bg-background/40 text-muted-foreground"
-                            }`}
-                          >
-                            +
-                          </span>
-                        </div>
-                        <h3
-                          className={`font-display text-lg md:text-xl font-semibold leading-snug ${
-                            isActive ? "" : "text-foreground"
-                          }`}
-                        >
-                          {pillar.title}
-                        </h3>
-                        <motion.p
-                          className={`text-[0.8125rem] leading-relaxed ${
-                            isActive ? "text-primary-foreground/85" : "text-muted-foreground"
-                          }`}
-                          initial={false}
-                          animate={{
-                            opacity: isActive ? 1 : 0,
-                            height: isActive ? "auto" : 0,
-                            marginTop: isActive ? 4 : 0,
-                          }}
-                          transition={{ duration: 0.3 }}
-                        >
-                          {pillar.body}
-                        </motion.p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Manifesto Teaser */}
-      <section className="py-8 md:py-14 lg:py-20">
-        <div className="container max-w-3xl text-center">
-          <SectionHeading tag="Our Philosophy" title="We have opinions. Strong ones." className="!mb-6 md:!mb-10" />
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mt-1 md:mt-0">
-            We’re not into copy-paste marketing or “just boost the post, bro” strategies. We build brands people actually care about. The kind where customers jump into your DMs saying, “I need this.” We think differently. We build differently.<br></br> <b>Yeah, we even wrote a whole manifesto about it. Because why not?</b>
-          </p>
-          <Link to="/manifesto">
-            <Button variant="outline" className="mt-6 md:mt-8 font-display font-medium gap-2">
-              Read the Manifesto <ArrowRight size={16} />
-            </Button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Founders */}
-      <section className="py-8 md:py-16 lg:py-24 xl:py-28 bg-muted/50">
-        <div className="container">
-          <SectionHeading tag="The Crew" title="Built by people who execute, not just present." />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                name: "Abdul",
-                role: "Founder & CEO",
-                bio: (<>
-                Fashion Brand Expert & Growth Consultant Grew up in <TirupurTooltip /> where fabric and ambition go hand in hand. Watched incredible products die because of bad marketing and decided that had to stop. Today he turns D2C fashion brands from hidden gems into sold out stories. Numbers, strategy, growth, he feels it before the data even shows it.</>),
-                photo: founderAbdulImage,
-                social: {
-                  linkedin: "https://www.linkedin.com/in/abdulnavas/",
-                  instagram: "https://www.instagram.com/abdul_navas/ ",
-                  x: "https://x.com/talkswithabdul",
-                },
-              },
-              {
-                name: "Santhosh",
-                role: "Co-Founder & CFO",
-                bio: "Principal Brand Consultant Every rupee has a job and he makes sure it does it well. Santhosh keeps the financial engine running clean so the team can focus on delivering results. Budgets balance, cash flows right, and clients stay profitable. The kind of person who finds problems in the numbers before they become actual problems.",
-                photo: founderSanthoshImage,
-                social: {
-                  linkedin: "https://www.linkedin.com/in/santhosh-wepix/",
-                  instagram: "https://www.instagram.com/santhosh_wepix/",
-                  x: "https://x.com/",
-                },
-              }
-            ].map((founder) =>
-              <Card key={founder.name} className="border-border/50 overflow-hidden">
-                {founder.photo ? (
-                  <div className="aspect-square w-full overflow-hidden border-0 border-b-2">
-                    <img
-                      src={founder.photo}
-                      alt={founder.name}
-                      className="w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                ) : (
-                  <ImagePlaceholder
-                    label={`${founder.name} photo`}
-                    aspectRatio="square"
-                    className="rounded-none border-0 border-b-2"
-                  />
-                )}
-                <CardContent className="p-5 sm:p-6 md:p-8">
-                  <h3 className="font-display text-lg font-semibold">{founder.name}</h3>
-                  <p className="text-[0.8125rem] text-primary font-medium mt-1">{founder.role}</p>
-                  <p className="text-[0.8125rem] text-muted-foreground mt-3 leading-relaxed">{founder.bio}</p>
-                  <div className="mt-4">
-                    <Link
-                      to={
-                        founder.name.includes("Abdul")
-                          ? "/abdul"
-                          : "/santhosh"
-                      }
-                      className="inline-flex items-center text-[0.8125rem] font-medium text-primary hover:text-primary/80"
-                    >
-                      Know more about {founder.name.split(" ")[0]} <ArrowRight size={14} className="ml-1" />
-                    </Link>
-                  </div>
-                  <div className="mt-5 flex items-center gap-3">
-                    <a
-                      href={founder.social?.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${founder.name} LinkedIn`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors"
-                    >
-                      <Linkedin size={18} className="text-[#0A66C2]" />
-                    </a>
-                    <a
-                      href={founder.social?.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${founder.name} Instagram`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors"
-                    >
-                      <Instagram size={18} className="text-[#E4405F]" />
-                    </a>
-                    <a
-                      href={founder.social?.x}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${founder.name} X`}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 hover:bg-muted/80 transition-colors"
-                    >
-                      <XLogo size={18} className="text-black dark:text-white" />
-                    </a>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-          <div className="mt-8 md:mt-10 text-center">
-            <p className="text-[0.875rem] md:text-base text-muted-foreground mb-4">
-              “Agencies show you decks. Our crew shows you dashboards that actually move.”
+                  <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">{f.label}</dt>
+                  <dd className="mt-1.5 font-display text-3xl font-semibold tabular-nums tracking-tight md:text-5xl">
+                    {f.count && !lite ? (
+                      <Suspense fallback={f.value}>
+                        <span className="sr-only">{f.value}</span>
+                        <span aria-hidden="true">
+                          {f.count.prefix}
+                          <CountUp to={f.count.to} duration={1.2} />
+                          {f.count.suffix}
+                        </span>
+                      </Suspense>
+                    ) : (
+                      f.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-1 text-xs text-muted-foreground">Numbers as of {COMPANY_STATS.asOf}.</p>
+            <p className="mt-6 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Stores we've built include </span>
+              {storeNames.join(" · ")}{" "}
+              <Link to="/my-works" className="whitespace-nowrap font-semibold text-foreground underline underline-offset-4">
+                and {COMPANY_STATS.storesBuilt} more
+              </Link>
             </p>
-            <Link to="/people">
-              <Button variant="outline" className="font-display font-medium gap-2">
-                Meet the entire crew <ArrowRight size={16} />
-              </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Results */}
+      <section className={cn(SECTION, BAND)}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow className="text-[#958C83]">Results</Eyebrow>
+            <h2 className={H2}>Where our brands started, and where they are now.</h2>
+          </div>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+            {CLIENT_RESULTS.map((c) => (
+              <div key={c.brand} className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-4 md:p-6">
+                <p className="font-display text-base font-semibold leading-snug md:text-lg">{c.brand}</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#FBFAF9]/55">Started at</p>
+                <p className="mt-1 text-sm leading-snug text-[#FBFAF9]/85 md:text-[0.9375rem]">{c.before}</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#FBFAF9]/55">Now</p>
+                <p className="mt-1 font-display text-[2rem] font-semibold leading-none tracking-tight text-[#F04444] md:text-5xl">{c.after}</p>
+                <p className="mt-1 text-sm leading-snug text-[#FBFAF9]/80">{c.note}</p>
+              </div>
+            ))}
+          </Reveal>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#FBFAF9]/60">
+              Monthly sales as reported by each brand. Every brand is different: these are real results, not a promise of yours.
+            </p>
+            <Link
+              to="/fashion/case-studies"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 text-[0.9375rem] font-medium transition-colors hover:bg-white/10"
+            >
+              See the case studies <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Founder Content and Insights */}
-      <section className="py-8 md:py-14 lg:py-20">
+      {/* 4. Pick your door */}
+      <section className={cn(SECTION, "bg-muted/40")}>
         <div className="container">
-          <SectionHeading tag="Insights" title="Founder Content and Insights" />
-
-          {/* Instagram Reels */}
-          <div className="max-w-5xl mx-auto mb-10 md:mb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-10 items-center">
-              <div className="flex justify-center lg:justify-start">
-                <StackedReels />
-              </div>
-              <div>
-                <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-primary mb-2 block">Instagram Reels</span>
-                <h3 className="font-display text-xl font-semibold mb-3">From the Founder</h3>
-                <p className="text-muted-foreground text-[0.9375rem] leading-relaxed">Short form insights and behind the scenes content from Abdul Navas and the WePix team about building brands, experiments, marketing strategies, and business growth.</p>
-                <div className="flex gap-3 mt-4">
-                  <a href="https://instagram.com/abdul_navas" target="_blank" rel="noopener noreferrer" className="text-[0.8125rem] text-primary hover:underline">@abdul_navas</a>
-                  <a href="https://instagram.com/wepixindia" target="_blank" rel="noopener noreferrer" className="text-[0.8125rem] text-primary hover:underline">@wepixindia</a>
-                </div>
-              </div>
-            </div>
+          <div className="max-w-2xl">
+            <Eyebrow>Pick your door</Eyebrow>
+            <h2 className={H2}>Three kinds of people walk into WePix.</h2>
           </div>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
+            {paths.map((p) => (
+              <div
+                key={p.to}
+                className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 md:p-8"
+              >
+                <span className="absolute inset-x-0 top-0 h-1 bg-brand" aria-hidden="true" />
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-text">
+                    <p.icon size={18} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-lg font-semibold leading-snug">{p.who}</h3>
+                </div>
+                <p className="mt-6 font-display text-xl font-medium leading-snug tracking-tight md:text-[1.375rem]">
+                  <span className="mr-1 font-display text-3xl leading-none text-brand-text" aria-hidden="true">
+                    &ldquo;
+                  </span>
+                  {p.problem}
+                </p>
+                <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{p.what}</p>
+                <Link
+                  to={p.to}
+                  className="group mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-foreground/20 px-6 text-[0.9375rem] font-medium transition-colors hover:border-brand hover:text-brand-text"
+                >
+                  {p.cta} <ArrowRight size={16} className="text-brand-text transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
-          {/* Testimonials */}
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-6 md:mb-10">
-              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-primary mb-2 block">Testimonials</span>
-              <h3 className="font-display text-xl font-semibold">What People Say About Working With Us</h3>
-              <p className="text-muted-foreground text-[0.9375rem] leading-relaxed mt-2 max-w-xl mx-auto">Feedback from founders, brands, and companies who have worked with the WePix team.</p>
-            </div>
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              className="w-full px-0 sm:px-6 md:px-10"
+      {/* 5. AI Studio band */}
+      <section className={cn(SECTION, BAND)}>
+        <div className="container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <Eyebrow className="text-[#958C83]">WePix AI Studio</Eyebrow>
+            <h2 className={H2}>Ad videos and model photos, without a shoot.</h2>
+            <p className="mt-4 text-base leading-relaxed text-[#FBFAF9]/75 md:text-lg">
+              Send us your product. We send back AI model photos from ₹10,000 for 100 images, and AI ad videos from ₹50,000 for 10.
+            </p>
+            <Link
+              to="/ai-studio"
+              className="mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-6 text-[0.9375rem] font-medium transition-colors hover:bg-white/10"
             >
-              <CarouselContent className="-ml-3 sm:-ml-4 md:-ml-4">
-                {testimonials.map((testimonial) => {
-                  const initials = testimonial.name
-                    .split(" ")
-                    .map((part) => part[0])
-                    .join("")
-                    .slice(0, 2)
-                    .toUpperCase();
-
-                  return (
-                    <CarouselItem key={testimonial.name} className="pl-3 sm:pl-4 md:basis-1/2 lg:basis-1/3">
-                      <Card className="h-full border-border/50">
-                        <CardContent className="p-5 sm:p-6">
-                          <div className="flex items-center gap-3 mb-4">
-                            <div className="rounded-full w-12 h-12 shrink-0 border border-border/40 bg-muted/40 flex items-center justify-center">
-                              <span className="text-[0.75rem] font-semibold text-foreground">{initials}</span>
-                            </div>
-                            <div>
-                              <h4 className="font-display text-[0.8125rem] font-semibold">{testimonial.name}</h4>
-                              <p className="text-[0.6875rem] text-muted-foreground">{testimonial.role}</p>
-                            </div>
-                          </div>
-                          <p className="text-[0.8125rem] text-muted-foreground italic leading-relaxed">"{testimonial.quote}"</p>
-                        </CardContent>
-                      </Card>
-                    </CarouselItem>
-                  );
-                })}
-              </CarouselContent>
-              <CarouselPrevious className="left-1 sm:left-0 md:-left-2 h-7 w-7 sm:h-8 sm:w-8" />
-              <CarouselNext className="right-1 sm:right-0 md:-right-2 h-7 w-7 sm:h-8 sm:w-8" />
-            </Carousel>
-            {/* <p className="text-center text-[0.6875rem] text-muted-foreground mt-6">Powered by <a href="https://sayabout.us" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">sayabout.us</a></p> */}
+              See AI Studio <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:col-span-7">
+            {aiVideos.map((v, i) => (
+              <figure key={v.id} className={cn(i === 1 && "lg:mt-10")}>
+                <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black">
+                  <LoopVideo id={v.id} title={v.title} className="absolute inset-0 h-full w-full" />
+                </div>
+                <figcaption className="mt-2 text-xs leading-snug text-[#FBFAF9]/60">{AI_LABEL}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <CTABanner
-        headline="You don’t need more ideas. You need direction."
-        subtext="Let’s get on a call and figure out what actually moves your brand forward."
-        ctaLabel="Book a Free Call"
-      />
+      {/* 6. What we do differently */}
+      <section className={SECTION}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className={H2}>What we do differently.</h2>
+          </div>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6">
+            {different.map((d, i) => (
+              <div key={d.title} className="flex h-full flex-col rounded-3xl border border-border bg-card p-5 md:p-8">
+                <p className="font-display text-sm font-semibold tabular-nums text-brand-text">0{i + 1}</p>
+                <h3 className="mt-3 font-display text-xl font-semibold leading-snug md:text-2xl">{d.title}</h3>
+                <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground md:text-base">{d.text}</p>
+                {d.link && (
+                  <Link to={d.link.to} className="mt-5 inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-4">
+                    {d.link.label} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. The founders: real portraits and a line from each (Abdul, 9 Nov 2026) */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>The founders</Eyebrow>
+            <h2 className={H2}>The people behind WePix.</h2>
+          </div>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {founders.map((f) => (
+              <figure key={f.name} className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card">
+                <div className="aspect-[5/4] overflow-hidden bg-white">
+                  <img
+                    src={f.img}
+                    alt={`${f.name}, ${f.role} of WePix`}
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <blockquote className="flex-1 font-display text-lg font-medium leading-snug tracking-tight md:text-xl">
+                    <span className="mr-1 text-3xl leading-none text-brand-text" aria-hidden="true">
+                      &ldquo;
+                    </span>
+                    {f.quote}
+                  </blockquote>
+                  <figcaption className="mt-6 border-t border-border pt-4">
+                    <Link to={f.to} className="inline-flex min-h-11 items-center gap-1 font-display text-base font-semibold underline-offset-4 hover:underline">
+                      {f.name} <ArrowRight size={14} className="text-brand-text" aria-hidden="true" />
+                    </Link>
+                    <span className="block text-sm text-muted-foreground">{f.role}</span>
+                  </figcaption>
+                </div>
+              </figure>
+            ))}
+          </Reveal>
+
+          <div className="mt-6 grid grid-cols-1 items-center gap-6 md:mt-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-border bg-black">
+                <VideoFacade {...STRATEGY_VIDEO} title="How WePix grows brands, with Abdul" />
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <h3 className="font-display text-xl font-semibold leading-snug md:text-2xl">How WePix grows brands, with Abdul.</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">How we plan, launch and grow a brand. Tap to play.</p>
+              <div className="mt-4 flex flex-wrap gap-x-6">
+                <Link to="/people" className="inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-4">
+                  Meet the team <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link to="/about" className="inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-4">
+                  Read our story <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FAQ */}
+      <FaqSection faqs={faqs} heading="Questions people ask us first." />
+
+      {/* 9. Closing */}
+      <ClosingBand
+        title="Tell us about your"
+        accent="brand."
+        text="In 30 minutes we'll tell you honestly what to do next, even if it isn't working with us."
+      >
+        <p className="mt-6 text-sm text-[#FBFAF9]/70">
+          Not ready for a call?{" "}
+          <Link to="/fashion/masterclass" className="inline-flex min-h-11 items-center font-semibold text-[#FBFAF9] underline underline-offset-4">
+            Watch the masterclass, ₹299
+          </Link>
+        </p>
+      </ClosingBand>
     </Layout>
   );
-};
-
-export default Index;
+}

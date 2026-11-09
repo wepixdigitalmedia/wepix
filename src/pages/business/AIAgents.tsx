@@ -1,126 +1,142 @@
+/**
+ * AI Employees and AI Agents: /business/ai-agents.
+ *
+ * Rewritten 9 Nov 2026 (old page in .audit/business-AIAgents.before.tsx: "AI army", "Karen from HR",
+ * href="#" links). Abdul: AI Employees (Meta Ads employee for D2C, lead gen employee for B2B) plus
+ * custom agents for manufacturers, price on the call. Facts in src/content/b2b.ts.
+ */
 import { Layout } from "@/components/layout/Layout";
-import { Card, CardContent } from "@/components/ui/card";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTABanner } from "@/components/shared/CTABanner";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { useGSAP, heroReveal, scrollFadeIn } from "@/hooks/useGSAP";
-import { Bot, MessageSquare, Users, BarChart3, Clock, ArrowRight } from "lucide-react";
+import { Card, ClosingBand, Eyebrow, FaqSection, H2, OfferHero, REVEAL, Reveal, SECTION, type Fact } from "@/components/offer/OfferBlocks";
+import { AI_AGENTS, AI_EMPLOYEES, AI_FAQS } from "@/content/b2b";
+import { useLiteMotion } from "@/hooks/useMediaQuery";
+import { cn } from "@/lib/utils";
+import { Bot, Check, ClipboardList, Hand, MessageCircle, PackageSearch, UserCheck, BookOpen } from "lucide-react";
 
-const agents = [
-  { title: "Sales Call Setter Agent", description: "Books calls for you on autopilot. Handles objections, finds slots, sends confirmations. Your team just shows up and closes.", img: "Sales call setter interface", srcLight: "/ai-agent-setter-light.png", srcDark: "/ai-agent-setter-dark.png" },
-  { title: "Lead Qualifier Agent", description: "Filters out the time wasters. Talks to every lead, asks the right questions, sends only the serious ones to your closers.", img: "Lead qualifier dashboard", srcLight: "/ai-agent-qualifier-light.png", srcDark: "/ai-agent-qualifier-dark.png" },
-  { title: "WhatsApp Chat Agent", description: "Replies instantly. Handles queries, shares products, processes orders, and escalates when needed. Feels human. Works like a machine.", img: "WhatsApp chat agent demo", srcLight: "/ai-agent-chat-light.png", srcDark: "/ai-agent-chat-dark.png" },
-  { title: "Instagram DM Agent", description: "Never miss a DM again. Captures leads, answers questions, and turns casual scrollers into buyers.", img: "Instagram DM agent interface", srcLight: "/ai-agent-dm-light.png", srcDark: "/ai-agent-dm-dark.png" },
+const facts: Fact[] = [
+  { label: "Works on", value: "WhatsApp, website, email" },
+  { label: "Built on", value: "Your catalogue and SOPs" },
+  { label: "Hands off to", value: "A person on your team" },
+  { label: "Price", value: "Quoted after a call" },
 ];
 
-const useCases = [
-  { icon: MessageSquare, title: "Customer Support", description: "Our AI agents are always on, 24/7, across WhatsApp, web, and email. They never sleep, never get cranky, and never say 'let me check with my supervisor.' Your customers will think they’re talking to a full squad of support pros." },
-  { icon: Users, title: "Lead Qualification", description: "Stop wasting your team’s time on tire-kickers. Our AI agents qualify leads, ask the right questions, and pass the hot ones straight to your closers. It’s like having a bouncer for your sales pipeline." },
-  { icon: BarChart3, title: "Data Analysis", description: "No need for a data scientist (or to learn Python). Ask your AI agent questions in plain English and get real answers that actually make sense. You get the insights without the complexity." },
-  { icon: Clock, title: "Workflow Automation", description: "Forget about follow-ups, reminders, scheduling, and all that other stuff that eats up time. Our AI agents handle it so your team can focus on work that actually requires brainpower." },
-  { icon: Bot, title: "Internal Knowledge Base", description: "Get your AI to learn your docs, SOPs, and processes. New team members can ask the AI for info instead of pestering Karen from HR for the hundredth time. She'll thank you." },
-];
+const agentIcons = [MessageCircle, PackageSearch, UserCheck, BookOpen];
 
-const industries = ["SaaS & Tech", "Manufacturing", "E-commerce", "Healthcare", "Education", "Professional Services"];
+const steps = [
+  { title: "A 30-minute call", text: "We map one job the agent should do, where it runs and when it hands over to a person." },
+  { title: "We build it on your data", text: "Catalogue, SOPs and past answers. You test it on real questions before it goes live." },
+  { title: "It goes live, we watch it", text: "We check its conversations in the first weeks and fix what it gets wrong." },
+];
 
 export default function AIAgents() {
-  const containerRef = useGSAP((container) => {
-    heroReveal(container);
-    scrollFadeIn(".gsap-usecase", container, { stagger: 0.08, y: 25 });
-    scrollFadeIn(".gsap-agent", container, { stagger: 0.1, y: 30 });
-  });
+  const lite = useLiteMotion();
 
   return (
     <Layout>
-      <div ref={containerRef}>
-        <section className="gsap-hero-section py-10 sm:py-14 md:py-24 lg:py-32">
-          <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-12 items-center">
-              <div>
-                <span className="gsap-hero-tag inline-block text-sm font-medium text-muted-foreground mb-4 opacity-0 px-3 py-1 rounded-full border border-border bg-muted">AI Agents</span>
-                <h1 className="gsap-hero-title font-display text-4xl md:text-5xl lg:text-6xl font-semibold opacity-0">AI Agents That Never Sleep</h1>
-                <p className="gsap-hero-desc mt-4 text-lg text-muted-foreground opacity-0">Say goodbye to basic chatbots that always say, "Sorry, I didn’t understand." Our AI agents are designed for YOUR business, powered by YOUR data, and connected to YOUR tools. They get the context, learn as they go, and actually take action. No more pretending to help.</p>
-              </div>
-              <div className="gsap-hero-cta opacity-0 rounded-xl bg-muted/40 aspect-square overflow-hidden">
-                <img
-                  src="/business-ai-agent-hero.png"
-                  alt="AI agent interface and workflow intelligence dashboard"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+      <OfferHero
+        lite={lite}
+        tag="AI Employees and AI Agents · built by WePix"
+        headline="Let AI handle the repeat work,"
+        accent="and your team handle the buyers."
+        dream="AI Employees for daily jobs and custom agents for manufacturers, trained on your own data."
+        lead="They answer enquiries, follow up and keep watch on your numbers. Anything serious or about money goes to a person on your team."
+        secondary={{ href: "#employees", label: "See what they do" }}
+        underButtons={<p>Priced per job, quoted after a 30-minute call.</p>}
+        weDo={["Map the job with you", "Build it on your catalogue and SOPs", "Connect WhatsApp, website, email or Meta", "Watch and fix it in the first weeks"]}
+        youDo={["Tell us the questions it can answer", "Approve before it goes live", "Take the conversations it hands over"]}
+        facts={facts}
+      />
 
-        <section className="py-10 md:py-16 lg:py-24 border-t border-border">
-          <div className="container max-w-3xl">
-            <h2 className="font-display text-3xl font-semibold mb-4">Meet the AI Agents That Do More Than Talk</h2>
-            <p className="text-lg text-muted-foreground mb-8">Most "AI chatbots" are just glorified FAQ pages with a text box. Ours? Totally different. They're trained on YOUR business data, synced with your CRM, email, and WhatsApp. They pick up from every convo and actually get stuff done. They schedule appointments, follow up with leads, and update your database. Basically, they’re the perfect employee, minus the coffee breaks.</p>
-            <div className="rounded-xl bg-muted/40 flex items-center justify-center aspect-[21/9] overflow-hidden">
-              <img
-                src="/ai-agent-architecture.png"
-                alt="AI agent architecture diagram connecting CRM, database, WhatsApp, ads and email"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
+      {/* AI Employees */}
+      <section id="employees" className={cn(SECTION, "scroll-mt-28 border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>AI Employees</Eyebrow>
+            <h2 className={H2}>Two AI Employees for jobs that repeat every day</h2>
           </div>
-        </section>
-
-        <section className="py-10 md:py-16 lg:py-24 bg-muted/30">
-          <div className="container">
-            <SectionHeading tag="Use Cases" title="Level Up Your Business with These 5 AI Agent Powers" />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-              {useCases.map((uc) => (
-                <div key={uc.title} className="gsap-usecase opacity-0">
-                  <Card className="h-full rounded-xl border-border">
-                    <CardContent className="p-6">
-                      <uc.icon className="text-foreground mb-3" size={22} />
-                      <h3 className="font-display text-base font-semibold">{uc.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-2">{uc.description}</p>
-                    </CardContent>
-                  </Card>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {AI_EMPLOYEES.map((e) => (
+              <Card key={e.name} className="h-full">
+                <div className="flex h-full flex-col p-6 md:p-8">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-foreground text-background">
+                      <Bot size={18} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold leading-snug">{e.name}</h3>
+                      <p className="text-sm text-muted-foreground">For {e.for}</p>
+                    </div>
+                  </div>
+                  <ul className="mt-5 flex-1 space-y-3">
+                    {e.does.map((d) => (
+                      <li key={d} className="flex items-start gap-3 text-[0.9375rem] leading-snug">
+                        <Check className="mt-0.5 shrink-0 text-brand-text" size={16} strokeWidth={2.75} aria-hidden="true" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 flex items-start gap-2 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                    <Hand className="mt-0.5 shrink-0" size={14} aria-hidden="true" />
+                    <span>{e.handsOff}</span>
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              </Card>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
-        <section className="py-10 md:py-16 lg:py-24">
-          <div className="container max-w-3xl">
-            <SectionHeading tag="Industries" title="Industries we've built agents for" align="left" />
-            <div className="flex flex-wrap gap-2">
-              {industries.map((ind) => (
-                <span key={ind} className="px-4 py-2 rounded-lg bg-muted text-sm font-medium border border-border">{ind}</span>
-              ))}
-            </div>
+      {/* Custom agents */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>Custom agents for manufacturers</Eyebrow>
+            <h2 className={H2}>Agents built around how a factory actually works</h2>
           </div>
-        </section>
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+            {AI_AGENTS.map((a, i) => {
+              const Icon = agentIcons[i] ?? ClipboardList;
+              return (
+                <Card key={a.name} className="h-full">
+                  <div className="p-6">
+                    <Icon className="text-brand-text" size={22} aria-hidden="true" />
+                    <h3 className="mt-4 font-display text-lg font-semibold">{a.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{a.where}</p>
+                    <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{a.does}</p>
+                  </div>
+                </Card>
+              );
+            })}
+          </Reveal>
+        </div>
+      </section>
 
-        <section className="py-10 md:py-16 lg:py-24 bg-muted/30">
-          <div className="container">
-            <SectionHeading tag="Our Agents" title="Your AI Agent Starts Here" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {agents.map((agent) => (
-                <div key={agent.title} className="gsap-agent opacity-0">
-                  <Card className="h-full rounded-xl border-border overflow-hidden">
-                    <ImagePlaceholder label={agent.img} srcLight={agent.srcLight} srcDark={agent.srcDark} alt={agent.title} aspectRatio="video" />
-                    <CardContent className="p-4 sm:p-5">
-                      <h3 className="font-display text-sm sm:text-base font-semibold">{agent.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-2">{agent.description}</p>
-                      <a href="#" className="inline-flex items-center gap-1 text-sm font-medium text-primary mt-4 hover:underline">
-                        Implement Today <ArrowRight size={14} />
-                      </a>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
+      {/* How it works */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>How it works</Eyebrow>
+            <h2 className={H2}>From call to live agent in three steps</h2>
           </div>
-        </section>
-      </div>
-      <CTABanner headline="Ready to deploy your AI army?" subtext="Book a consultation. We'll discuss your use case and show you exactly how an AI agent would work for your business." ctaLabel="Book a Consultation" />
+          <ol className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+            {steps.map((s, i) => (
+              <li key={s.title} className="rounded-2xl border border-border bg-card p-6">
+                <span
+                  className={cn("flex h-10 w-10 items-center justify-center rounded-full font-display text-base font-semibold", i === 0 ? "bg-brand text-brand-foreground" : "border border-border bg-background")}
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-semibold">{s.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <FaqSection faqs={AI_FAQS} heading="Questions business owners ask us" />
+
+      <ClosingBand title="Pick one repeat job." accent="We'll show you the agent for it." text="A 30-minute call. We map the job, where it runs and when it hands over, then quote." />
     </Layout>
   );
 }

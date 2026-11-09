@@ -48,11 +48,9 @@ export default function WorkProjectDetail() {
           <p className="mt-3 text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl">{work.description}</p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#" target="_blank" rel="noopener noreferrer">
-              <Button>Visit live website</Button>
-            </a>
-            <Link to="/contact">
-              <Button variant="outline">Start a similar project</Button>
+            {/* "Visit live website" removed 9 Nov 2026: it pointed to "#" (no store URLs in the data yet). */}
+            <Link to="/fashion/shopify">
+              <Button>Start a similar project</Button>
             </Link>
           </div>
 

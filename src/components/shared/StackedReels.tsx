@@ -52,7 +52,7 @@ const InstagramPlaceholder = ({
           </div>
         </div>
 
-        <div className="mt-12 text-[0.875rem] font-display font-medium text-primary/40 tracking-wide uppercase">
+        <div className="mt-12 text-[0.875rem] font-display font-medium text-muted-foreground tracking-wide uppercase">
           Swipe or Click to Play
         </div>
         
@@ -151,14 +151,29 @@ export function StackedReels() {
   // - reel-card-1: third image   -> reel-thumb-3
   // - reel-card-0: fourth image  -> reel-thumb-4
   const inactiveThumbnailByIndex: Record<number, string> = {
-    0: "/reel-thumb-4.png",
-    1: "/reel-thumb-3.png",
-    3: "/reel-thumb-1.png",
-    4: "/reel-thumb-2.png",
+    0: "/reel-thumb-4.webp",
+    1: "/reel-thumb-3.webp",
+    3: "/reel-thumb-1.webp",
+    4: "/reel-thumb-2.webp",
   };
+
+  // Only fetch Instagram's heavy embed script once the reels are near the screen.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [nearScreen, setNearScreen] = useState(false);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || nearScreen) return;
+    if (!("IntersectionObserver" in window)) { setNearScreen(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setNearScreen(true); io.disconnect(); }
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [nearScreen]);
 
   // Load Instagram embed script and process embeds
   useEffect(() => {
+    if (!nearScreen) return;
     if (!document.getElementById("instagram-embed-script")) {
       const script = document.createElement("script");
       script.id = "instagram-embed-script";
@@ -175,10 +190,10 @@ export function StackedReels() {
         }
       }, 50);
     }
-  }, [activeIndex]);
+  }, [activeIndex, nearScreen]);
 
   return (
-    <div className="w-full flex justify-center lg:justify-start items-center min-h-[min(64vw,300px)] sm:min-h-[min(70vw,380px)] md:min-h-[560px] py-3 sm:py-4 md:py-10 touch-none">
+    <div ref={rootRef} className="w-full flex justify-center lg:justify-start items-center min-h-[min(64vw,300px)] sm:min-h-[min(70vw,380px)] md:min-h-[560px] py-3 sm:py-4 md:py-10 overflow-x-clip touch-pan-y">
       <motion.div 
         className="relative w-[280px] md:w-[320px] aspect-[9/16] z-10"
         onMouseEnter={() => setIsHovered(true)}
@@ -235,7 +250,7 @@ export function StackedReels() {
                 id={`reel-container-${i}`} 
                 className={`w-full h-full bg-muted flex items-center justify-center overflow-y-auto ${activeIndex !== i ? 'pointer-events-none' : ''} [&>iframe]:!min-w-0 [&>iframe]:!w-full [&>iframe]:!h-full [&>iframe]:!m-0 [&>iframe]:!border-none`}
               >
-                <InstagramEmbed url={url} isActive={isActive} thumbnailSrc={thumbnailSrc} />
+                <InstagramEmbed url={url} isActive={isActive && nearScreen} thumbnailSrc={thumbnailSrc} />
               </div>
             </motion.div>
           );

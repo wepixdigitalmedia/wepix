@@ -1,319 +1,364 @@
+/**
+ * Shopify Store Build: /fashion/shopify
+ *
+ * Copy source: vault Knowledge/Website/Page Copy - Shopify.md (v1, 9 Nov 2026), built "with
+ * defaults" (Abdul): no price number yet, WeBlanks is the only store shown, and every CONFIRM line
+ * (product cap, revision rounds, support days, migration, standalone promise, handover video,
+ * COD confirmation flow) is left off.
+ *
+ * Facts from Abdul: sold on its own and inside Kickstarter and Scale; a store goes live in 3 weeks.
+ * One build with one checklist replaces the old Starter / Growth / Enterprise packages that had no
+ * prices (Hormozi: one clear offer). The old page is backed up in .audit/ShopifyService.before.tsx.
+ */
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTABanner } from "@/components/shared/CTABanner";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { BookingFormDialog } from "@/components/shared/BookingFormDialog";
-import { useGSAP, heroReveal, scrollFadeIn } from "@/hooks/useGSAP";
-import { ArrowRight, Check, ShoppingBag, Palette, Zap, BarChart3, Search, Smartphone, Shield, Headphones } from "lucide-react";
-import { motion } from "framer-motion";
+import {
+  BookCall,
+  ClosingBand,
+  Eyebrow,
+  FaqSection,
+  H2,
+  OfferHero,
+  ProblemBlock,
+  QuestionsSection,
+  REVEAL,
+  Reveal,
+  SECTION,
+  type Fact,
+  type Question,
+} from "@/components/offer/OfferBlocks";
+import { useLiteMotion } from "@/hooks/useMediaQuery";
+import { cn } from "@/lib/utils";
 import shopifyPartnerBadge from "@/assets/shopify-partner.svg";
-import { useState } from "react";
+import { ArrowRight, BarChart3, Check, Eye, Minus, Radar, Timer, Users, Wallet } from "lucide-react";
 
-const services = [
-  { icon: Palette, title: "Custom Themes That Slay", desc: "No basic templates. We craft Shopify themes that speak your brand’s language and stand out from the crowd." },
-  { icon: ShoppingBag, title: "Smooth Store Setup & Migration", desc: "Switching from WooCommerce, Magento, or starting fresh? We move you to Shopify with zero hassle, no data loss, and zero downtime." },
-  { icon: Smartphone, title: "SEO & Speed That Gets You Noticed", desc: "Fast-loading pages with clean, optimized code. Google’s happy and so are your customers." },
-  { icon: Search, title: "Boost Your Conversions", desc: "We create pages and flows that turn browsers into buyers, maximizing AOV and cutting down cart abandonment." },
-  { icon: BarChart3, title: "Mobile-First, Always", desc: "More than 70% of fashion shoppers are on mobile. We design your store to be smooth, fast, and easy to scroll through on any device." },
-  { icon: Shield, title: "Automation & App Integrations", desc: "From Klaviyo to Shiprocket, Razorpay to WhatsApp, integrate the tools you need to keep your store running on autopilot." },
+const weDo = [
+  "Store design and build",
+  "Product upload",
+  "COD, UPI and payment gateway",
+  "Shipping setup",
+  "WhatsApp chat on your store",
+  "Meta pixel and Conversions API",
+];
+const youDo = ["Send logo, product photos and logins in week 1", "Approve within 48 hours"];
+
+const facts: Fact[] = [
+  { label: "Live in", value: "3 weeks" },
+  { label: "Built for", value: "Phones first" },
+  { label: "For", value: "Clothing and jewellery brands" },
+  { label: "We are", value: "An official Shopify Partner" },
 ];
 
-const process = [
-  { step: "01", title: "Discovery Call", desc: "We don’t do boring questionnaires. We take the time to get to know your brand, products, audience, and revenue goals with a real conversation." },
-  { step: "02", title: "Strategy & Wireframing", desc: "We map out your store’s information architecture, user flows, and wireframes tailored to your catalog and the customer journey. No cookie-cutter solutions here." },
-  { step: "03", title: "Design & Development", desc: "Pixel-perfect design meets Shopify Liquid and Hydrogen development. You review, we tweak until it’s exactly what you want." },
-  { step: "04", title: "Testing & Launch", desc: "We do cross-device testing, verify payment gateways, perform speed audits, and make sure your launch goes smoothly with post-launch support." },
+const questions: Question[] = [
+  {
+    q: "Will it be worth the money?",
+    worries: [
+      {
+        icon: Users,
+        problem: "A freelancer will do it for less.",
+        fix: "We're one team that also runs ads, tracking and content, so your store is built to work with your Meta ads from day 1.",
+      },
+      {
+        icon: Wallet,
+        problem: "I'll get surprise app bills later.",
+        fix: "We set up only what you need and tell you each monthly cost upfront. Apps bill to your own account.",
+      },
+    ],
+  },
+  {
+    q: "Will it sell?",
+    worries: [
+      {
+        icon: Eye,
+        problem: "Visitors look but don't buy.",
+        fix: "Built for phones first: fast pages, clear sizes and prices, and COD and UPI at checkout.",
+      },
+      {
+        icon: Radar,
+        problem: "Meta doesn't learn from my sales.",
+        fix: "Meta pixel and Conversions API set up and tested before launch, so every sale teaches your ads who buys.",
+      },
+    ],
+  },
+  {
+    q: "How long will it take?",
+    worries: [
+      {
+        icon: Timer,
+        problem: "Store builds drag on for months.",
+        fix: "Your store goes live in 3 weeks once we have your logo, product photos and logins.",
+      },
+    ],
+  },
+  {
+    q: "How much of my time will it take?",
+    worries: [
+      {
+        icon: BarChart3,
+        problem: "I don't know Shopify.",
+        fix: "You send the basics and approve within 48 hours. We handle the rest and show you how to run your store.",
+      },
+    ],
+  },
 ];
 
-const plans = [
-  {
-    name: "Starter Store",
-    price: "Unlock Price → Contact Us",
-    desc: "For new D2C brands launching their first Shopify store.",
-    features: [
-      "Premium theme customization",
-      "Up to 50 product uploads",
-      "Mobile-responsive design",
-      "Payment gateway setup",
-      "Basic SEO setup",
-      "2 rounds of revisions",
-    ],
-  },
-  {
-    name: "Growth Store",
-    price: "Unlock Price → Contact Us",
-    badge: "Popular",
-    desc: "For brands ready to scale with a conversion-optimized store.",
-    features: [
-      "Custom theme development",
-      "Up to 200 product uploads",
-      "Advanced product filtering",
-      "Klaviyo/email integration",
-      "Speed & SEO optimization",
-      "App integrations (up to 5)",
-      "4 rounds of revisions",
-      "30 days post-launch support",
-    ],
-  },
-  {
-    name: "Enterprise Store",
-    price: "Unlock Price → Contact Us",
-    desc: "For established brands needing a fully custom, high-performance store.",
-    features: [
-      "Fully custom design & dev",
-      "Unlimited product uploads",
-      "Custom app development",
-      "Multi-currency & language",
-      "Advanced analytics setup",
-      "Headless/Hydrogen option",
-      "Dedicated project manager",
-      "90 days post-launch support",
-    ],
-  },
+const included = [
+  "Store design on a premium Shopify theme, made for your brand",
+  "Built for phones first, fast on mobile data",
+  "Product upload, collections, filters and size charts",
+  "Payment gateway with UPI and COD",
+  "Shipping setup",
+  "WhatsApp chat on your store",
+  "Meta pixel, Conversions API and Google Analytics 4",
+  "Basic SEO: titles, descriptions and sitemap",
+];
+
+const notIncluded = [
+  "Your Shopify plan, billed to you by Shopify",
+  "Paid apps and paid themes, billed to your own account",
+  "Payment gateway and shipping charges",
+  "Product photos: WePix AI Studio makes them, from ₹10,000 for 100 images",
+];
+
+const compare = [
+  { row: "For", store: "Brands that already run their own ads", ks: "Brands that need the store and the ads" },
+  { row: "What", store: "The store build on this page", ks: "Store, Andromeda V2 content plan, ad video editing and Meta ads for 3 months" },
+  { row: "Price", store: "Quoted on the call", ks: "From ₹3.5L + GST" },
+];
+
+const faqs = [
+  { q: "Who owns the store?", a: "You do. It's set up in your name, on your own Shopify account." },
+  { q: "Do I pay Shopify separately?", a: "Yes. Your Shopify plan and any paid apps bill to your own account. We tell you each cost upfront." },
+  { q: "How long does it take?", a: "3 weeks once we have your logo, product photos and logins." },
+  { q: "How much does it cost?", a: "It depends on your products and what your store needs. You get the exact price in writing after the call." },
+  { q: "Do you also run ads?", a: "Yes, in Kickstarter and Scale. Both include the store." },
+  { q: "Can you make product photos?", a: "Yes, with WePix AI Studio: model photos, close-ups and detail shots from ₹10,000 for 100 images." },
+  { q: "What if I need custom features?", a: "Tell us on the call and we'll quote them separately." },
+  { q: "What happens on the call?", a: "30 minutes. We look at your products and your current store, if you have one, and tell you honestly what you need." },
 ];
 
 export default function ShopifyService() {
-  const portfolioImages = [
-    { label: "Fashion Brand Store", src: "/fashion-brand-store.png", alt: "Fashion brand store homepage preview" },
-    { label: "D2C Lifestyle Store", src: "/d2c-lifestyle-store.png", alt: "D2C lifestyle store preview" },
-    { label: "Premium Apparel Store", src: "/premium-apparel-store.png", alt: "Premium apparel store preview" },
-  ];
-  const [activePortfolioIndex, setActivePortfolioIndex] = useState<number | null>(null);
-
-  const containerRef = useGSAP((container) => {
-    heroReveal(container);
-    scrollFadeIn(".gsap-service", container, { stagger: 0.08, y: 20 });
-    scrollFadeIn(".gsap-step", container, { stagger: 0.1, y: 20 });
-  });
+  const lite = useLiteMotion();
 
   return (
     <Layout>
-      <div ref={containerRef}>
-        {/* Hero */}
-        <section className="gsap-hero-section py-10 sm:py-12 md:py-20 lg:py-28">
-          <div className="container max-w-4xl">
-            <div className="flex flex-col items-center text-center">
+      <OfferHero
+        lite={lite}
+        tag="Shopify Store Build · Official Shopify Partner"
+        headline="A Shopify store built for the phone."
+        accent="Live in 3 weeks."
+        dream="A store that looks like the brand you're building, and makes buying easy on a phone."
+        lead="For clothing and jewellery brands. We design and build your Shopify store, set up COD, UPI, shipping and WhatsApp, and connect Meta tracking so your ads learn from every sale. You send your logo, products and logins. We do the rest."
+        secondary={{ href: "#included", label: "See what's included" }}
+        underButtons="30 minutes. We look at your products and your current store, if you have one, and tell you honestly what you need."
+        weDo={weDo}
+        youDo={youDo}
+        facts={facts}
+      />
+
+      <ProblemBlock
+        lite={lite}
+        story="Your Instagram looks premium. Your store doesn't."
+        reframe="The product isn't the problem. The store is."
+        causes={["Slow pages on mobile.", "A confusing checkout with no COD.", "Meta never learns who buys."]}
+      />
+
+      {/* Proof: a store we built and run ourselves */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <Eyebrow>Stores we've built</Eyebrow>
+            <h2 className={H2}>We build stores like we run our own. Because we do.</h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              WeBlanks is our own blank-apparel brand from Tirupur, on a store we built. Its product images come from WePix AI Studio.
+              Open it on your phone and try it yourself.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {["Built for phones, with a bottom menu that's easy to reach", "Collections, filters and clear prices", "Product images from WePix AI Studio"].map((t) => (
+                <li key={t} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                  <Check className="mt-1 shrink-0 text-brand-text" size={16} strokeWidth={2.75} aria-hidden="true" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="https://weblanks.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted"
+            >
+              Open weblanks.com <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="mx-auto w-full max-w-[280px] overflow-hidden rounded-[32px] border-[6px] border-foreground/90 bg-black shadow-xl">
               <img
-                src={shopifyPartnerBadge}
-                alt="Shopify Partner"
-                className="gsap-hero-tag h-10 w-auto mb-6 opacity-0 dark:invert"
+                src="/shopify/weblanks-phone.webp"
+                alt="The WeBlanks store on a phone: polo t-shirts banner, menu and cart"
+                width={480}
+                height={1039}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
               />
-              <span className="gsap-hero-tag inline-block text-sm font-medium text-muted-foreground mb-4 opacity-0 px-3 py-1 rounded-full border border-border bg-muted">Official Shopify Partner</span>
-              <h1 className="gsap-hero-title font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-[1.15] opacity-0">
-              Your Premium Shopify Store, Crafted for Fashion & D2C
-              </h1>
-              <p className="gsap-hero-desc mt-4 text-base text-muted-foreground max-w-2xl opacity-0">
-              Turn your iPhone shots into professional, high-end model content using WePixStudio.App. From seamless store design to stunning product photos, we take care of everything to make your brand look flawless from day one.
-              </p>
-              <div className="gsap-hero-cta mt-8 flex gap-4 opacity-0">
-                <BookingFormDialog triggerLabel="Get a Free Consultation" showArrow />
-              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Services */}
-        <section className="py-16 bg-muted/30">
-          <div className="container">
-            <SectionHeading tag="Services" title="What we build on Shopify" description="Full-service Shopify development tailored for fashion & D2C brands." />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-              {services.map((s) => (
-                <div key={s.title} className="gsap-service opacity-0">
-                  <Card className="h-full border-border">
-                    <CardContent className="p-5">
-                      <s.icon className="text-foreground mb-2" size={20} />
-                      <h3 className="font-display text-sm font-semibold">{s.title}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{s.desc}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      <QuestionsSection lite={lite} questions={questions} />
 
-        {/* Process */}
-        <section className="py-16 border-t border-border">
-          <div className="container max-w-3xl">
-            <SectionHeading tag="Process" title="How we build your store" align="left" />
-            <div className="space-y-4">
-              {process.map((p) => (
-                <div key={p.step} className="gsap-step flex gap-4 items-start opacity-0">
-                  <span className="font-display text-2xl font-bold text-muted-foreground/30 shrink-0 w-10">{p.step}</span>
-                  <div>
-                    <h3 className="font-display text-base font-semibold">{p.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">{p.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+      {/* One build, one checklist */}
+      <section id="included" className={cn(SECTION, "scroll-mt-28 border-t border-border bg-muted/40")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>What's included</Eyebrow>
+            <h2 className={H2}>Everything your store needs to sell.</h2>
           </div>
-        </section>
-
-        {/* Portfolio */}
-        <section className="py-16 bg-muted/30">
-          <div className="container max-w-5xl">
-            <SectionHeading tag="Portfolio" title="Stores we've built" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {portfolioImages.map((item, i) => (
-                <Card key={item.label} className="border-border overflow-hidden">
-                  <button
-                    type="button"
-                    className="aspect-[3/4] rounded-none border-0 overflow-hidden bg-muted/40 w-full text-left"
-                    onClick={() => setActivePortfolioIndex(i)}
-                  >
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-        {activePortfolioIndex !== null && (
-          <div
-            className="fixed inset-0 z-[120] bg-black/85 flex items-center justify-center p-4"
-            onClick={() => setActivePortfolioIndex(null)}
-          >
-            <button
-              type="button"
-              className="absolute top-4 right-4 text-white text-2xl leading-none"
-              onClick={() => setActivePortfolioIndex(null)}
-            >
-              ×
-            </button>
-            <button
-              type="button"
-              className="absolute left-4 text-white text-3xl leading-none"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePortfolioIndex((prev) => (prev === null ? 0 : (prev - 1 + portfolioImages.length) % portfolioImages.length));
-              }}
-            >
-              ‹
-            </button>
-            <img
-              src={portfolioImages[activePortfolioIndex].src}
-              alt={portfolioImages[activePortfolioIndex].alt}
-              className="max-w-full max-h-[90vh] rounded-xl"
-              onClick={(e) => e.stopPropagation()}
-            />
-            <button
-              type="button"
-              className="absolute right-4 text-white text-3xl leading-none"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePortfolioIndex((prev) => (prev === null ? 0 : (prev + 1) % portfolioImages.length));
-              }}
-            >
-              ›
-            </button>
-          </div>
-        )}
-
-        {/* Pricing */}
-        <section className="py-16 border-t border-border">
-          <div className="container">
-            <SectionHeading tag="Pricing" title="Transparent Pricing, No Surprises" description="Choose a package or request a custom quote. All prices are one-time project fees, no hidden costs, just clear and simple pricing." />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {plans.map((plan, i) => (
-                <motion.div
-                  key={plan.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                >
-                  <Card className={`h-full border-border flex flex-col ${i === 1 ? "ring-2 ring-primary" : ""}`}>
-                    <CardContent className="p-6 flex flex-col flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-display text-lg font-semibold">{plan.name}</h3>
-                        {plan.badge && <Badge className="text-xs bg-primary text-primary-foreground">{plan.badge}</Badge>}
-                      </div>
-                      <p className="text-sm text-muted-foreground mt-1 mb-4">{plan.desc}</p>
-                      <ul className="space-y-2 flex-1 mb-5">
-                        {plan.features.map((f) => (
-                          <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                            <Check size={14} className="text-foreground shrink-0 mt-0.5" /> {f}
-                          </li>
-                        ))}
-                      </ul>
-                      <BookingFormDialog triggerLabel="Get Started" triggerVariant={i === 1 ? "default" : "outline"} triggerSize="default" triggerClassName="w-full" />
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* WePixStudio Integration */}
-        <section className="py-16 border-t border-border">
-          <div className="container max-w-4xl">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <span className="inline-block text-xs font-medium text-muted-foreground mb-3 px-3 py-1 rounded-full border border-border bg-muted">Powered by WePixStudio</span>
-                <h2 className="font-display text-xl md:text-2xl font-semibold mb-3">Your Store + AI Content. One Team.</h2>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Most agencies leave you struggling for product photos after building your store. We’re different. With WePixStudio.App, our AI tool creates high-quality model content directly from your raw iPhone shots. No expensive studios, no photographers, no ₹50K per shoot. Just upload your garment photos and get professional, brand-ready images in minutes.
-                </p>
-                <ul className="space-y-2 mb-6">
-                  {["AI-powered photoshoots from raw product images", "Consistent brand aesthetic across hundreds of SKUs", "Get launch-ready content in minutes, not weeks", "Starting at ₹999/month on WePixStudio.App"].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <Check size={14} className="text-foreground shrink-0 mt-0.5" /> {item}
+          <div className="mt-10 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-12">
+            <Reveal lite={lite} {...REVEAL} className="lg:col-span-7">
+              <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 md:p-8">
+                <ul className="flex-1 space-y-3">
+                  {included.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                      <Check className="mt-1 shrink-0 text-brand-text" size={16} strokeWidth={2.75} aria-hidden="true" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <a href="https://wepixstudio.app/register" target="_blank" rel="noopener noreferrer">
-                  <Button variant="outline" className="font-medium gap-2">Try WePixStudio Free <ArrowRight size={16} /></Button>
-                </a>
-              </div>
-              <div className="relative h-[340px] rounded-2xl bg-muted/40 p-4">
-                <div className="absolute left-3 bottom-3 w-[46%] rounded-xl border border-border/50 overflow-hidden shadow-sm">
-                  <img
-                    src="/raw-iphone-shot-2.png"
-                    alt="Raw iPhone garment flat lay"
-                    className="w-full h-full object-cover aspect-[3/4]"
-                  />
-                </div>
-                <div className="absolute right-3 top-3 w-[46%] rounded-xl border border-border/50 overflow-hidden shadow-sm">
-                  <img
-                    src="/ai-generated-result-1.png"
-                    alt="AI-generated fashion model result"
-                    className="w-full h-full object-cover aspect-[3/4]"
-                  />
+                <div className="mt-8 border-t border-border pt-6 sm:flex sm:items-end sm:justify-between sm:gap-6">
+                  <div>
+                    <p className="font-display text-2xl font-semibold tracking-tight">Live in 3 weeks</p>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                      Your exact price depends on your products and comes in writing after the call. Custom features are quoted separately.
+                    </p>
+                  </div>
+                  <BookCall className="mt-6 w-full shrink-0 sm:mt-0 sm:w-auto" />
                 </div>
               </div>
+            </Reveal>
+            <div className="rounded-2xl border border-border bg-card p-6 md:p-8 lg:col-span-5">
+              <h3 className="font-display text-lg font-semibold">Not included, said plainly</h3>
+              <ul className="mt-5 space-y-4">
+                {notIncluded.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[0.9375rem] leading-relaxed">
+                    <Minus className="mt-1 shrink-0 text-muted-foreground" size={16} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Trust */}
-        <section className="py-16 bg-muted/30">
-          <div className="container max-w-3xl text-center">
-            <img
-              src={shopifyPartnerBadge}
-              alt="Shopify Partner"
-              className="h-8 w-auto mx-auto mb-4 dark:invert"
-            />
-            <h2 className="font-display text-xl md:text-2xl font-semibold mb-3">Official Shopify Partner</h2>
-            <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-              As a certified Shopify Partner, we have access to exclusive tools, priority support from Shopify, and deep expertise in the platform. Your store is in safe, certified hands.
-            </p>
+      {/* Two ways to buy (money model: the store, or the store plus ads) */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>Two ways to buy</Eyebrow>
+            <h2 className={H2}>Just the store, or the store and the ads.</h2>
           </div>
-        </section>
-      </div>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="grid grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-border text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground md:text-sm">
+              <div className="p-3 md:p-5" />
+              <div className="p-3 md:p-5">Store only</div>
+              <div className="bg-brand/5 p-3 text-brand-text md:p-5">Kickstarter</div>
+            </div>
+            {compare.map((c, i) => (
+              <div
+                key={c.row}
+                className={cn(
+                  "grid grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)_minmax(0,1fr)] text-sm leading-snug md:text-[0.9375rem]",
+                  i < compare.length - 1 && "border-b border-border",
+                )}
+              >
+                <div className="p-3 font-medium md:p-5">{c.row}</div>
+                <div className="p-3 text-muted-foreground md:p-5">{c.store}</div>
+                <div className="bg-brand/5 p-3 font-medium md:p-5">{c.ks}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <BookCall className="w-full sm:w-auto" />
+            <Link
+              to="/fashion/kickstarter"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted"
+            >
+              See Kickstarter <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      <CTABanner
-        headline="Ready to Build a Store That Actually Sells?"
-        subtext="Book a free consultation call. We will review your current setup and provide a roadmap to success with no obligations and no sales pressure."
-        ctaLabel="Book Free Consultation"
+      {/* AI Studio: the next problem after the store (product photos) */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <Eyebrow>WePix AI Studio</Eyebrow>
+            <h2 className={H2}>No product photos yet? We make them too.</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Most agencies leave you struggling for product photos after building your store. WePix AI Studio turns your raw product
+              photos into ultra-realistic model images, close-ups and detail shots. No studio, no model, no photographer.
+            </p>
+            <p className="mt-4 text-[0.9375rem] font-semibold">From ₹10,000 for 20 products x 5 images.</p>
+            <Link
+              to="/ai-studio"
+              className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted"
+            >
+              See AI Studio <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <figure>
+              <img
+                src="/ai-studio/images/before-saree-480.webp"
+                alt="Before: a plain phone photo of a green saree laid flat"
+                width={480}
+                height={628}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[3/4] h-auto w-full rounded-2xl border border-border object-cover"
+              />
+              <figcaption className="mt-2 text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">Before:</span> phone photo
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/ai-studio/images/after-saree-480.webp"
+                alt="After: the same green saree on an AI model, outdoors"
+                width={480}
+                height={861}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[3/4] h-auto w-full rounded-2xl border border-brand/40 object-cover object-[50%_35%]"
+              />
+              <figcaption className="mt-2 text-sm text-muted-foreground">
+                <span className="font-semibold text-brand-text">After:</span> AI Studio
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Official Shopify Partner */}
+      <section className="border-t border-border py-14 md:py-20">
+        <div className="container max-w-3xl text-center">
+          <img src={shopifyPartnerBadge} alt="Shopify Partner" width={160} height={32} loading="lazy" decoding="async" className="mx-auto mb-4 h-8 w-auto dark:invert" />
+          <h2 className="font-display text-xl font-semibold md:text-2xl">Official Shopify Partner</h2>
+          <p className="mx-auto mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-muted-foreground">
+            As a Shopify Partner, we get Shopify's partner tools and support for every store we build.
+          </p>
+        </div>
+      </section>
+
+      <FaqSection faqs={faqs} />
+
+      <ClosingBand
+        title="Your brand deserves a store that sells."
+        accent="Let's build it in 3 weeks."
+        text="Book a 30-minute call with us. We'll look at your products and tell you exactly what your store needs."
       />
     </Layout>
   );

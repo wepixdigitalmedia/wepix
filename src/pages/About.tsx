@@ -1,164 +1,251 @@
-import { Layout } from "@/components/layout/Layout";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTABanner } from "@/components/shared/CTABanner";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { TirupurTooltip } from "@/components/shared/TirupurTooltip";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Users, Lightbulb, Target, Heart, ArrowRight } from "lucide-react";
+/**
+ * About: /about. Rebuilt 9 Nov 2026 (old page in .audit/About.before.tsx).
+ * Plan and answers: vault Knowledge/Website/Page Copy - Works and About.md.
+ * Abdul: founder story; 100+ brands, ₹10Cr+ ad spend (as of Nov 2026); Tirupur HQ, partnered co-working spaces in Chennai and Bangalore
+ * (no UAE). Hero photo /about-team-photo.webp brought back on Abdul's ask (9 Nov 2026); replace it when a
+ * new team photo is shot, since some people in it have left (DESIGN.md 8.1.3).
+ */
 import { Link } from "react-router-dom";
-import { useGSAP, heroReveal, scrollFadeIn, gsap } from "@/hooks/useGSAP";
+import { Layout } from "@/components/layout/Layout";
+import { BookCall, ClosingBand, Eyebrow, H2, SECTION } from "@/components/offer/OfferBlocks";
+import { Timeline } from "@/components/academy/AcademyBlocks";
+import { COMPANY_STATS } from "@/content/offers";
+import { cn } from "@/lib/utils";
+import { ArrowRight, Bot, FlaskConical, Gauge, MapPin, Shirt } from "lucide-react";
 
-const values = [
-  { icon: Target, title: "Execution Over Theory", description: "We've burnt our own money on bad ads. We've stayed up at 3 AM optimizing campaigns. We teach and deliver from experience, not from a textbook we read once." },
-  { icon: Lightbulb, title: "Innovation First", description: "While other agencies are still figuring out Reels, we're already using AI tools, testing new platforms, and breaking things. We adopt what works before it becomes a LinkedIn thought leader cliche." },
-  { icon: Users, title: "Client as Partner", description: "We don't do 'vendor relationships.' You're part of the crew. We celebrate your wins, stress about your numbers, and argue about your brand colors at 11 PM. That's just how we roll." },
-  { icon: Heart, title: "Built in திருப்பூர்", description: "Born in the textile capital of India. We understand manufacturing margins, seasonal inventory nightmares, and the beautiful chaos of the garment industry. It's in our DNA." },
+const story = [
+  { when: "2016", what: "Abdul launches Drooling Baby, a kidswear brand, with no marketing experience. It doesn't work, and every mistake becomes a lesson." },
+  { when: "2017 to 2018", what: "Flat sales and ads that burn money. Abdul learns digital marketing from scratch, pivots the brand and tries again." },
+  { when: "2019", what: "The system finally clicks. Other brand owners start asking for help, and the demand is real." },
+  { when: "2020", what: "The D2C boom. Abdul helps fashion brands sell online with ads, content and Shopify stores." },
+  { when: "2021", what: "A team forms and WePixStudio, our first AI content tool, is built." },
+  { when: "2022", what: "WePix Digital Media LLP is registered. Santhosh Ravichandran builds it with Abdul as co-founder." },
+  { when: "2023", what: "We start working from a partnered co-working space in Bangalore, and start teaching what we do." },
+  { when: "2024", what: "AI agents join the work: tools that answer, follow up and report every day." },
+  { when: "2025", what: "We add a partnered co-working space in Chennai." },
+  { when: "2026", what: `${COMPANY_STATS.brandsServed} brands served and ${COMPANY_STATS.adSpendManaged} in ad spend managed. Fashion programmes, B2B, AI Studio and the WePix AI Academy, all from one team.` },
 ];
 
-const timeline = [
-  { year: "2016", event: "Abdul launched Drooling Baby, a kids’ fashion brand with zero marketing experience. It didn’t go as planned, but every failure taught a valuable lesson." },
-  { year: "2017", event: "Sales were flat, ads didn’t work, and the “boost post” button was useless. Abdul started learning digital marketing, diving into YouTube and late-night research." },
-  { year: "2018", event: "Second try. Pivoted the brand, experimented with strategies, and burned more money on ads. It didn’t work again, but this time, the lessons stuck." },
-  { year: "2019", event: "After years of trial and error, Abdul cracked the code on fashion marketing. He began helping other brands informally, and the demand was real."  },
-  { year: "2020", event: "COVID hit, but the D2C boom was unstoppable. Abdul focused on helping fashion brands sell online through ads, content, and Shopify stores. The results spoke for themselves." },
-  { year: "2021", event: "Abdul built WePixStudio, an AI tool to automate content creation, and expanded the team. No more solo hustle, just a real team making waves." },
-  { year: "2022", event: "WePix Digital Media LLP was officially born. What started as one failed brand became a registered company with real clients, a team, and a mission. The grind turned into a real business." },
-  { year: "2023", event: "Expanded to Bangalore and launched the Academy after getting flooded with DMs asking to learn Meta Ads. Business exploded. 50+ brands served. The snowball started rolling." },
-  { year: "2024", event: "We launched our AI Agents division. Managed over ₹2Cr+ in ad spend and built the systems that actually scale. At this point, we were more of a tech company than a marketing agency." },
-  { year: "2025", event: "Expanded to Chennai and UAE. Rolled out the Digital Store, Mentorship Program, and the Handbook. WePix stopped being a ‘small agency’ and evolved into a pan-India digital media group."  },
-  { year: "2026", event: "3 years and 5 months in. We’ve learned, we’ve grown, and we’ve celebrated. From being broke to being blessed, we’ve done it all. And we’re just getting started. The best chapters are still to come." },
+const today = [
+  { name: "Fashion", text: "Masterclass, Kickstart Course, Kickstarter, Scale and Mastermind for clothing and jewellery brands.", to: "/fashion" },
+  { name: "B2B", text: "The B2B Growth Program and AI agents for manufacturers and exporters.", to: "/business" },
+  { name: "AI Studio", text: "AI model photos and ad videos, without a shoot.", to: "/ai-studio" },
+  { name: "WePix AI Academy", text: "Six months of real agency work for freshers, in our Tirupur office.", to: "/academy" },
+];
+
+const values = [
+  { icon: FlaskConical, title: "We test with our own money first", text: "We've burnt our own budgets on ads that didn't work. What we sell is what survived." },
+  { icon: Bot, title: "AI that ships real work", text: "We use AI where it saves days: content, research, reports. A person checks everything that goes out." },
+  { icon: Gauge, title: "Your numbers, every morning", text: "Spend, orders and cost per purchase on one screen, so nobody has to ask for an update." },
+  { icon: Shirt, title: "Built in Tirupur", text: "We grew up around the garment trade. We know margins, MOQs and festive seasons from the inside." },
+];
+
+const founders = [
+  { name: "Abdul Navas", role: "Founder", img: "/team/abdul.webp", to: "/abdul" },
+  { name: "Santhosh Ravichandran", role: "Co-founder", img: "/team/santhosh.webp", to: "/santhosh" },
 ];
 
 export default function About() {
-  const containerRef = useGSAP((container) => {
-    heroReveal(container);
-    gsap.fromTo(
-      container.querySelectorAll(".gsap-timeline-item"),
-      { opacity: 0, x: -30 },
-      {
-        opacity: 1, x: 0, duration: 0.6, stagger: 0.08, ease: "power3.out",
-        scrollTrigger: { trigger: container.querySelector(".gsap-timeline-section"), start: "top 75%", toggleActions: "play none none none" },
-      }
-    );
-    scrollFadeIn(".gsap-value-card", container, { stagger: 0.1, y: 30 });
-  });
-
   return (
     <Layout>
-      <div ref={containerRef}>
-        <section className="gsap-hero-section py-10 sm:py-14 md:py-24 lg:py-32">
-          <div className="container">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-12 items-center">
-              <div>
-                <span className="gsap-hero-tag inline-block text-[0.8125rem] font-medium text-muted-foreground mb-4 opacity-0 px-3 py-1 rounded-full border border-border bg-muted">About Us</span>
-                <h1 className="gsap-hero-title font-display text-2xl md:text-3xl lg:text-[2.75rem] xl:text-5xl font-semibold leading-[1.15] opacity-0">
-                  Two guys from <TirupurTooltip /> who got tired of trash marketing and decided to fix it.
-                </h1>
-                <p className="gsap-hero-desc mt-5 text-[0.9375rem] text-muted-foreground leading-relaxed opacity-0">
-                  WePix started because we were frustrated. Frustrated with agencies charging lakhs for mediocre work. Frustrated with marketers who couldn't tell the difference between reach and revenue.
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_85%_0%,hsl(var(--brand)/0.10),transparent_60%)]" aria-hidden="true" />
+        <div className="container py-12 md:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <Eyebrow>About WePix</Eyebrow>
+            <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight [text-wrap:balance] sm:text-5xl">
+              Built in Tirupur by founders who learned marketing <span className="text-brand-text">the hard way.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              In 2016 Abdul started a kidswear brand and watched it struggle. He learned marketing by losing money on it. WePix exists so brand owners get the system he wished he'd had.
+            </p>
+            <div className="mt-8">
+              <BookCall className="w-full sm:w-auto" />
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <img
+              src="/about-team-photo.webp"
+              alt="The WePix team in the Tirupur office"
+              width={1024}
+              height={892}
+              fetchPriority="high"
+              decoding="async"
+              className="w-full rounded-3xl border border-border object-cover"
+            />
+          </div>
+          </div>
+          <dl className="mt-12 grid grid-cols-2 border-t border-border md:mt-16 lg:grid-cols-4">
+            {[
+              { label: "Brands served", value: COMPANY_STATS.brandsServed },
+              { label: "Ad spend managed", value: COMPANY_STATS.adSpendManaged },
+              { label: "Head office", value: "Tirupur" },
+              { label: "Since", value: "2016" },
+            ].map((f, i) => (
+              <div key={f.label} className={cn("py-5 pr-4", i % 2 === 1 && "border-l border-border pl-4 lg:pl-6", i >= 2 && "border-t border-border lg:border-t-0", i === 2 && "lg:border-l lg:pl-6")}>
+                <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">{f.label}</dt>
+                <dd className="mt-1.5 font-display text-2xl font-semibold tracking-tight">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-xs text-muted-foreground">Numbers as of {COMPANY_STATS.asOf}.</p>
+        </div>
+      </section>
+
+      {/* Mission (Abdul, 9 Nov 2026: "we are building a 1,000-crore business... how many zeros? Kinda manifestation";
+          target "₹1,000 crore by 2035", signed by Abdul Navas and Santhosh Ravichandran).
+          Written as a goal, not a claim (DESIGN.md 10.3.4). */}
+      <section className={cn(SECTION, "border-y border-white/10 bg-[#110F0E] text-[#FBFAF9]")}>
+        <div className="container">
+          <Eyebrow className="text-[#958C83]">Our mission</Eyebrow>
+          <h2 className={H2}>
+            We're building a ₹1,000 crore company <span className="text-[#F04444]">by 2035.</span>
+          </h2>
+          <p className="mt-8 whitespace-nowrap font-display text-[9vw] font-semibold leading-none tracking-tight sm:text-6xl lg:text-8xl" aria-label="Rupees ten thousand million, that is one thousand crore">
+            <span aria-hidden="true">
+              {"₹10,00,00,00,000".split("").map((ch, i) => (
+                <span key={i} className={ch === "0" ? "text-[#F04444]" : undefined}>
+                  {ch}
+                </span>
+              ))}
+            </span>
+          </p>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#FBFAF9]/75 md:text-lg">
+            How many zeros is 1,000 crore? <span className="font-semibold text-[#FBFAF9]">Ten.</span> We've written it here so we see it every day, and so you know how far we plan to go.
+          </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#FBFAF9]/75 md:text-lg">
+            Not with hype. By helping brand owners, factories and freshers grow, one honest system at a time.
+          </p>
+          {/* Signed like a pledge (Abdul, 9 Nov 2026). */}
+          <div className="mt-10 grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {[
+              { name: "Abdul Navas", role: "Founder", font: "font-signature" },
+              { name: "Santhosh Ravichandran", role: "Co-founder", font: "font-signature2" },
+            ].map((f) => (
+              <div key={f.name}>
+                {/* Signature-style name: a different font per founder (Abdul, 9 Nov 2026). Not a real signature. */}
+                <p className={cn(f.font, "h-16 overflow-visible whitespace-nowrap pl-1 text-[2.75rem] leading-[1.4] text-[#FBFAF9]/90 md:text-5xl")} aria-hidden="true">
+                  {f.name}
                 </p>
+                <div className="border-t border-[#FBFAF9]/30 pt-3">
+                <p className="font-display text-lg font-semibold">{f.name}</p>
+                <p className="text-sm text-[#FBFAF9]/60">{f.role}</p>
+                </div>
               </div>
-              <div className="rounded-xl bg-muted/40 flex flex-col items-center justify-center gap-3 aspect-square gsap-hero-cta opacity-0 overflow-hidden">
-                <img
-                  src="/about-team-photo.png"
-                  alt="Team photo"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
+          <p className="mt-6 text-sm text-[#FBFAF9]/50">Written on 9 Nov 2026.</p>
+        </div>
+      </section>
 
-        {/* Team Gallery */}
-        <section className="py-16 border-t border-border">
-          <div className="container">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <ImagePlaceholder src="/team-office-life-1.png" alt="Team at concert event" label="Office life 1" aspectRatio="square" />
-              <ImagePlaceholder src="/team-office-life-2.png" alt="Team reading and collaborating in office" label="Office life 2" aspectRatio="square" />
-              <ImagePlaceholder src="/team-meeting.png" alt="Team meeting at restaurant" label="Team meeting" aspectRatio="square" />
-              <ImagePlaceholder src="/team-behind-scenes.png" alt="Behind the scenes team celebration" label="Behind the scenes" aspectRatio="square" />
-            </div>
-            <div className="mt-6 text-center">
-              <Link to="/people">
-                <Button variant="outline" className="font-display font-medium gap-2">
-                  Meet the Full Team <ArrowRight size={16} />
-                </Button>
+      {/* Founders */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>The founders</Eyebrow>
+            <h2 className={H2}>Two founders, one team in Tirupur</h2>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:max-w-3xl">
+            {founders.map((f) => (
+              <Link key={f.name} to={f.to} className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-foreground/30">
+                <img src={f.img} alt={f.name} width={80} height={80} loading="lazy" decoding="async" className="h-20 w-20 shrink-0 rounded-full object-cover" />
+                <div>
+                  <p className="font-display text-lg font-semibold leading-snug">{f.name}</p>
+                  <p className="text-sm text-muted-foreground">{f.role}</p>
+                  <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold">
+                    Read more <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
               </Link>
-            </div>
+            ))}
           </div>
-        </section>
+          <Link to="/people" className="mt-6 inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-semibold underline underline-offset-4">
+            Meet the team <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
 
-        <section className="gsap-timeline-section py-10 md:py-16 lg:py-24 border-t border-border">
-          <div className="container max-w-3xl">
-            <SectionHeading tag="Our Journey" title="The plot so far" align="left" />
-            <div className="space-y-0">
-              {timeline.map((item) => (
-                <div key={item.year} className="gsap-timeline-item flex gap-6 py-5 border-b border-border last:border-0 opacity-0">
-                  <span className="font-display text-lg font-semibold text-foreground shrink-0 w-14">{item.year}</span>
-                  <p className="text-muted-foreground text-[0.9375rem] leading-relaxed">{item.event}</p>
+      {/* Story */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Eyebrow>Our story</Eyebrow>
+            <h2 className={H2}>From one failed brand to {COMPANY_STATS.brandsServed} brands served</h2>
+          </div>
+          <div className="lg:col-span-7">
+            <Timeline rows={story} />
+          </div>
+        </div>
+      </section>
+
+      {/* What WePix is today */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>WePix today</Eyebrow>
+            <h2 className={H2}>What we do now</h2>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {today.map((t) => (
+              <Link key={t.name} to={t.to} className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/30">
+                <h3 className="font-display text-lg font-semibold">{t.name}</h3>
+                <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{t.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+                  See {t.name} <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className={cn(SECTION, "border-t border-border bg-muted/40")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className={H2}>Four things we don't compromise on</h2>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {values.map((v) => (
+              <div key={v.title} className="h-full rounded-2xl border border-border bg-card p-6">
+                <v.icon className="text-brand-text" size={22} aria-hidden="true" />
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{v.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">{v.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Offices */}
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>Where we are</Eyebrow>
+            <h2 className={H2}>Head office in Tirupur, co-working in Chennai and Bangalore</h2>
+          </div>
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
+            {[
+              { city: "Tirupur", note: "Head office (HQ), Sheriff Colony" },
+              { city: "Chennai", note: "Partnered co-working space" },
+              { city: "Bangalore", note: "Partnered co-working space, HSR Layout" },
+            ].map((o) => (
+              <li key={o.city} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-6">
+                <MapPin className="mt-0.5 shrink-0 text-brand-text" size={20} aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-semibold">{o.city}</p>
+                  <p className="text-[0.9375rem] text-muted-foreground">{o.note}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <section className="py-10 md:py-16 lg:py-24 bg-muted/30">
-          <div className="container">
-            <SectionHeading tag="Culture" title="Things we'd fight for" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              {values.map((v) => (
-                <div key={v.title} className="gsap-value-card opacity-0">
-                  <Card className="h-full rounded-xl border-border">
-                    <CardContent className="p-6">
-                      <v.icon className="text-foreground mb-3" size={24} />
-                      <h3 className="font-display text-base font-semibold">{v.title}</h3>
-                      <p className="text-[0.8125rem] text-muted-foreground mt-2 leading-relaxed">{v.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-10 md:py-16 lg:py-24">
-          <div className="container">
-            <SectionHeading tag="Offices" title="Where the magic happens" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              <Card className="rounded-xl border-border overflow-hidden">
-                <ImagePlaceholder
-                  src="/office-tirupur.jpg"
-                  alt="WePix office in Tirupur"
-                  label="Tirupur office photo"
-                  aspectRatio="video"
-                  className="rounded-none border-0 border-b-2"
-                />
-                <CardContent className="p-4">
-                  <h3 className="font-display font-semibold"><TirupurTooltip />, Tamil Nadu</h3>
-                  <p className="text-[0.8125rem] text-muted-foreground">HQ - Where it all started (and where the best filter coffee is)</p>
-                </CardContent>
-              </Card>
-              <Card className="rounded-xl border-border overflow-hidden">
-                <ImagePlaceholder
-                  src="/office-bangalore.png"
-                  alt="WePix office in Bangalore"
-                  label="Bangalore office photo"
-                  aspectRatio="video"
-                  className="rounded-none border-0 border-b-2"
-                />
-                <CardContent className="p-4">
-                  <h3 className="font-display font-semibold">Bangalore, Karnataka</h3>
-                  <p className="text-[0.8125rem] text-muted-foreground">Business & B2B division (the fancy one)</p>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <CTABanner headline="Ready to stop being average?" subtext="If you’re serious about building a brand that stands out, we should talk." ctaLabel="Get in Touch" />
+      <ClosingBand title="Want this team on your brand?" accent="Let's talk." text="A 30-minute call. We look at your brand and tell you honestly which plan fits, if any." />
     </Layout>
   );
 }

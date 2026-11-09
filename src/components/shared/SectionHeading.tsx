@@ -32,7 +32,7 @@ export function SectionHeading({ tag, title, description, className, align = "ce
   return (
     <div ref={containerRef} className={cn(align === "center" ? "text-center" : "text-left", "mb-6 sm:mb-8 md:mb-10 lg:mb-12", className)}>
       {tag && (
-        <span className="inline-block text-[0.6875rem] font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-2 md:mb-3 opacity-0">
+        <span className="inline-block text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-2 md:mb-3 opacity-0">
           {tag}
         </span>
       )}

@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import { wepixContent } from "./scripts/wepix-content";
 
 /** Copy index.html → 404.html so GitHub Pages serves the SPA for direct URLs. */
 function spaFallbackPlugin() {
@@ -27,6 +28,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    wepixContent(),
     react(),
     mode === "development" && componentTagger(),
     mode !== "development" && spaFallbackPlugin(),

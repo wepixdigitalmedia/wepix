@@ -20,8 +20,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Century Gothic", "system-ui", "sans-serif"],
-        display: ["Century Gothic", "system-ui", "sans-serif"],
+        signature: ["\"Mrs Saint Delafield\"", "cursive"],
+        signature2: ["\"Herr Von Muellerhoff\"", "cursive"],
+        sans: ["'Outfit Variable'", "Outfit", "system-ui", "sans-serif"],
+        display: ["'Outfit Variable'", "Outfit", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -36,6 +38,8 @@ export default {
         brand: {
           DEFAULT: "hsl(var(--brand))",
           foreground: "hsl(var(--brand-foreground))",
+          deep: "hsl(var(--brand-deep))",
+          text: "hsl(var(--brand-text))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -107,5 +111,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
 } satisfies Config;

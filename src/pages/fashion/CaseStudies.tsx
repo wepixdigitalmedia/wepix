@@ -1,102 +1,184 @@
+/**
+ * Case studies: /fashion/case-studies
+ *
+ * Rewritten 9 Nov 2026. Keeps the 9 brands and their Shopify dashboard screenshots that were already
+ * live, and adds Fitobee. Names and the overlapping numbers now match src/content/offers.ts
+ * (DESIGN.md 10.3.3, the same number everywhere): Yazhili Collections ₹43L+ a month, Le'moon Baby
+ * ₹1L to ₹15L a month, Pearloze ₹2,000 to ₹10L a month, Fitobee WhatsApp to ₹10L a month online.
+ * Old "31x ROAS" and "20x Growth" lines are replaced by those numbers. Old page in .audit/CaseStudies.before.tsx.
+ *
+ * Note for Abdul: the Yazhili card uses taasza-analytics.webp (file name from the old site). Check it
+ * is Yazhili's dashboard. Dashboards show sales unblurred, as they did on the old site (DESIGN.md 11).
+ */
 import { Layout } from "@/components/layout/Layout";
-import { Card, CardContent } from "@/components/ui/card";
-import { CTABanner } from "@/components/shared/CTABanner";
-import { ImagePlaceholder } from "@/components/shared/ImagePlaceholder";
-import { useGSAP, heroReveal, scrollFadeIn } from "@/hooks/useGSAP";
-import { TrendingUp } from "lucide-react";
+import { ClosingBand, Eyebrow, H2, REVEAL, Reveal, SECTION } from "@/components/offer/OfferBlocks";
+import { CLIENT_RESULTS } from "@/content/offers";
+import { useLiteMotion } from "@/hooks/useMediaQuery";
+import { cn } from "@/lib/utils";
 
-const studies = [
-  { brand: "Yazhli", category: "Ethnic & Fusion Wear", stat: "31x ROAS", description: "From scroll to sale powered by high-performing creatives and a structured ad system." },
-  { brand: "Thugiil", category: "Kids Fashion", stat: "₹68L+ in Sales", description: "₹68L+ revenue built on clean aesthetics, consistent content, and a system that actually converts." },
-  { brand: "Pearloze", category: "Premium Western Wear", stat: "20x Growth", description: "From just another fashion page to a scroll-stopper brand. Clean visuals with conversion-focused campaigns." },
-  { brand: "Lemoonbaby", category: "Premium Kids Wear", stat: "₹75L+ Revenue Scaled", description: "From a basic kidswear store to a high-converting D2C brand. Adorable visuals backed by performance campaigns that drive consistent sales." },
-  { brand: "Teebuy", category: "Affordable Innerwear & Kidswear", stat: "₹60L+ Revenue Scaled", description: "From a local manufacturing brand to a high-volume D2C store. Value-driven products powered by performance campaigns that convert at scale." },
-  { brand: "Thedori", category: "Modern Ethnic Wear", stat: "Scaling From Scratch", description: "From zero traction to consistent order flow. Aesthetic-first content with campaigns that start converting." },
-  { brand: "Pinkstories", category: "Luxury Ethnic Wear", stat: "From Scroll to Sold", description: "From a boutique-style brand to a fast-growing D2C store. Festive-first visuals backed by campaigns that convert consistently." },
-  { brand: "Alankarchennai", category: "Designer Ethnic Wear", stat: "Premium Sales Flow", description: "Not just seen. Sold. From aesthetic collections to consistent high-value purchases. Content that attracts with campaigns that close." },
-  { brand: "Cloudyfit", category: "Maternity & Lounge Wear", stat: "3x Scaling Achieved", description: "From unstable performance to predictable scaling. Optimized funnels and creatives to drive higher output with the same spend." },
+type Study = { brand: string; category: string; stat: string; note: string; before?: string; text: string; image?: string };
+
+/** Take the headline numbers from offers.ts so this page can never disagree with Kickstarter or Scale. */
+function fromOffers(brand: string) {
+  const r = CLIENT_RESULTS.find((c) => c.brand === brand);
+  if (!r) throw new Error(`No result for ${brand} in offers.ts`);
+  return { stat: r.after, note: r.note, before: r.before };
+}
+
+const studies: Study[] = [
+  {
+    brand: "Yazhili Collections",
+    category: "Ethnic and fusion wear",
+    ...fromOffers("Yazhili Collections"),
+    text: "From orders through DMs to a proper D2C brand, powered by high-performing creatives and a structured ad system.",
+    image: "/case-studies/taasza-analytics.webp",
+  },
+  {
+    brand: "Le'moon Baby",
+    category: "Premium kidswear",
+    ...fromOffers("Le'moon Baby"),
+    text: "From a basic kidswear store to a high-converting D2C brand. Adorable visuals backed by performance campaigns that drive steady sales.",
+    image: "/case-studies/lemoonbaby-analytics.webp",
+  },
+  {
+    brand: "Pearloze",
+    category: "Premium western wear",
+    ...fromOffers("Pearloze"),
+    text: "From just another fashion page to a scroll-stopping brand. Clean visuals with campaigns built to convert.",
+    image: "/case-studies/pearloze-analytics.webp",
+  },
+  {
+    brand: "Fitobee",
+    category: "D2C brand on Shopify",
+    ...fromOffers("Fitobee"),
+    text: "From taking orders one by one on WhatsApp to a Shopify store that sells and fulfils on its own.",
+  },
+  {
+    brand: "Thugiil",
+    category: "Kids fashion",
+    stat: "₹68L+",
+    note: "in sales",
+    text: "Built on clean aesthetics, consistent content and a system that converts.",
+    image: "/case-studies/thugiil-analytics.webp",
+  },
+  {
+    brand: "Teebuy",
+    category: "Innerwear and kidswear",
+    stat: "₹60L+",
+    note: "in sales",
+    text: "From a local manufacturing brand to a high-volume D2C store. Value-driven products with performance campaigns that convert at scale.",
+    image: "/case-studies/teebuy-analytics.webp",
+  },
+  {
+    brand: "Cloudyfit",
+    category: "Maternity and lounge wear",
+    stat: "3x",
+    note: "scale on the same spend",
+    text: "From unstable performance to predictable scaling. Better funnels and creatives drove more output from the same budget.",
+    image: "/case-studies/cloudyfit-analytics.webp",
+  },
+  {
+    brand: "Pinkstories",
+    category: "Luxury ethnic wear",
+    stat: "Scroll to sold",
+    note: "festive-first campaigns",
+    text: "From a boutique-style brand to a fast-growing D2C store. Festive-first visuals backed by campaigns that convert.",
+    image: "/case-studies/pinkstories-analytics.webp",
+  },
+  {
+    brand: "Thedori",
+    category: "Modern ethnic wear",
+    stat: "From scratch",
+    note: "to steady orders",
+    text: "From zero traction to a steady flow of orders. Aesthetic-first content with campaigns that started converting.",
+    image: "/case-studies/thedori-analytics.webp",
+  },
+  {
+    brand: "Alankarchennai",
+    category: "Designer ethnic wear",
+    stat: "High-value orders",
+    note: "from aesthetic collections",
+    text: "Content that attracts, with campaigns that close: steady, high-value purchases from designer collections.",
+    image: "/case-studies/alankarchennai-analytics.webp",
+  },
 ];
 
 export default function CaseStudies() {
-  const containerRef = useGSAP((container) => {
-    heroReveal(container);
-    scrollFadeIn(".gsap-study", container, { stagger: 0.06, y: 20 });
-  });
+  const lite = useLiteMotion();
 
   return (
     <Layout>
-      <div ref={containerRef}>
-        <section className="gsap-hero-section py-10 sm:py-14 md:py-24 lg:py-32">
-          <div className="container max-w-3xl">
-            <span className="gsap-hero-tag inline-block text-sm font-medium text-muted-foreground mb-4 opacity-0 px-3 py-1 rounded-full border border-border bg-muted">Case Studies</span>
-            <h1 className="gsap-hero-title font-display text-4xl md:text-5xl lg:text-6xl font-semibold opacity-0">Real brands. Real money. Real receipts.</h1>
-            <p className="gsap-hero-desc mt-4 text-lg text-muted-foreground opacity-0">No fluff, no vanity metrics, no 'we increased engagement by 500%' (engagement doesn't pay rent). Here's what actually happened when these brands trusted us with their growth.</p>
-          </div>
-        </section>
+      <section className="relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_85%_0%,hsl(var(--brand)/0.10),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="container max-w-3xl py-12 md:py-20 lg:py-24">
+          <Eyebrow>Fashion · Case studies</Eyebrow>
+          <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            Real brands. Real numbers.
+          </h1>
+          <p className="mt-5 max-w-xl font-display text-lg font-medium leading-snug md:text-xl">
+            Ten fashion brands we've worked with, and what changed. No vanity metrics: sales, from the brand and its Shopify dashboard.
+          </p>
+        </div>
+      </section>
 
-        <section className="py-10 md:py-16 lg:py-24 border-t border-border">
-          <div className="container">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {studies.map((study) => (
-                <div key={study.brand} className="gsap-study opacity-0">
-                  <Card className="rounded-xl border-border overflow-hidden h-full hover:shadow-lg transition-shadow duration-300">
-                    {study.brand === "Yazhli" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/taasza-analytics.png" alt="Yazhli analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Thugiil" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/thugiil-analytics.png" alt="Thugiil analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Pearloze" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/pearloze-analytics.png" alt="Pearloze analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Lemoonbaby" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/lemoonbaby-analytics.png" alt="Lemoonbaby analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Teebuy" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/teebuy-analytics.png" alt="Teebuy analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Thedori" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/thedori-analytics.png" alt="Thedori analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Pinkstories" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/pinkstories-analytics.png" alt="Pinkstories analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Alankarchennai" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/alankarchennai-analytics.png" alt="Alankarchennai analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : study.brand === "Cloudyfit" ? (
-                      <div className="aspect-square rounded-none border-0 overflow-hidden">
-                        <img src="/case-studies/cloudyfit-analytics.png" alt="Cloudyfit analytics dashboard" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                    ) : (
-                      <ImagePlaceholder label={`${study.brand} brand imagery`} aspectRatio="square" className="rounded-none border-0" />
-                    )}
-                    <CardContent className="p-5">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">{study.category}</span>
-                        {/* <span className="flex items-center gap-1 text-xs font-semibold text-foreground">
-                          <TrendingUp size={12} /> {study.stat}
-                        </span> */}
-                      </div>
-                      <h3 className="font-display text-xl font-semibold mb-2">{study.stat}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{study.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
+      <section className={cn(SECTION, "border-t border-border")}>
+        <div className="container">
+          <div className="max-w-2xl">
+            <Eyebrow>The brands</Eyebrow>
+            <h2 className={H2}>What changed for each brand</h2>
           </div>
-        </section>
-      </div>
-      <CTABanner headline="Want your brand to be the next case study?" subtext="Book a call. We'll look at your brand and tell you honestly if we can help." ctaLabel="Book a Free Call" />
+          <Reveal lite={lite} {...REVEAL} className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {studies.map((s) => (
+              <article key={s.brand} className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+                {s.image ? (
+                  <div className="aspect-square overflow-hidden border-b border-border bg-muted">
+                    <img
+                      src={s.image}
+                      alt={`${s.brand} Shopify sales dashboard`}
+                      width={1024}
+                      height={1024}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-square flex-col justify-end border-b border-border bg-[#110F0E] p-6 text-[#FBFAF9]">
+                    <p className="font-display text-6xl font-semibold tracking-tight text-[#F04444]">{s.stat}</p>
+                    <p className="mt-2 text-base text-[#FBFAF9]/80">{s.note}</p>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5 md:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground">{s.category}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold">{s.brand}</h3>
+                  <p className="mt-3 font-display text-2xl font-semibold tracking-tight">
+                    <span className="text-brand-text">{s.stat}</span> <span className="text-base font-medium text-muted-foreground">{s.note}</span>
+                  </p>
+                  {s.before && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Before: <span className="text-foreground">{s.before}</span>
+                    </p>
+                  )}
+                  <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">{s.text}</p>
+                </div>
+              </article>
+            ))}
+          </Reveal>
+          <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Numbers as reported by each brand and shown in their Shopify dashboards. Past results, not a promise: every brand, product and
+            ad budget is different.
+          </p>
+        </div>
+      </section>
+
+      <ClosingBand
+        title="Want your brand to be"
+        accent="the next case study?"
+        text="Book a 30-minute call with us. We'll look at your brand and tell you honestly if we can help."
+      />
     </Layout>
   );
 }

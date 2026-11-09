@@ -74,7 +74,8 @@ export function WistiaLeadForm({ mediaId }: WistiaLeadFormProps) {
             className="w-full h-full bg-black flex items-center justify-center relative"
           >
             <div className="absolute inset-0 bg-background pointer-events-none z-[-1]" />
-            <iframe 
+            <iframe
+                loading="lazy" 
               src={`https://fast.wistia.net/embed/iframe/${mediaId}?autoPlay=true&videoFoam=true&playbar=false&fullscreenButton=false&settingsControl=false&volumeControl=false&smallPlayButton=true&playButton=true&wistiaLogo=false&seo=false`} 
               title="WePix VSL" 
               allow="autoplay; fullscreen" 
