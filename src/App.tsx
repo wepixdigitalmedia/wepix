@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { MetaPixelRoutes } from "@/components/MetaPixelRoutes";
 import { RouteMeta } from "@/seo/RouteMeta";
 import { PageFallback } from "@/components/PageFallback";
 
@@ -48,6 +49,7 @@ const App = () => (
   <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />
+          <MetaPixelRoutes />
           <RouteMeta />
           <Suspense fallback={<PageFallback />}>
           <Routes>

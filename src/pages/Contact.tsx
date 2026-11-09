@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { ArrowRight, Factory, GraduationCap, Mail, MapPin, MessageCircle, Phone, Shirt, Users } from "lucide-react";
+import { track } from "@/lib/track";
 
 /**
  * Hero word that rotates (Abdul, 9 Nov 2026): brand, factory, business, career.
@@ -81,6 +82,7 @@ export default function Contact() {
       });
       if (!res.ok) throw new Error("Failed to submit");
       setSubmitState({ type: "success", message: "Message sent. We'll get back to you soon." });
+      track("generate_lead", { form_name: "contact" });
       setFormData({ name: "", email: "", brand: "", message: "" });
     } catch {
       setSubmitState({ type: "error", message: "Couldn't send right now. Please email us at hello@wepix.in." });

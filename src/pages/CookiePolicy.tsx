@@ -3,6 +3,8 @@
  * Lists what wepix.in actually loads (index.html: Google Tag Manager GTM-KSM7CZH; src/lib/deferredScripts.ts:
  * LeadConnector chat; Wistia videos on tap; theme choice in localStorage) and Meta KPI's own cookies
  * (~/metakpi src/server/auth.js: sid 14 days, oauth 10 minutes, gtok about 1 hour). Update when a tag is added in GTM.
+ * Microsoft Clarity added 9 Nov 2026 (Abdul: "GA4 + Clarity", loaded through GTM).
+ * Meta Pixel 375036815099080 loads from the site code (src/lib/metaPixel.ts), not GTM, since 9 Nov 2026.
  *
  * Not legal advice. A lawyer should review this text before it is relied on.
  */
@@ -30,9 +32,12 @@ const groups: { title: string; note: string; rows: Row[] }[] = [
   },
   {
     title: "Analytics",
-    note: "Help us understand which pages are useful. Loaded through Google Tag Manager.",
+    note: "Help us understand which pages are useful and where people get stuck. Loaded through Google Tag Manager.",
     rows: [
       { name: "_ga, _ga_*", by: "Google Analytics", purpose: "Count visits and see how people move through the site, without telling us who you are.", lasts: "Up to 2 years" },
+      { name: "_clck", by: "Microsoft Clarity", purpose: "Keeps a random ID for this browser, so Clarity can group your visits.", lasts: "1 year" },
+      { name: "_clsk", by: "Microsoft Clarity", purpose: "Joins the pages of one visit into a single session for heatmaps and session replays.", lasts: "1 day" },
+      { name: "CLID", by: "Microsoft Clarity", purpose: "Set on clarity.ms to recognise the same browser across sites that use Clarity.", lasts: "1 year" },
     ],
   },
   {

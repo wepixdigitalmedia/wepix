@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, X } from "lucide-react";
 import { countdown, istClock, istDay, MASTERCLASS_SCHEDULE, useMasterclassSession } from "@/lib/masterclassSessions";
+import { track } from "@/lib/track";
 
 export const MASTERCLASS_BAR = {
   on: true,
@@ -52,6 +53,7 @@ export function AnnouncementMarquee() {
       <div className="container flex h-11 items-center gap-1 pr-1 md:pr-2">
         <Link
           to={MASTERCLASS_BAR.to}
+          onClick={() => track("masterclass_bar_click")}
           className="group flex min-h-11 min-w-0 flex-1 items-center justify-center gap-x-2 text-[0.8125rem] leading-tight sm:gap-x-3 md:text-sm"
         >
           <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">

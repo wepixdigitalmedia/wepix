@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/track";
 
 interface BookingFormDialogProps {
   children?: React.ReactNode;
@@ -73,7 +74,13 @@ export function BookingFormDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {children ? (
-        <span onClick={() => setOpen(true)} className="cursor-pointer">
+        <span
+          onClick={() => {
+            setOpen(true);
+            track("book_call_open");
+          }}
+          className="cursor-pointer"
+        >
           {children}
         </span>
       ) : (
@@ -85,7 +92,10 @@ export function BookingFormDialog({
             showArrow && "gap-2",
             triggerClassName
           )}
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setOpen(true);
+            track("book_call_open");
+          }}
         >
           {triggerLabel} {showArrow && <ArrowRight size={16} />}
         </Button>

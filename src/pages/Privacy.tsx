@@ -204,7 +204,8 @@ export default function Privacy() {
               <List
                 items={[
                   "Device and usage data: IP address, browser, device type, pages visited, the page you came from, and approximate location based on IP address.",
-                  <>Cookies and similar tools loaded through Google Tag Manager, such as Google Analytics and the Meta Pixel, used to measure visits and our own ad campaigns. Details are in our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link>.</>,
+                  <>Cookies and similar tools, such as Google Analytics (loaded through Google Tag Manager) and the Meta Pixel, used to measure visits and our own ad campaigns. Details are in our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link>.</>,
+                  "Microsoft Clarity records how visitors scroll, tap and move on our website pages, to make heatmaps and session replays that show us where a page is confusing. Text typed into forms is hidden from these recordings.",
                 ]}
               />
             </Section>
@@ -348,6 +349,7 @@ export default function Privacy() {
                   "Vercel: hosts the www.wepix.in website.",
                   "Google: Meta KPI sign-in, Google Sheets exports, Google Workspace tools, Google Tag Manager and Google Analytics.",
                   "Meta Platforms: the source of advertising data, and the Meta Pixel on our website.",
+                  "Microsoft: Clarity heatmaps and session replays on our website.",
                   "Shopify: the source of store data for brands that install our app.",
                   "Anthropic and OpenRouter: the AI models behind Ask, as described in section 5.6.",
                   "GoHighLevel (LeadConnector): our forms, booking calendar, CRM and website chat.",
