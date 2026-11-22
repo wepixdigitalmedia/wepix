@@ -1,7 +1,8 @@
 /**
  * Privacy policy: /privacy. Rewritten 9 Nov 2026 (old page in .audit/Privacy.before.tsx).
  *
- * Covers www.wepix.in and Meta KPI (metakpi.wepix.in). This page is the "Privacy Policy URL" for the Meta app and
+ * Covers www.wepix.in, Meta KPI (metakpi.wepix.in) and the careers site (careers.wepix.in, added 22 Nov 2026,
+ * facts checked against ~/wepix-careers: videos in a private Google Shared Drive, deleted 30 days after a decision). This page is the "Privacy Policy URL" for the Meta app and
  * the Shopify app "WePix Meta KPI". The "Data Deletion Instructions URL" is /data-deletion (summary at #data-deletion).
  *
  * Facts below were checked against the Meta KPI code on 9 Nov 2026 (~/metakpi): Meta System User with ads_read and
@@ -22,7 +23,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Eyebrow } from "@/components/offer/OfferBlocks";
 import { ArrowRight, Mail } from "lucide-react";
 
-const UPDATED = "9 Nov 2026";
+const UPDATED = "22 Nov 2026";
 const EMAIL = "hello@wepix.in";
 
 const contents = [
@@ -31,6 +32,7 @@ const contents = [
   { id: "website", title: "Information we collect on wepix.in" },
   { id: "use", title: "How we use it and why" },
   { id: "meta-kpi", title: "Meta KPI (metakpi.wepix.in)" },
+  { id: "careers", title: "Careers site (careers.wepix.in)" },
   { id: "data-deletion", title: "Data deletion instructions" },
   { id: "client-data", title: "Data we handle for client brands" },
   { id: "sharing", title: "Who we share data with" },
@@ -64,6 +66,7 @@ const retention = [
   { what: "Website enquiries and booking requests", keep: "Up to 24 months after our last contact, unless you become a client." },
   { what: "Client contracts, invoices and tax records", keep: "As long as Indian tax and LLP law requires, generally 8 years." },
   { what: "Job and Academy applications", keep: "Up to 12 months after the hiring or admission decision." },
+  { what: "Self-interview video answers on careers.wepix.in", keep: "Deleted 30 days after a \"not selected\" or withdrawn decision. Kept in the staff record if you are hired." },
   { what: "Meta KPI saved copies (the 06:00 IST snapshot)", keep: "7 days, then deleted automatically." },
   { what: "Meta KPI daily ad and store history", keep: "While the brand works with WePix. On offboarding it is deleted on the date agreed with the brand." },
   { what: "Shopify data in Meta KPI", keep: "Deleted as soon as the store uninstalls the app, and the access token is removed at once." },
@@ -127,7 +130,7 @@ export default function Privacy() {
             <Eyebrow>Legal</Eyebrow>
             <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl">Privacy policy</h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              How WePix Digital Media LLP collects, uses, stores and deletes personal and business data on www.wepix.in and in Meta KPI, our ad reporting dashboard at metakpi.wepix.in.
+              How WePix Digital Media LLP collects, uses, stores and deletes personal and business data on www.wepix.in, in Meta KPI, our ad reporting dashboard at metakpi.wepix.in, and on our careers site at careers.wepix.in.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">Last updated: {UPDATED}</p>
           </div>
@@ -163,8 +166,9 @@ export default function Privacy() {
                     "We collect what you give us (enquiries, bookings, applications) and basic website usage data.",
                     "Meta KPI reads advertising numbers from Meta and store numbers from Shopify, only for brands that have given WePix access, and only with read-only permissions.",
                     "Meta KPI does not request or store the names, emails, phone numbers or addresses of any brand's customers.",
-                    "We never sell data. We share it only with the service providers listed in section 8.",
-                    "You can ask us to see, correct or delete your data at any time. Section 6 explains how a brand disconnects and deletes its Meta KPI data.",
+                    "On careers.wepix.in we collect what you need to apply and take our tests, including video answers. Ad and analytics tools load there only after you tap Accept.",
+                    "We never sell data. We share it only with the service providers listed in section 9.",
+                    "You can ask us to see, correct or delete your data at any time. Section 7 explains how to delete your data, including Meta KPI and careers data.",
                   ]}
                 />
               </div>
@@ -175,7 +179,7 @@ export default function Privacy() {
                 WePix Digital Media LLP ("WePix", "we", "us") is a limited liability partnership registered in India under the Limited Liability Partnership Act, 2008, LLPIN ABZ-4015. Our head office is in Tirupur, Tamil Nadu: 32, First Floor, Kurunji Nagar, Second Street, Sheriff Colony Extension, Tiruppur 641604. Our team also works from partnered co-working spaces in Chennai and Bangalore.
               </p>
               <p>
-                For the purposes of India's Digital Personal Data Protection Act, 2023 (DPDP Act) and the EU and UK General Data Protection Regulation (GDPR), WePix is the data fiduciary (controller) for the data described in sections 3 and 5, unless section 7 says otherwise.
+                For the purposes of India's Digital Personal Data Protection Act, 2023 (DPDP Act) and the EU and UK General Data Protection Regulation (GDPR), WePix is the data fiduciary (controller) for the data described in sections 3, 5 and 6, unless section 8 says otherwise.
               </p>
             </Section>
 
@@ -185,6 +189,7 @@ export default function Privacy() {
                   <>Our website <strong className="font-semibold text-foreground">www.wepix.in</strong> and its forms, booking pages, chat and WhatsApp links.</>,
                   "Enquiries, sales calls, client work, WePix Academy admissions and job applications.",
                   <><strong className="font-semibold text-foreground">Meta KPI</strong> at metakpi.wepix.in, including the Meta app and the Shopify app named "WePix Meta KPI" that it uses.</>,
+                  <>Our careers site <strong className="font-semibold text-foreground">careers.wepix.in</strong>, where people apply for jobs at WePix, take our tests and book interviews.</>,
                 ]}
               />
               <p>It does not cover other companies' websites or apps that we link to. Their own privacy policies apply there.</p>
@@ -196,7 +201,7 @@ export default function Privacy() {
                 items={[
                   "Contact and booking forms: your name, email, phone number, brand or company name, city and what you need help with.",
                   "Masterclass and webinar sign-ups: your name, email and phone number.",
-                  "WePix Academy and job applications: the details in your form, your CV or portfolio, and test task answers.",
+                  "WePix Academy applications: the details in your form, your CV or portfolio, and test task answers. Job applications are made on careers.wepix.in, see section 6.",
                   "WhatsApp, email and chat messages you send us.",
                 ]}
               />
@@ -320,12 +325,66 @@ export default function Privacy() {
               </p>
             </Section>
 
+            {/* careers.wepix.in: facts from ~/wepix-careers (22 Nov 2026). Update here in the same release when they change. */}
+            <Section id="careers" n={6} title="Careers site (careers.wepix.in)">
+              <p>
+                careers.wepix.in is where people apply for jobs at WePix, take our tests, record short video answers and book interviews. It runs on our own server.
+              </p>
+
+              <H3>6.1 What we collect when you apply</H3>
+              <List
+                items={[
+                  "Your application: name, email, mobile number, city, the answers to the role's questions (such as notice period, current pay and links to your work) and the consent you sign.",
+                  "Your test answers and scores, and a typing replay of written answers (how the text was typed, so a pasted answer can be seen).",
+                  "During tests: when you leave the test tab, paste or copy text, or leave fullscreen.",
+                  "Your self-interview video answers, recorded only after you press Start. Videos are kept in a private Google Shared Drive that only our hiring team can open.",
+                  "Which link or ad brought you to the site (UTM tags, an ad click ID and the referring site), saved with your application so we know which job posts work.",
+                  "Which careers pages you visit while signed in and for how long, and whether you open or click our hiring emails (sent through Resend). This helps our hiring team help you if you get stuck. It is never shown to other candidates and never sent to Meta, Google or Microsoft.",
+                ]}
+              />
+
+              <H3>6.2 Why we use it</H3>
+              <List
+                items={[
+                  "To review your application, run the tests and interviews, and decide. Basis: your consent and steps you asked us to take before a job offer.",
+                  "AI may help score written and spoken answers. A person makes every hiring decision.",
+                  "To send you hiring updates by email and on WhatsApp (WhatsApp Business, sent through our own n8n server), to the email and mobile number on your application.",
+                ]}
+              />
+
+              <H3>6.3 Ads and analytics, only with your consent</H3>
+              <p>
+                On careers.wepix.in, nothing below loads until you tap Accept on the cookie banner. The "Cookie choice" link in the footer lets you change your answer at any time. These tools never load in the test room or while recording video answers.
+              </p>
+              <List
+                items={[
+                  "Meta Pixel and Meta Conversions API: measure our job ads. When you send an application, your email and mobile number are sent to Meta only as one-way hashes (scrambled codes), never as plain text.",
+                  "Google Tag Manager and Google Analytics 4: count visits and see which pages help.",
+                  "Microsoft Clarity: heatmaps and session replays of the public careers pages. Text typed into forms is hidden.",
+                ]}
+              />
+
+              <H3>6.4 How long we keep it</H3>
+              <List
+                items={[
+                  "Video answers are deleted 30 days after a \"not selected\" or withdrawn decision. If you are hired, they are kept with your staff record.",
+                  "The rest of your application is kept up to 12 months after the decision, as listed in section 11.",
+                ]}
+              />
+
+              <H3>6.5 Deleting your careers data</H3>
+              <p>
+                Write to <a href="mailto:careers@wepix.in?subject=Data%20deletion%20request" className="font-medium text-foreground underline underline-offset-4">careers@wepix.in</a> with the subject "Data deletion request" and the email you applied with. The steps in section 7 apply.
+              </p>
+            </Section>
+
             {/* Data deletion: Meta's "Data Deletion Instructions URL" points to /data-deletion; this is the short version. */}
-            <Section id="data-deletion" n={6} title="Data deletion instructions">
+            <Section id="data-deletion" n={7} title="Data deletion instructions">
               <p>You can ask us to delete your data at any time. The full steps are on our data deletion page. In short:</p>
               <List
                 items={[
                   <>Email <Mailto subject="Data deletion request" /> with the subject "Data deletion request". Tell us your name, and the brand, Meta ad account ID or Shopify store address if your request is about Meta KPI.</>,
+                  <>For job applications and careers.wepix.in, write to <a href="mailto:careers@wepix.in?subject=Data%20deletion%20request" className="font-medium text-foreground underline underline-offset-4">careers@wepix.in</a> with the email you applied with.</>,
                   "A Shopify store's data is deleted automatically when the store uninstalls \"WePix Meta KPI\".",
                   "We confirm by email within 7 days and complete the deletion within 30 days, except records the law requires us to keep.",
                 ]}
@@ -335,21 +394,23 @@ export default function Privacy() {
               </Link>
             </Section>
 
-            <Section id="client-data" n={7} title="Data we handle for client brands">
+            <Section id="client-data" n={8} title="Data we handle for client brands">
               <p>
                 When we run ads, stores, CRMs or campaigns for a client brand, we may handle the brand's customer and lead data on the brand's instructions. In that case the brand is the data fiduciary (controller) and WePix is its data processor. We use that data only to deliver the agreed work, keep it confidential, and delete or return it when the work ends, as set out in our agreement with the brand. Customers of a client brand should send privacy requests to that brand first. We will help the brand respond.
               </p>
             </Section>
 
-            <Section id="sharing" n={8} title="Who we share data with">
+            <Section id="sharing" n={9} title="Who we share data with">
               <p>We share data only with service providers who help us run WePix, and only what each one needs:</p>
               <List
                 items={[
-                  "Hostinger: hosts the Meta KPI server and database.",
+                  "Hostinger: hosts the Meta KPI and careers.wepix.in servers and databases.",
                   "Vercel: hosts the www.wepix.in website.",
-                  "Google: Meta KPI sign-in, Google Sheets exports, Google Workspace tools, Google Tag Manager and Google Analytics.",
-                  "Meta Platforms: the source of advertising data, and the Meta Pixel on our website.",
-                  "Microsoft: Clarity heatmaps and session replays on our website.",
+                  "Google: Meta KPI and hiring team sign-in, Google Sheets exports, Google Workspace tools, Google Tag Manager and Google Analytics, and the private Google Shared Drive that holds careers video answers.",
+                  "Meta Platforms: the source of advertising data, the Meta Pixel and Conversions API on our websites, and WhatsApp Business for hiring updates.",
+                  "Microsoft: Clarity heatmaps and session replays on our websites.",
+                  "Resend: sends careers.wepix.in sign-in codes and hiring emails, and tells us if an email was opened or clicked.",
+                  "Cloudflare: the robot check (Turnstile) on careers.wepix.in sign-in and application forms.",
                   "Shopify: the source of store data for brands that install our app.",
                   "Anthropic and OpenRouter: the AI models behind Ask, as described in section 5.6.",
                   "GoHighLevel (LeadConnector): our forms, booking calendar, CRM and website chat.",
@@ -363,13 +424,13 @@ export default function Privacy() {
               </p>
             </Section>
 
-            <Section id="transfers" n={9} title="Where data is stored">
+            <Section id="transfers" n={10} title="Where data is stored">
               <p>
                 Some of our service providers store data on servers outside India, including in the United States and Europe. When data leaves India we rely on providers that protect it to standards similar to this policy, and we do not transfer data to any country the Government of India has restricted under the DPDP Act.
               </p>
             </Section>
 
-            <Section id="retention" n={10} title="How long we keep data">
+            <Section id="retention" n={11} title="How long we keep data">
               <p>We keep data only as long as we need it for the purpose it was collected for, or as the law requires.</p>
               <dl className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
                 {retention.map((r) => (
@@ -381,10 +442,10 @@ export default function Privacy() {
               </dl>
             </Section>
 
-            <Section id="security" n={11} title="How we protect data">
+            <Section id="security" n={12} title="How we protect data">
               <List
                 items={[
-                  "All traffic to www.wepix.in and metakpi.wepix.in is encrypted with HTTPS.",
+                  "All traffic to www.wepix.in, metakpi.wepix.in and careers.wepix.in is encrypted with HTTPS.",
                   "Meta KPI sign-in is limited to WePix Google accounts, and admin areas to WePix administrators.",
                   "The Meta and Shopify tokens stay on our server and are never sent to a browser. Shopify tokens are encrypted at rest.",
                   "Meta KPI uses read-only permissions only, and stops calling Meta or Shopify well before their rate limits.",
@@ -394,7 +455,7 @@ export default function Privacy() {
               <p>No system is completely secure. If a breach affects your personal data, we will inform you and the Data Protection Board of India as the DPDP Act requires.</p>
             </Section>
 
-            <Section id="rights" n={12} title="Your rights">
+            <Section id="rights" n={13} title="Your rights">
               <p>Under the DPDP Act, and the GDPR where it applies to you, you can:</p>
               <List
                 items={[
@@ -412,25 +473,25 @@ export default function Privacy() {
               </p>
             </Section>
 
-            <Section id="children" n={13} title="Children">
+            <Section id="children" n={14} title="Children">
               <p>
                 Our website and services are meant for adults. We do not knowingly collect personal data from anyone under 18 without verifiable consent from a parent or guardian, and we do not track or target ads at children. If you believe a child has given us data, email us and we will delete it.
               </p>
             </Section>
 
-            <Section id="cookies" n={14} title="Cookies">
+            <Section id="cookies" n={15} title="Cookies">
               <p>
-                We use cookies on www.wepix.in, and Meta KPI uses sign-in cookies. Our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link> lists them and explains how to control them.
+                We use cookies on www.wepix.in and careers.wepix.in, and Meta KPI uses sign-in cookies. Our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link> lists them and explains how to control them.
               </p>
             </Section>
 
-            <Section id="changes" n={15} title="Changes to this policy">
+            <Section id="changes" n={16} title="Changes to this policy">
               <p>
-                We update this policy when our services or the law change, and always before Meta KPI starts using a new kind of data. The date at the top shows the latest version. If a change is significant, we will tell affected clients by email.
+                We update this policy when our services or the law change, and always before Meta KPI or careers.wepix.in starts using a new kind of data. The date at the top shows the latest version. If a change is significant, we will tell affected clients by email.
               </p>
             </Section>
 
-            <Section id="contact" n={16} title="Contact and grievance officer">
+            <Section id="contact" n={17} title="Contact and grievance officer">
               <p>
                 For any privacy question, request or complaint, contact our Grievance Officer: <strong className="font-semibold text-foreground">N Abdul Navas</strong>, Founder, WePix Digital Media LLP, 32, First Floor, Kurunji Nagar, Second Street, Sheriff Colony Extension, Tiruppur, Tamil Nadu 641604, India.
               </p>

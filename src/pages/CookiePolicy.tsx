@@ -5,6 +5,8 @@
  * (~/metakpi src/server/auth.js: sid 14 days, oauth 10 minutes, gtok about 1 hour). Update when a tag is added in GTM.
  * Microsoft Clarity added 9 Nov 2026 (Abdul: "GA4 + Clarity", loaded through GTM).
  * Meta Pixel 375036815099080 loads from the site code (src/lib/metaPixel.ts), not GTM, since 9 Nov 2026.
+ * careers.wepix.in added 22 Nov 2026 (~/wepix-careers: cand_sid and staff_sid 14 days, oauth 10 minutes, wpx_consent
+ * 180 days; GTM, GA4, Meta Pixel and Clarity load only after Accept on its cookie banner).
  *
  * Not legal advice. A lawyer should review this text before it is relied on.
  */
@@ -13,7 +15,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Eyebrow } from "@/components/offer/OfferBlocks";
 
-const UPDATED = "9 Nov 2026";
+const UPDATED = "22 Nov 2026";
 const EMAIL = "hello@wepix.in";
 
 type Row = { name: string; by: string; purpose: string; lasts: string };
@@ -28,6 +30,10 @@ const groups: { title: string; note: string; rows: Row[] }[] = [
       { name: "oauth", by: "Meta KPI", purpose: "Protects the Google sign-in step from forgery.", lasts: "10 minutes" },
       { name: "gtok", by: "Meta KPI", purpose: "Holds the short-lived Google permission used to open an export in Google Sheets.", lasts: "About 1 hour" },
       { name: "mk.* (browser storage)", by: "Meta KPI", purpose: "Remembers screen choices, such as which brands the home screen shows.", lasts: "Until you clear it" },
+      { name: "cand_sid", by: "careers.wepix.in", purpose: "Keeps a candidate signed in to their applications and tests.", lasts: "14 days" },
+      { name: "staff_sid, oauth", by: "careers.wepix.in", purpose: "Keep a WePix hiring team member signed in, and protect the Google sign-in step.", lasts: "14 days, and 10 minutes" },
+      { name: "wpx_consent", by: "careers.wepix.in", purpose: "Remembers whether you tapped Accept or No thanks on the cookie banner.", lasts: "180 days" },
+      { name: "Turnstile", by: "Cloudflare", purpose: "The robot check on careers.wepix.in sign-in and application forms.", lasts: "For that visit" },
     ],
   },
   {
@@ -75,7 +81,7 @@ export default function CookiePolicy() {
             <Eyebrow>Legal</Eyebrow>
             <h1 className="font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl">Cookie policy</h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              The cookies and similar tools used on www.wepix.in and metakpi.wepix.in, what each one does, and how to control them.
+              The cookies and similar tools used on www.wepix.in, metakpi.wepix.in and careers.wepix.in, what each one does, and how to control them.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">Last updated: {UPDATED}</p>
           </div>
@@ -115,6 +121,9 @@ export default function CookiePolicy() {
           </div>
           <p>
             Meta KPI uses only the essential cookies listed above. It does not use analytics or advertising cookies.
+          </p>
+          <p>
+            On careers.wepix.in, the analytics and marketing cookies above (Google Analytics, Microsoft Clarity and the Meta Pixel, loaded through Google Tag Manager) are set only after you tap Accept on the cookie banner. Tap "Cookie choice" in the footer of careers.wepix.in to change your answer. They are never used in the test room or while you record video answers.
           </p>
         </Block>
 
