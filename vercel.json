@@ -13,6 +13,11 @@
       "permanent": true
     },
     {
+      "source": "/careers/",
+      "destination": "https://careers.wepix.in",
+      "permanent": true
+    },
+    {
       "source": "/careers/:path*",
       "destination": "https://careers.wepix.in",
       "permanent": true
