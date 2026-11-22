@@ -15,7 +15,6 @@ const People = lazy(() => import("./pages/People"));
 const Abdul = lazy(() => import("./pages/Abdul"));
 const Santhosh = lazy(() => import("./pages/Santhosh"));
 const Handbook = lazy(() => import("./pages/Handbook"));
-const Careers = lazy(() => import("./pages/Careers"));
 const Perennial = lazy(() => import("./pages/Perennial"));
 const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/blog/BlogPost"));
@@ -64,7 +63,6 @@ const App = () => (
             <Route path="/blogs" element={<Navigate to="/blog" replace />} />
             <Route path="/digital-store" element={<Navigate to="/academy" replace />} />
             <Route path="/manifesto" element={<Manifesto />} />
-            <Route path="/careers" element={<Careers />} />
             <Route path="/perennial" element={<Perennial />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/my-works" element={<MyWorks />} />

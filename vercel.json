@@ -8,6 +8,16 @@
   ],
   "redirects": [
     {
+      "source": "/careers",
+      "destination": "https://careers.wepix.in",
+      "permanent": true
+    },
+    {
+      "source": "/careers/:path*",
+      "destination": "https://careers.wepix.in",
+      "permanent": true
+    },
+    {
       "source": "/fashion/wepixstudio",
       "destination": "/ai-studio",
       "permanent": true

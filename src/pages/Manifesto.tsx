@@ -98,7 +98,7 @@ export default function Manifesto() {
           {[
             { to: "/about", label: "Read our story" },
             { to: "/handbook", label: "Read the Handbook" },
-            { to: "/careers", label: "See open roles" },
+            { to: "https://careers.wepix.in", label: "See open roles" },
           ].map((l) => (
             <Link key={l.to} to={l.to} className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
               {l.label} <ArrowRight size={14} aria-hidden="true" />

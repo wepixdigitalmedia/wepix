@@ -120,7 +120,7 @@ export default function People() {
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <Link to="/careers" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-foreground px-6 text-[0.9375rem] font-medium text-background transition-colors hover:bg-foreground/90">
+              <Link to="https://careers.wepix.in" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-foreground px-6 text-[0.9375rem] font-medium text-background transition-colors hover:bg-foreground/90">
                 See open roles <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link to="/academy" className="inline-flex h-12 items-center justify-center rounded-xl border border-border px-6 text-[0.9375rem] font-medium transition-colors hover:bg-muted">

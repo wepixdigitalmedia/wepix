@@ -14,7 +14,7 @@ const mainLinks = [
   { label: "B2B", href: "/business" },
   { label: "Our Works", href: "/my-works" },
   { label: "About", href: "/about" },
-  { label: "Careers", href: "/careers" },
+  { label: "Careers", href: "https://careers.wepix.in" },   // own site since 22 Nov 2026
   { label: "Contact", href: "/contact" },
 ];
 

@@ -56,10 +56,6 @@ export const PAGES: Record<string, PageMeta> = {
     title: "Our Manifesto | 15 rules WePix lives by",
     description: "How WePix thinks, works, treats people and grows: 15 rules we live by on the road to a ₹1,000 crore company by 2035.",
   },
-  "/careers": {
-    title: "Careers at WePix | 4 roles open in Tirupur",
-    description: "Open roles at WePix: Performance Marketer, Video Editor, Shopify Developer, Social Media Manager. ESOPs, paid leave, paid AI tools. Apply by email.",
-  },
   "/perennial": {
     title: "Perennial | The principles we build by",
     description: "Fifteen principles we build by, from time and coordination to craft, high agency and resisting entropy.",

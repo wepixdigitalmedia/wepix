@@ -37,7 +37,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "People", href: "/people" },
-      { label: "Careers", href: "/careers" },
+      { label: "Careers", href: "https://careers.wepix.in" },
       { label: "Manifesto", href: "/manifesto" },
       { label: "Handbook", href: "/handbook" },
       { label: "Contact", href: "/contact" },

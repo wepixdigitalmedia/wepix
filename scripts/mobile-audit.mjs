@@ -18,7 +18,7 @@ const BASE = process.argv[2] || "http://localhost:4173";
 const W = Number(process.argv[3] || 375);
 const OUT = path.join(process.cwd(), ".audit") + "/";
 fs.mkdirSync(OUT, { recursive: true });
-const ROUTES = "/ /about /people /abdul /santhosh /handbook /blog /manifesto /careers /perennial /contact /my-works /work/velaura /fashion /fashion/kickstarter /fashion/scale /fashion/kickstart-course /fashion/masterclass /ai-studio /fashion/case-studies /fashion/shopify /fashion/book /academy /academy/ai-marketing /academy/ai-design /academy/ai-development /academy/apply /academy/application-success /business /business/ai-agents /business/contact /privacy /terms /cookie /legal /data-deletion".split(" ");
+const ROUTES = "/ /about /people /abdul /santhosh /handbook /blog /manifesto /perennial /contact /my-works /work/velaura /fashion /fashion/kickstarter /fashion/scale /fashion/kickstart-course /fashion/masterclass /ai-studio /fashion/case-studies /fashion/shopify /fashion/book /academy /academy/ai-marketing /academy/ai-design /academy/ai-development /academy/apply /academy/application-success /business /business/ai-agents /business/contact /privacy /terms /cookie /legal /data-deletion".split(" ");
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const browser = await chromium.launch({ channel: "chrome" });
 const ctx = await browser.newContext({ viewport: { width: W, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,

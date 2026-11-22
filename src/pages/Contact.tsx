@@ -50,7 +50,7 @@ const doors = [
   { icon: Shirt, title: "I run a fashion or jewellery brand", text: "Masterclass, Kickstart Course, Kickstarter, Scale, AI Studio or a Shopify store.", to: "/fashion/book", cta: "Book a fashion call" },
   { icon: Factory, title: "I run a factory or export business", text: "The B2B Growth Program and AI agents for manufacturers and exporters.", to: "/business/contact", cta: "Book a B2B call" },
   { icon: GraduationCap, title: "I want to learn and work with WePix", text: "Six months of real agency work at the WePix AI Academy.", to: "/academy/apply", cta: "Apply to the Academy" },
-  { icon: Users, title: "I want a job at WePix", text: "Open roles for marketers, editors, developers and social media.", to: "/careers", cta: "See open roles" },
+  { icon: Users, title: "I want a job at WePix", text: "See the open roles and apply online. Every step tests the real work.", to: "https://careers.wepix.in", cta: "See open roles" },
 ];
 
 const places = [
