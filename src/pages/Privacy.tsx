@@ -15,6 +15,10 @@
  * customers/redact, shop/redact). That lives in ~/metakpi, not here: keep them subscribed in the Shopify Dev
  * Dashboard and keep the handler working, or the promises in section 5 stop being true.
  *
+ * Client logins (Meta KPI 2.27.0, 10 Dec 2026) are in section 5.9. Facts checked against ~/metakpi: src/server/auth.js
+ * (client sessions end after 30 minutes idle, at most 7 days), src/server/config.js (mail from noreply@updates.wepix.in
+ * through Resend), src/server/routes/clients.js (pause, delete, 2FA reset, recovery codes deleted with the login).
+ *
  * Not legal advice. A lawyer should review this text before it is relied on.
  */
 import { useEffect, type ReactNode } from "react";
@@ -23,7 +27,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Eyebrow } from "@/components/offer/OfferBlocks";
 import { ArrowRight, Mail } from "lucide-react";
 
-const UPDATED = "22 Nov 2026";
+const UPDATED = "10 Dec 2026";
 const EMAIL = "hello@wepix.in";
 
 const contents = [
@@ -72,7 +76,9 @@ const retention = [
   { what: "Shopify data in Meta KPI", keep: "Deleted as soon as the store uninstalls the app, and the access token is removed at once." },
   { what: "Meta KPI activity, API and alert logs", keep: "90 days. Daily counts with no personal details are kept longer." },
   { what: "Ask (AI chat) conversations", keep: "Until the team member deletes the chat, or the brand's data is deleted." },
-  { what: "Meta KPI sign-in session", keep: "14 days, or until you sign out." },
+  { what: "Meta KPI sign-in session (WePix team)", keep: "14 days, or until you sign out." },
+  { what: "Meta KPI sign-in session (client staff)", keep: "Ends after 30 minutes without use, and after 7 days at most, or when you sign out." },
+  { what: "Meta KPI client logins", keep: "Until WePix deletes the login, or you ask us to. Deleting removes the login, its sessions and recovery codes. Usage counts are kept for reporting." },
   { what: "Server backups", keep: "Up to 30 days, then overwritten." },
 ];
 
@@ -86,8 +92,8 @@ function Section({ id, n, title, children }: { id: string; n: number; title: str
   );
 }
 
-function H3({ children }: { children: ReactNode }) {
-  return <h3 className="pt-4 font-display text-lg font-semibold leading-snug text-foreground md:text-xl">{children}</h3>;
+function H3({ id, children }: { id?: string; children: ReactNode }) {
+  return <h3 id={id} className="scroll-mt-24 pt-4 font-display text-lg font-semibold leading-snug text-foreground md:text-xl">{children}</h3>;
 }
 
 function List({ items }: { items: ReactNode[] }) {
@@ -166,6 +172,7 @@ export default function Privacy() {
                     "We collect what you give us (enquiries, bookings, applications) and basic website usage data.",
                     "Meta KPI reads advertising numbers from Meta and store numbers from Shopify, only for brands that have given WePix access, and only with read-only permissions.",
                     "Meta KPI does not request or store the names, emails, phone numbers or addresses of any brand's customers.",
+                    "Client staff we invite to Meta KPI can see only their own brand's numbers, read only. We keep what their login needs and simple counts of how they use the dashboard. Section 5.9 explains it.",
                     "On careers.wepix.in we collect what you need to apply and take our tests, including video answers. Ad and analytics tools load there only after you tap Accept.",
                     "We never sell data. We share it only with the service providers listed in section 9.",
                     "You can ask us to see, correct or delete your data at any time. Section 7 explains how to delete your data, including Meta KPI and careers data.",
@@ -236,10 +243,10 @@ export default function Privacy() {
 
               <H3>5.1 Who can use it</H3>
               <p>
-                Only WePix team members can sign in, using a Google account on the wepix.in domain. Access to brand accounts and user management is limited to WePix administrators. If we later give client brands their own login, we will update this policy before that starts.
+                WePix team members sign in with a Google account on the wepix.in domain. Staff of a client brand can also sign in, but only if WePix invites them, and they see only their own brand's data. There is no public sign-up. Section 5.9 covers client logins. Access to brand accounts and user management is limited to WePix administrators.
               </p>
 
-              <H3>5.2 Sign-in data</H3>
+              <H3>5.2 Sign-in data for the WePix team</H3>
               <List
                 items={[
                   "When a team member signs in with Google, we receive their name, email address and profile picture (Google's openid, email and profile permissions).",
@@ -323,6 +330,26 @@ export default function Privacy() {
               <p>
                 Meta KPI responds to Shopify's mandatory privacy webhooks. Because it holds no customer-level data, a customer data request or customer deletion request has nothing to return or erase. When a store uninstalls the app, or Shopify sends a shop deletion request, all of that store's data is deleted, well within the 30 days Shopify allows.
               </p>
+
+              <H3 id="client-logins">5.9 Client logins</H3>
+              <p>
+                From 10 December 2026, WePix can invite staff of a client brand to view that brand's own dashboard on metakpi.wepix.in. Nobody can sign up on their own. A WePix administrator sends the invite.
+              </p>
+              <p><strong className="font-semibold text-foreground">What a client can see.</strong> Only the advertising and store numbers of their own brand or brands, read only. They cannot change anything in Meta, Shopify or Meta KPI, and they never see another brand's data.</p>
+              <p><strong className="font-semibold text-foreground">What we keep for sign-in.</strong></p>
+              <List
+                items={[
+                  "Your name, company and work email.",
+                  "Your password, stored only as a salted and peppered one-way hash. Nobody at WePix can read your password.",
+                  "The secret for your authenticator app (needed every time you sign in), stored encrypted.",
+                  "Your recovery codes, stored only as hashes.",
+                  "A record of sign-in events: the time, IP address, whether the sign-in worked or failed, lockouts, and changes to your password or access. We keep these for security, and to help you if you get stuck.",
+                ]}
+              />
+              <p><strong className="font-semibold text-foreground">Cookies.</strong> One strictly necessary cookie per signed-in session. It is HttpOnly (page scripts cannot read it) and secure (sent only over HTTPS). A session ends after 30 minutes without use, and after 7 days at most. Meta KPI uses no advertising or third-party tracking cookies.</p>
+              <p><strong className="font-semibold text-foreground">How you use the dashboard.</strong> We count sign-ins, active minutes, which dashboard tabs were opened, and downloads (PDF or Excel). These are counts only. They help WePix see whether the dashboard is useful to you, and offer help if it is not. We never record what you looked at inside a tab.</p>
+              <p><strong className="font-semibold text-foreground">Emails we send.</strong> Your invite, password reset, password changed, authenticator reset and expiry reminder emails come from noreply@updates.wepix.in, sent through Resend. These emails have no tracking pixels and no link tracking.</p>
+              <p><strong className="font-semibold text-foreground">Pausing and deleting a login.</strong> WePix can pause or delete a client login at any time. Deleting a login removes it, ends its sessions and deletes its recovery codes. Usage counts are kept for our reporting. You can ask us to delete your account at any time: email <Mailto subject="Delete my Meta KPI login" />.</p>
             </Section>
 
             {/* careers.wepix.in: facts from ~/wepix-careers (22 Nov 2026). Update here in the same release when they change. */}
@@ -409,7 +436,7 @@ export default function Privacy() {
                   "Google: Meta KPI and hiring team sign-in, Google Sheets exports, Google Workspace tools, Google Tag Manager and Google Analytics, and the private Google Shared Drive that holds careers video answers.",
                   "Meta Platforms: the source of advertising data, the Meta Pixel and Conversions API on our websites, and WhatsApp Business for hiring updates.",
                   "Microsoft: Clarity heatmaps and session replays on our websites.",
-                  "Resend: sends careers.wepix.in sign-in codes and hiring emails, and tells us if an email was opened or clicked.",
+                  "Resend: sends careers.wepix.in sign-in codes and hiring emails, and tells us if a hiring email was opened or clicked. It also sends Meta KPI client login emails, which are not tracked.",
                   "Cloudflare: the robot check (Turnstile) on careers.wepix.in sign-in and application forms.",
                   "Shopify: the source of store data for brands that install our app.",
                   "Anthropic and OpenRouter: the AI models behind Ask, as described in section 5.6.",
@@ -446,7 +473,7 @@ export default function Privacy() {
               <List
                 items={[
                   "All traffic to www.wepix.in, metakpi.wepix.in and careers.wepix.in is encrypted with HTTPS.",
-                  "Meta KPI sign-in is limited to WePix Google accounts, and admin areas to WePix administrators.",
+                  "Meta KPI sign-in is limited to WePix Google accounts and to client staff WePix has invited. Client logins need a password and an authenticator app every time. Admin areas are limited to WePix administrators.",
                   "The Meta and Shopify tokens stay on our server and are never sent to a browser. Shopify tokens are encrypted at rest.",
                   "Meta KPI uses read-only permissions only, and stops calling Meta or Shopify well before their rate limits.",
                   "Team members get access only to what their work needs, and access is removed when someone leaves.",
@@ -481,7 +508,7 @@ export default function Privacy() {
 
             <Section id="cookies" n={15} title="Cookies">
               <p>
-                We use cookies on www.wepix.in and careers.wepix.in, and Meta KPI uses sign-in cookies. Our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link> lists them and explains how to control them.
+                We use cookies on www.wepix.in and careers.wepix.in, and Meta KPI uses sign-in cookies (for client logins, one strictly necessary session cookie, described in section 5.9). Our <Link to="/cookie" className="font-medium text-foreground underline underline-offset-4">cookie policy</Link> lists them and explains how to control them.
               </p>
             </Section>
 
